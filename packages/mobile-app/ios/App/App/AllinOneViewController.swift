@@ -9,9 +9,9 @@ import Capacitor
 @objc(AllinOneViewController)
 class AllinOneViewController: CAPBridgeViewController {
     private static let darkSurfaceColor = UIColor(
-        red: 11.0 / 255.0,
-        green: 14.0 / 255.0,
-        blue: 20.0 / 255.0,
+        red: 10.0 / 255.0,
+        green: 10.0 / 255.0,
+        blue: 12.0 / 255.0,
         alpha: 1.0
     )
 

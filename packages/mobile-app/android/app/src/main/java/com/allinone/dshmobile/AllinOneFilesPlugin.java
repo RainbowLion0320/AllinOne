@@ -272,6 +272,82 @@ public class AllinOneFilesPlugin extends Plugin {
         }
     }
 
+    private void launchViewOrShare(Context ctx, String filename, String mimeType, Uri contentUri) {
+        Intent viewIntent = new Intent(Intent.ACTION_VIEW);
+        viewIntent.setDataAndType(contentUri, mimeType);
+        viewIntent.setClipData(ClipData.newRawUri(filename, contentUri));
+        viewIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent chooser = Intent.createChooser(viewIntent, filename);
+        chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        Activity act = getActivity();
+        Runnable runOpen = () -> {
+            try {
+                if (act != null && !act.isFinishing()) {
+                    act.startActivity(chooser);
+                } else {
+                    ctx.startActivity(chooser);
+                }
+            } catch (Exception ignored) {
+                launchShareSheet(ctx, filename, mimeType, contentUri);
+            }
+        };
+        if (act != null && !act.isFinishing()) {
+            act.runOnUiThread(runOpen);
+        } else {
+            runOpen.run();
+        }
+    }
+
+    @PluginMethod
+    public void openFile(PluginCall call) {
+        final String uriStr = call.getString("uri", "");
+        if (uriStr == null || uriStr.isEmpty()) {
+            call.reject("Missing file URI");
+            return;
+        }
+        final Uri uri;
+        try {
+            uri = Uri.parse(uriStr);
+        } catch (Exception err) {
+            call.reject("Invalid file URI");
+            return;
+        }
+        final Context ctx = getContext();
+        final String scheme = uri.getScheme();
+        final String authority = uri.getAuthority();
+        final String expectedProvider = ctx.getPackageName() + ".fileprovider";
+        final boolean allowedAuthority =
+            "media".equals(authority) ||
+            MediaStore.AUTHORITY.equals(authority) ||
+            expectedProvider.equals(authority);
+        if (!"content".equalsIgnoreCase(scheme) || !allowedAuthority) {
+            call.reject("Blocked or unsupported file URI");
+            return;
+        }
+        final String filename = sanitizeFilename(call.getString("filename", "document"));
+        final String rawMime = call.getString("mimeType", "application/octet-stream");
+        final String mimeType = resolveSafeMimeType(filename, rawMime);
+        if (mimeType == null) {
+            call.reject("Blocked or unsupported file type");
+            return;
+        }
+        try {
+            // Verify URI is still readable before launching viewer
+            try (android.content.res.AssetFileDescriptor afd = ctx.getContentResolver().openAssetFileDescriptor(uri, "r")) {
+                if (afd == null) {
+                    call.reject("Saved file no longer exists");
+                    return;
+                }
+            }
+            launchViewOrShare(ctx, filename, mimeType, uri);
+            JSObject ret = new JSObject();
+            ret.put("ok", true);
+            call.resolve(ret);
+        } catch (Exception err) {
+            call.reject("Saved file could not be opened: " + err.getMessage());
+        }
+    }
+
     @PluginMethod
     public void clearSharedCache(PluginCall call) {
         final Context ctx = getContext();

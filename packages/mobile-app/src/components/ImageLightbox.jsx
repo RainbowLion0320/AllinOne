@@ -770,15 +770,15 @@ export function ImageLightbox({ state, imageContext: propImageContext = null, on
           </div>
         ) : currentError || !currentNeedsE2ee ? (
           <div
-            className="m-auto flex max-w-xs flex-col items-center gap-3 rounded-2xl bg-white/8 px-5 py-4 text-center text-xs text-white/85"
+            className="m-auto flex max-w-xs flex-col items-center gap-3 rounded-[20px] bg-white/10 px-5 py-4 text-center text-xs text-white/85 backdrop-blur-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <ImageOff className="h-7 w-7 text-amber-400" />
+            <ImageOff className="h-7 w-7 text-[#FF9F0A]" />
             <div className="break-words">{currentError || bi('图片加载失败', 'Failed to load image')}</div>
             <button
               type="button"
               onClick={handleRetry}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#4D6BFE] px-3.5 py-1.5 text-xs font-semibold text-white active:scale-95"
+              className="apple-btn-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold active:scale-95"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>{bi('重试加载', 'Retry')}</span>
@@ -786,7 +786,7 @@ export function ImageLightbox({ state, imageContext: propImageContext = null, on
           </div>
         ) : (
           <div className="pointer-events-none m-auto flex flex-col items-center gap-2 text-xs text-white/70">
-            <Loader2 className="h-6 w-6 animate-spin text-[#4D6BFE]" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#0A84FF]" />
             <span>{bi('正在端到端解密图片...', 'Decrypting image end-to-end...')}</span>
           </div>
         )}

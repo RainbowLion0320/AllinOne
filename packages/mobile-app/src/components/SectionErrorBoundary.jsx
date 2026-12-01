@@ -62,21 +62,21 @@ export class SectionErrorBoundary extends React.Component {
 
     return (
       <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-        <div className="w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-[#1E2028]">
-          <div className="mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-500/12 text-rose-500">
+        <div className="apple-card w-full max-w-sm rounded-[24px] p-5">
+          <div className="mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#FF3B30]/12 text-[#FF3B30] dark:bg-[#FF453A]/16 dark:text-[#FF453A]">
             <AlertTriangle className="h-5 w-5" />
           </div>
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+          <h3 className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
             {bi(lang, '模块加载遇到异常', 'Section Error')}
           </h3>
-          <p className="mt-1.5 break-all rounded-xl bg-rose-50 px-2.5 py-1.5 font-mono text-[11px] text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
+          <p className="mt-1.5 break-all rounded-[12px] bg-[#FF3B30]/[0.08] px-2.5 py-1.5 font-mono text-[11px] text-[#C92A22] dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
             {msg}
           </p>
           <div className="mt-3.5 flex items-center justify-center gap-2">
             <button
               type="button"
               onClick={this.handleRetry}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#4D6BFE] px-4 py-2 text-xs font-semibold text-white active:scale-95"
+              className="apple-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold active:scale-95"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>{bi(lang, '重试渲染', 'Retry')}</span>
@@ -85,7 +85,7 @@ export class SectionErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.props.onClose}
-                className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                className="rounded-full border border-black/[0.09] px-3.5 py-2 text-xs font-medium text-[#6E6E73] dark:border-white/[0.12] dark:text-[#AEAEB2]"
               >
                 {bi(lang, '关闭', 'Close')}
               </button>
@@ -99,9 +99,9 @@ export class SectionErrorBoundary extends React.Component {
 
 export function ModalLoadingFallback() {
   return (
-    <div className="fixed inset-0 z-[75] flex items-center justify-center bg-black/25 backdrop-blur-[1px]">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/95 shadow-lg dark:bg-[#1E2028]/95">
-        <Loader2 className="h-5 w-5 animate-spin text-[#4D6BFE]" />
+    <div className="fixed inset-0 z-[75] flex items-center justify-center bg-black/30 backdrop-blur-[4px]">
+      <div className="apple-glass flex h-12 w-12 items-center justify-center rounded-[16px]">
+        <Loader2 className="h-5 w-5 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
       </div>
     </div>
   )

@@ -43,6 +43,7 @@ import {
 } from '../lib/githubOAuthClient.js'
 import { useI18n } from '../lib/i18n.jsx'
 import { copyTextToClipboard, formatSafeSetupCmd } from '../lib/clientHelpers.js'
+import heroOrbitArt from '../assets/art/hero-orbit.webp'
 
 function GithubMark({ className = 'h-4 w-4' }) {
   return (
@@ -64,7 +65,7 @@ const DEFAULT_BOOTSTRAP_STATUS = {
 }
 
 const LOGIN_INPUT_CLS =
-  'w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#4D6BFE] focus:bg-white focus:ring-2 focus:ring-[#4D6BFE]/15 dark:border-slate-700/90 dark:bg-[#14161D] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#4D6BFE] dark:focus:bg-[#191C26] dark:focus:ring-[#4D6BFE]/25'
+  'w-full rounded-[14px] border border-black/[0.09] bg-[#F5F5F7]/80 px-3.5 py-2.5 text-[14px] text-[#1D1D1F] placeholder:text-[#86868B] outline-none transition focus:border-[#007AFF] focus:bg-white focus:ring-[3px] focus:ring-[#007AFF]/14 dark:border-white/[0.1] dark:bg-[#111114] dark:text-[#F5F5F7] dark:placeholder:text-[#6E6E73] dark:focus:border-[#0A84FF] dark:focus:bg-[#17171B] dark:focus:ring-[#0A84FF]/20'
 
 export function LoginScreen({
   onSuccess,
@@ -481,9 +482,9 @@ export function LoginScreen({
   const isDesktopApp = typeof window !== 'undefined' && Boolean(window.allinoneDesktop)
 
   return (
-    <div className="relative flex h-full w-full flex-col items-center overflow-y-auto bg-gradient-to-b from-[#F5F8FF] to-white px-5 py-8 dark:from-[#16171A] dark:to-[#111216]">
+    <div className="relative flex h-full w-full flex-col items-center overflow-y-auto bg-[#F5F5F7] px-5 py-8 dark:bg-[#0A0A0C]">
       {isDesktopApp && <div className="app-drag fixed inset-x-0 top-0 z-10 h-9" />}
-      {/* Floating theme + bilingual switcher on login screen */}
+      {/* Floating Apple Liquid Glass theme + language pills */}
       <div className="app-no-drag pt-safe fixed top-3 right-4 z-20 flex items-center gap-2">
         {onToggleDark && (
           <button
@@ -491,28 +492,28 @@ export function LoginScreen({
             onClick={onToggleDark}
             aria-label={darkMode ? bi('切换浅色主题', 'Switch to light mode') : bi('切换深色主题', 'Switch to dark mode')}
             title={darkMode ? bi('切换浅色主题', 'Switch to light mode') : bi('切换深色主题', 'Switch to dark mode')}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200/80 bg-white/90 text-slate-600 shadow-xs backdrop-blur-md transition hover:border-[#4D6BFE]/50 hover:text-[#4D6BFE] active:scale-95 dark:border-slate-700/80 dark:bg-[#1E2028]/90 dark:text-slate-300 dark:hover:text-[#7E96FF]"
+            className="apple-glass inline-flex h-8 w-8 items-center justify-center rounded-full text-[#1D1D1F] transition hover:scale-105 active:scale-95 dark:text-[#F5F5F7]"
           >
-            {darkMode ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-slate-600" />}
+            {darkMode ? <Sun className="h-3.5 w-3.5 text-[#FF9F0A]" /> : <Moon className="h-3.5 w-3.5 text-[#6E6E73]" />}
           </button>
         )}
         <button
           type="button"
           onClick={() => setLang(lang === 'en' ? 'zh' : 'en')}
           aria-label={bi('切换语言', 'Switch language')}
-          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/90 px-3 py-1.5 text-[11.5px] font-semibold text-slate-600 shadow-xs backdrop-blur-md transition hover:border-[#4D6BFE]/50 hover:text-[#4D6BFE] active:scale-95 dark:border-slate-700/80 dark:bg-[#1E2028]/90 dark:text-slate-300"
+          className="apple-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold text-[#1D1D1F] transition hover:opacity-85 active:scale-95 dark:text-[#F5F5F7]"
         >
-          <Globe className="h-3.5 w-3.5 text-[#4D6BFE]" />
+          <Globe className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#0A84FF]" />
           <span>{lang === 'en' ? '中文' : 'EN'}</span>
         </button>
       </div>
-      <div className="my-auto w-full max-w-sm">
+      <div className="my-auto w-full max-w-[392px]">
         {isAddingDevice && onCancel && (
           <div className="pt-safe mb-3 flex items-center">
             <button
               type="button"
               onClick={onCancel}
-              className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#6E6E73] transition hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>{t('common.back')}</span>
@@ -520,45 +521,59 @@ export function LoginScreen({
           </div>
         )}
 
-        {/* Brand mark */}
-        <div className="mb-5 flex flex-col items-center text-center">
-          <div className="mb-3 h-16 w-16 overflow-hidden rounded-[20px] bg-[#03080E] shadow-xl shadow-blue-950/35 ring-1 ring-white/10">
-            <img src="./icon-192.png" alt="All in One" className="h-full w-full object-cover" />
-          </div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-            {isAddingDevice ? bi('添加账号', 'Add Account') : 'All in One'}
-          </h1>
-        </div>
-
+        {/* Unified Apple Editorial Login Card with Bespoke Studio Hero Artwork */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-3.5 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-slate-200/40 dark:border-slate-800 dark:bg-[#1E2028] dark:shadow-none"
+          className="apple-card overflow-hidden rounded-[28px]"
         >
-          {/* Primary Account Tabs */}
+          {/* Bespoke Apple Optical Glass Hero Banner */}
+          <div className="apple-hero-frame relative h-[152px] w-full">
+            <img
+              src={heroOrbitArt}
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-cover object-[center_32%] opacity-95"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/60 to-transparent" />
+            <div className="absolute inset-x-0 bottom-3.5 flex items-center gap-3 px-5">
+              <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[13px] bg-[#08090C] shadow-[0_6px_18px_rgba(0,0,0,0.45)] ring-1 ring-white/20">
+                <img src="./icon-192.png" alt="All in One" className="h-full w-full object-cover" />
+              </div>
+              <div className="min-w-0 text-left">
+                <h1 className="text-[19px] font-semibold leading-tight tracking-[-0.025em] text-[#F5F5F7]">
+                  {isAddingDevice ? bi('添加账号', 'Add Account') : 'All in One'}
+                </h1>
+                <p className="mt-0.5 truncate text-[11.5px] font-medium text-white/65">
+                  {bi('跨设备端到端加密 AI 总控', 'End-to-End Encrypted AI Control')}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-3.5 p-5 sm:p-6">
+          {/* Apple Segmented Control */}
           {isAccountTab && (
-            <div className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-[#14161C]">
+            <div className="grid grid-cols-2 gap-1 rounded-[12px] bg-black/[0.05] p-[3px] dark:bg-white/[0.065]">
               <button
                 type="button"
                 onClick={() => switchAuthMode('login')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold transition ${
+                className={`flex items-center justify-center gap-1.5 rounded-[9.5px] py-2 text-[12.5px] font-semibold transition ${
                   mode === 'login'
-                    ? 'bg-white text-[#4D6BFE] shadow-xs dark:bg-[#262A36] dark:text-white'
-                    : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'
+                    ? 'bg-white text-[#1D1D1F] shadow-[0_1px_3px_rgba(0,0,0,0.09)] dark:bg-[#2C2C32] dark:text-[#F5F5F7]'
+                    : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
                 }`}
               >
-                <User className="h-3.5 w-3.5" />
                 <span>{bi('登录', 'Sign In')}</span>
               </button>
               <button
                 type="button"
                 onClick={() => switchAuthMode('register')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold transition ${
+                className={`flex items-center justify-center gap-1.5 rounded-[9.5px] py-2 text-[12.5px] font-semibold transition ${
                   mode === 'register'
-                    ? 'bg-white text-[#4D6BFE] shadow-xs dark:bg-[#262A36] dark:text-white'
-                    : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'
+                    ? 'bg-white text-[#1D1D1F] shadow-[0_1px_3px_rgba(0,0,0,0.09)] dark:bg-[#2C2C32] dark:text-[#F5F5F7]'
+                    : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
                 }`}
               >
-                <UserPlus className="h-3.5 w-3.5" />
                 <span>{bi('注册', 'Sign Up')}</span>
               </button>
             </div>
@@ -568,9 +583,8 @@ export function LoginScreen({
           {mode === 'login' && (
             <>
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-                  <User className="h-3.5 w-3.5 text-[#4D6BFE]" />
-                  <span>{emailEnabled ? bi('用户名 / 邮箱', 'Username / Email') : bi('用户名', 'Username')}</span>
+                <label className="mb-1.5 block text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                  {emailEnabled ? bi('用户名 / 邮箱', 'Username / Email') : bi('用户名', 'Username')}
                 </label>
                 <input
                   type="text"
@@ -587,9 +601,8 @@ export function LoginScreen({
 
               <div>
                 <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <label className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-                    <Lock className="h-3.5 w-3.5 text-[#4D6BFE]" />
-                    <span>{bi('密码', 'Password')}</span>
+                  <label className="text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    {bi('密码', 'Password')}
                   </label>
                   {emailEnabled && (
                     <button
@@ -598,7 +611,7 @@ export function LoginScreen({
                         switchAuthMode('reset')
                         if (username.includes('@') && !email) setEmail(username.trim())
                       }}
-                      className="text-[11.5px] font-medium text-[#4D6BFE] hover:underline"
+                      className="text-[11.5px] font-medium text-[#007AFF] hover:underline dark:text-[#0A84FF]"
                     >
                       {bi('忘记密码？', 'Forgot password?')}
                     </button>
@@ -624,7 +637,7 @@ export function LoginScreen({
                     tabIndex={-1}
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? bi('隐藏密码', 'Hide password') : bi('显示密码', 'Show password')}
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-200"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1.5 text-[#86868B] transition hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -633,13 +646,10 @@ export function LoginScreen({
 
               {login2fa.required && (
                 <div>
-                  <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#4D6BFE]" />
-                    <span>
-                      {login2fa.maskedEmail
-                        ? bi(`邮箱验证码（${login2fa.maskedEmail}）`, `Email Code (${login2fa.maskedEmail})`)
-                        : bi('邮箱二次验证码', 'Email 2FA Code')}
-                    </span>
+                  <label className="mb-1.5 block text-[12px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    {login2fa.maskedEmail
+                      ? bi(`邮箱验证码（${login2fa.maskedEmail}）`, `Email Code (${login2fa.maskedEmail})`)
+                      : bi('邮箱二次验证码', 'Email 2FA Code')}
                   </label>
                   <div className="flex items-center gap-2">
                     <input
@@ -651,7 +661,7 @@ export function LoginScreen({
                       onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                       placeholder={bi('6 位登录验证码', '6-digit login code')}
                       autoComplete="one-time-code"
-                      className={`${LOGIN_INPUT_CLS} min-w-0 flex-1 border-[#4D6BFE] bg-white font-mono tracking-widest placeholder:font-sans placeholder:tracking-normal dark:border-[#4D6BFE]`}
+                      className={`${LOGIN_INPUT_CLS} min-w-0 flex-1 border-[#007AFF] font-mono tracking-widest placeholder:font-sans placeholder:tracking-normal dark:border-[#0A84FF]`}
                     />
                     <button
                       type="button"
@@ -674,7 +684,7 @@ export function LoginScreen({
                           setLoading(false)
                         }
                       }}
-                      className="shrink-0 rounded-2xl border border-[#4D6BFE]/40 bg-[#F2F5FF] px-3 py-2.5 text-xs font-semibold text-[#2842C9] disabled:opacity-55 dark:bg-[#1E253A] dark:text-[#A9BDFF]"
+                      className="shrink-0 rounded-[14px] border border-[#007AFF]/30 bg-[#007AFF]/10 px-3 py-2.5 text-xs font-semibold text-[#007AFF] disabled:opacity-55 dark:border-[#0A84FF]/35 dark:bg-[#0A84FF]/16 dark:text-[#409CFF]"
                     >
                       {codeCooldown > 0 ? `${codeCooldown}s` : bi('重发', 'Resend')}
                     </button>
@@ -688,7 +698,7 @@ export function LoginScreen({
           {mode === 'register' && (
             <>
               {showFirstAdminNotice && (
-                <div className="flex items-start gap-2 rounded-2xl border border-[#4D6BFE]/30 bg-[#F2F5FF] px-3 py-2 text-[11.5px] leading-relaxed text-[#2842C9] dark:border-[#4D6BFE]/40 dark:bg-[#1E253A] dark:text-[#A9BDFF]">
+                <div className="flex items-start gap-2 rounded-[14px] border border-[#007AFF]/25 bg-[#007AFF]/[0.07] px-3 py-2 text-[11.5px] leading-relaxed text-[#0055B3] dark:border-[#0A84FF]/30 dark:bg-[#0A84FF]/[0.12] dark:text-[#70B8FF]">
                   <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <span>
                     {bi(
@@ -701,8 +711,8 @@ export function LoginScreen({
 
               {needsBootstrapToken && (
                 <div>
-                  <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-                    <KeyRound className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                  <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
+                    <KeyRound className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#0A84FF]" />
                     <span>{bi('管理员初始化密钥 (ADMIN_BOOTSTRAP_TOKEN)', 'Admin Bootstrap Token')}</span>
                   </label>
                   <div className="relative">
@@ -722,7 +732,7 @@ export function LoginScreen({
                       tabIndex={-1}
                       onClick={() => setShowBootstrapToken((v) => !v)}
                       aria-label={showBootstrapToken ? bi('隐藏初始化密钥', 'Hide bootstrap token') : bi('显示初始化密钥', 'Show bootstrap token')}
-                      className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-200"
+                      className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-lg p-1.5 text-[#8E8E93] transition hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
                     >
                       {showBootstrapToken ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -731,8 +741,8 @@ export function LoginScreen({
               )}
 
               {dailyCapReached && (
-                <div className="flex items-start gap-2 rounded-2xl border border-amber-300/80 bg-amber-50/90 px-3 py-2 text-[11.5px] leading-relaxed text-amber-800 dark:border-amber-600/50 dark:bg-amber-950/40 dark:text-amber-200">
-                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                <div className="flex items-start gap-2 rounded-[14px] border border-[#FF9500]/30 bg-[#FF9500]/[0.09] px-3 py-2 text-[11.5px] leading-relaxed text-[#9A5B00] dark:border-[#FF9F0A]/35 dark:bg-[#FF9F0A]/[0.14] dark:text-[#FFD170]">
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF9500] dark:text-[#FF9F0A]" />
                   <span>
                     {bi(
                       `今日新用户注册名额已满（每日上限 ${bootstrapStatus.dailyRegistrationLimit} 人），请明天再试`,
@@ -743,8 +753,8 @@ export function LoginScreen({
               )}
 
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-                  <User className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
+                  <User className="h-3.5 w-3.5 text-[#8E8E93]" />
                   <span>{bi('用户名', 'Username')}</span>
                 </label>
                 <input
@@ -762,8 +772,8 @@ export function LoginScreen({
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
-                    <Lock className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                  <label className="mb-1 flex items-center gap-1 text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
+                    <Lock className="h-3.5 w-3.5 text-[#8E8E93]" />
                     <span>{bi('密码', 'Password')}</span>
                   </label>
                   <input
@@ -776,7 +786,7 @@ export function LoginScreen({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+                  <label className="mb-1 flex items-center gap-1 text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
                     <span>{bi('确认密码', 'Confirm Password')}</span>
                   </label>
                   <input
@@ -793,12 +803,12 @@ export function LoginScreen({
               {emailEnabled && (
                 <div className="space-y-2">
                   <div>
-                    <label className="mb-1.5 flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
+                    <label className="mb-1.5 flex items-center justify-between text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
                       <span className="inline-flex items-center gap-1.5">
-                        <Mail className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                        <Mail className="h-3.5 w-3.5 text-[#8E8E93]" />
                         <span>{bi('绑定邮箱', 'Email')}</span>
                       </span>
-                      <span className="text-[11px] font-normal text-slate-400">{bi('选填', 'Optional')}</span>
+                      <span className="text-[11px] font-normal text-[#8E8E93]">{bi('选填', 'Optional')}</span>
                     </label>
                     <input
                       type="email"
@@ -829,7 +839,7 @@ export function LoginScreen({
                         type="button"
                         disabled={codeSending || codeCooldown > 0 || dailyCapReached}
                         onClick={() => handleSendEmailCode('register')}
-                        className="shrink-0 rounded-2xl border border-[#4D6BFE]/40 bg-[#F2F5FF] px-3 py-2.5 text-xs font-semibold text-[#2842C9] transition hover:bg-[#E7EEFF] disabled:opacity-55 dark:border-[#4D6BFE]/40 dark:bg-[#1E253A] dark:text-[#A9BDFF]"
+                        className="shrink-0 rounded-[14px] border border-[#007AFF]/30 bg-[#007AFF]/10 px-3 py-2.5 text-xs font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15 disabled:opacity-55 dark:border-[#0A84FF]/35 dark:bg-[#0A84FF]/16 dark:text-[#409CFF]"
                       >
                         {codeSending
                           ? bi('发送中...', 'Sending...')
@@ -848,22 +858,22 @@ export function LoginScreen({
           {mode === 'reset' && (
             <>
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#0A84FF]" />
                   <span>{bi('通过邮箱重置密码', 'Reset Password via Email')}</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => switchAuthMode('login')}
-                  className="text-xs font-medium text-[#4D6BFE] hover:underline"
+                  className="text-xs font-medium text-[#007AFF] hover:underline dark:text-[#409CFF]"
                 >
                   {bi('返回登录', 'Back to Sign In')}
                 </button>
               </div>
 
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-                  <Mail className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
+                  <Mail className="h-3.5 w-3.5 text-[#8E8E93]" />
                   <span>{bi('已绑定邮箱', 'Linked Email')}</span>
                 </label>
                 <input
@@ -894,7 +904,7 @@ export function LoginScreen({
                   type="button"
                   disabled={codeSending || codeCooldown > 0}
                   onClick={() => handleSendEmailCode('reset')}
-                  className="shrink-0 rounded-2xl border border-[#4D6BFE]/40 bg-[#F2F5FF] px-3 py-2.5 text-xs font-semibold text-[#2842C9] transition hover:bg-[#E7EEFF] disabled:opacity-55 dark:border-[#4D6BFE]/40 dark:bg-[#1E253A] dark:text-[#A9BDFF]"
+                  className="shrink-0 rounded-[14px] border border-[#007AFF]/30 bg-[#007AFF]/10 px-3 py-2.5 text-xs font-semibold text-[#007AFF] transition hover:bg-[#007AFF]/15 disabled:opacity-55 dark:border-[#0A84FF]/35 dark:bg-[#0A84FF]/16 dark:text-[#409CFF]"
                 >
                   {codeSending
                     ? bi('发送中...', 'Sending...')
@@ -906,8 +916,8 @@ export function LoginScreen({
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
-                    <Lock className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                  <label className="mb-1 flex items-center gap-1 text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
+                    <Lock className="h-3.5 w-3.5 text-[#8E8E93]" />
                     <span>{bi('新密码', 'New Password')}</span>
                   </label>
                   <input
@@ -920,7 +930,7 @@ export function LoginScreen({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+                  <label className="mb-1 flex items-center gap-1 text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
                     <span>{bi('确认新密码', 'Confirm Password')}</span>
                   </label>
                   <input
@@ -938,29 +948,29 @@ export function LoginScreen({
 
           {/* Collapsible 1-line PC setup tip (hidden inside Desktop App since bridge is built in) */}
           {!isDesktopApp && (
-          <div className="rounded-2xl border border-slate-200/70 bg-slate-50/80 dark:border-slate-700/70 dark:bg-[#16181F]">
+          <div className="rounded-[16px] border border-black/[0.06] bg-black/[0.025] dark:border-white/[0.08] dark:bg-white/[0.03]">
             <button
               type="button"
               onClick={() => setShowSetupGuide((v) => !v)}
-              className="flex w-full items-center justify-between px-3 py-2 text-left text-[11.5px] font-medium text-slate-600 dark:text-slate-300"
+              className="flex w-full items-center justify-between px-3 py-2 text-left text-[11.5px] font-medium text-[#6E6E73] dark:text-[#98989D]"
             >
               <span className="inline-flex items-center gap-1.5">
-                <Terminal className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                <Terminal className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#0A84FF]" />
                 <span>{bi('电脑端绑定命令', 'PC Bridge Setup Command')}</span>
               </span>
-              {showSetupGuide ? <ChevronUp className="h-3.5 w-3.5 text-slate-400" /> : <ChevronDown className="h-3.5 w-3.5 text-slate-400" />}
+              {showSetupGuide ? <ChevronUp className="h-3.5 w-3.5 text-[#8E8E93]" /> : <ChevronDown className="h-3.5 w-3.5 text-[#8E8E93]" />}
             </button>
             {showSetupGuide && (
-              <div className="border-t border-slate-200/60 px-3 pt-2 pb-2.5 text-[11px] leading-relaxed text-slate-500 dark:border-slate-700/60 dark:text-slate-400">
+              <div className="border-t border-black/[0.06] px-3 pt-2 pb-2.5 text-[11px] leading-relaxed text-[#6E6E73] dark:border-white/[0.08] dark:text-[#98989D]">
                 <div className="mb-1.5 flex items-center justify-end">
-                  <div className="inline-flex shrink-0 rounded-lg bg-slate-200/80 p-0.5 text-[10px] dark:bg-slate-800">
+                  <div className="inline-flex shrink-0 rounded-[9px] bg-black/[0.06] p-0.5 text-[10px] dark:bg-white/[0.08]">
                     <button
                       type="button"
                       onClick={() => setOsTab('win')}
-                      className={`rounded-md px-1.5 py-0.5 font-medium ${
+                      className={`rounded-[7px] px-2 py-0.5 font-medium ${
                         osTab === 'win'
-                          ? 'bg-white text-slate-900 shadow-2xs dark:bg-slate-700 dark:text-white'
-                          : 'text-slate-500 dark:text-slate-400'
+                          ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#2C2C2E] dark:text-white'
+                          : 'text-[#6E6E73] dark:text-[#98989D]'
                       }`}
                     >
                       Win
@@ -968,17 +978,17 @@ export function LoginScreen({
                     <button
                       type="button"
                       onClick={() => setOsTab('unix')}
-                      className={`rounded-md px-1.5 py-0.5 font-medium ${
+                      className={`rounded-[7px] px-2 py-0.5 font-medium ${
                         osTab === 'unix'
-                          ? 'bg-white text-slate-900 shadow-2xs dark:bg-slate-700 dark:text-white'
-                          : 'text-slate-500 dark:text-slate-400'
+                          ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#2C2C2E] dark:text-white'
+                          : 'text-[#6E6E73] dark:text-[#98989D]'
                       }`}
                     >
                       Mac/Linux
                     </button>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-xl bg-slate-900 px-2.5 py-2 font-mono text-[10.5px] text-slate-100">
+                <div className="flex items-center gap-1.5 rounded-[12px] bg-[#141417] px-2.5 py-2 font-mono text-[10.5px] text-[#F5F5F7] ring-1 ring-white/[0.08]">
                   <span className="flex-1 select-all break-all">
                     {activeSetupCmd || bi('服务器地址格式无效，无法生成绑定命令', 'Invalid server URL')}
                   </span>
@@ -989,7 +999,7 @@ export function LoginScreen({
                     className="shrink-0 rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20 disabled:opacity-40"
                     title={bi('复制命令', 'Copy command')}
                   >
-                    {copiedCmd ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copiedCmd ? <Check className="h-3.5 w-3.5 text-[#30D158]" /> : <Copy className="h-3.5 w-3.5" />}
                   </button>
                 </div>
               </div>
@@ -1002,7 +1012,7 @@ export function LoginScreen({
             <button
               type="button"
               onClick={() => setShowAdvancedServer((v) => !v)}
-              className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              className="inline-flex items-center gap-1 text-[11px] text-[#8E8E93] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
             >
               <Server className="h-3 w-3" />
               <span>
@@ -1020,12 +1030,12 @@ export function LoginScreen({
                   value={serverUrl}
                   onChange={(e) => setServerUrl(e.target.value)}
                   placeholder={detectDefaultServerUrl()}
-                  className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#4D6BFE] focus:bg-white dark:border-slate-700/90 dark:bg-[#14161D] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#4D6BFE] dark:focus:bg-[#191C26]"
+                  className="min-w-0 flex-1 rounded-[12px] border border-black/[0.08] bg-black/[0.03] px-3 py-2 text-xs text-[#1D1D1F] placeholder:text-[#8E8E93] outline-none transition focus:border-[#007AFF] focus:bg-white dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-[#F5F5F7] dark:placeholder:text-[#636366] dark:focus:border-[#0A84FF] dark:focus:bg-[#1C1C20]"
                 />
                 <button
                   type="button"
                   onClick={() => setServerUrl(detectDefaultServerUrl())}
-                  className="shrink-0 rounded-xl px-2 py-2 text-[11px] font-medium text-[#4D6BFE] hover:bg-[#4D6BFE]/10"
+                  className="shrink-0 rounded-[12px] px-2.5 py-2 text-[11px] font-medium text-[#007AFF] hover:bg-[#007AFF]/10 dark:text-[#409CFF] dark:hover:bg-[#0A84FF]/15"
                 >
                   {t('common.default')}
                 </button>
@@ -1034,21 +1044,22 @@ export function LoginScreen({
           </div>
 
           {infoMsg && (
-            <div className="rounded-xl bg-emerald-50 px-3 py-2 text-xs text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+            <div className="rounded-[14px] bg-[#34C759]/[0.1] px-3 py-2 text-xs text-[#1B7A34] dark:bg-[#30D158]/[0.14] dark:text-[#6EE78F]">
               {infoMsg}
             </div>
           )}
 
           {error && (
-            <div className="rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-600 dark:bg-rose-950/50 dark:text-rose-300">
+            <div className="rounded-[14px] bg-[#FF3B30]/[0.1] px-3 py-2 text-xs text-[#C92A22] dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
               {error}
             </div>
           )}
 
+          {/* Submit & OAuth Actions */}
           <button
             type="submit"
             disabled={loading || githubAuth.starting || (mode === 'register' && dailyCapReached)}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#4D6BFE] py-3 text-sm font-semibold text-white shadow-md shadow-[#4D6BFE]/25 transition active:scale-[0.98] disabled:opacity-60"
+            className="apple-btn-primary flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-[14px] font-semibold disabled:opacity-55"
           >
             <span>
               {loading
@@ -1064,15 +1075,15 @@ export function LoginScreen({
 
           {isAccountTab && githubEnabled && (
             <div className="space-y-2.5 pt-0.5">
-              <div className="flex items-center gap-3 text-[11px] text-slate-400">
-                <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+              <div className="flex items-center gap-3 text-[11px] text-[#86868B]">
+                <span className="h-px flex-1 bg-black/[0.07] dark:bg-white/[0.08]" />
                 <span>{bi('或', 'or')}</span>
-                <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+                <span className="h-px flex-1 bg-black/[0.07] dark:bg-white/[0.08]" />
               </div>
 
               {githubAuth.pending ? (
-                <div className="space-y-2 rounded-2xl border border-[#4D6BFE]/35 bg-[#F2F5FF] p-3 dark:border-[#4D6BFE]/40 dark:bg-[#1B2236]">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#2842C9] dark:text-[#A9BDFF]">
+                <div className="space-y-2 rounded-[16px] border border-[#007AFF]/25 bg-[#007AFF]/[0.07] p-3 dark:border-[#0A84FF]/30 dark:bg-[#0A84FF]/[0.12]">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#007AFF] dark:text-[#64D2FF]">
                     <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
                     <span>{bi('请在浏览器中完成 GitHub 授权…', 'Finish GitHub authorization in your browser…')}</span>
                   </div>
@@ -1081,7 +1092,7 @@ export function LoginScreen({
                       href={githubAuth.authorizeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#4D6BFE] hover:underline dark:text-[#8DA2FF]"
+                      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#007AFF] hover:underline dark:text-[#409CFF]"
                     >
                       <ExternalLink className="h-3 w-3" />
                       <span>{bi('重新打开授权页', 'Reopen auth page')}</span>
@@ -1089,7 +1100,7 @@ export function LoginScreen({
                     <button
                       type="button"
                       onClick={cancelGithubOAuth}
-                      className="rounded-lg px-2 py-0.5 text-[11.5px] font-medium text-slate-500 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:bg-slate-800"
+                      className="rounded-full px-2.5 py-0.5 text-[11.5px] font-medium text-[#6E6E73] hover:bg-black/[0.05] dark:text-[#A1A1A6] dark:hover:bg-white/[0.08]"
                     >
                       {t('common.cancel')}
                     </button>
@@ -1100,7 +1111,7 @@ export function LoginScreen({
                   type="button"
                   disabled={loading || githubAuth.starting}
                   onClick={() => void handleStartGithubLogin()}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-900 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800 active:scale-[0.98] disabled:opacity-60 dark:border-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-black/[0.09] bg-[#1D1D1F] py-2.5 text-[13.5px] font-semibold text-white transition hover:opacity-90 active:scale-[0.985] disabled:opacity-55 dark:border-white/[0.12] dark:bg-[#F5F5F7] dark:text-[#1D1D1F]"
                 >
                   {githubAuth.starting ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -1118,6 +1129,7 @@ export function LoginScreen({
               )}
             </div>
           )}
+          </div>
         </form>
       </div>
     </div>

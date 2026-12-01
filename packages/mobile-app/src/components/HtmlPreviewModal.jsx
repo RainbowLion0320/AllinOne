@@ -126,26 +126,26 @@ export function HtmlPreviewModal({ state, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-label={filename}
-      className="animate-fullscreen-in fixed inset-0 z-[95] flex flex-col bg-white dark:bg-[#16181F]"
+      className="animate-fullscreen-in fixed inset-0 z-[95] flex flex-col bg-white dark:bg-[#0A0A0C]"
     >
       {/* Top toolbar with proper notch / status-bar & macOS traffic-light safe area */}
       <div
         className={`${
           isMacDesktop ? 'pt-9' : 'pt-safe'
-        } shrink-0 border-b border-slate-200/80 bg-white px-3 pb-2.5 dark:border-slate-800 dark:bg-[#16181F]`}
+        } apple-glass-header shrink-0 px-3 pb-2.5`}
       >
         <div className="flex items-center justify-between gap-2 pt-1.5">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#34C759]/12 px-2 py-0.5 text-[11px] font-semibold text-[#1B7A34] dark:bg-[#30D158]/16 dark:text-[#6EE78F]">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span className="hidden xs:inline sm:inline">{bi('安全沙盒', 'Sandbox')}</span>
             </span>
             <div className="min-w-0">
-              <div className="truncate text-[13.5px] font-semibold text-slate-900 dark:text-white">
+              <div className="truncate text-[13.5px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {filename}
               </div>
               {sizeText && (
-                <div className="truncate text-[11px] text-slate-400 dark:text-slate-500">
+                <div className="truncate text-[11px] text-[#8E8E93]">
                   {sizeText} · {bi('已隔离密钥与主站权限', 'Isolated from keys & storage')}
                 </div>
               )}
@@ -158,12 +158,12 @@ export function HtmlPreviewModal({ state, onClose }) {
                 type="button"
                 disabled={Boolean(busyAction)}
                 onClick={() => void handleShare()}
-                className="inline-flex h-8 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 active:scale-95 disabled:opacity-55 dark:border-slate-700 dark:bg-[#232630] dark:text-slate-200 dark:hover:bg-[#2B2F3C]"
+                className="inline-flex h-8 items-center gap-1 rounded-full border border-black/[0.09] bg-white px-2.5 text-xs font-medium text-[#1D1D1F] transition hover:bg-black/[0.04] active:scale-95 disabled:opacity-55 dark:border-white/[0.12] dark:bg-white/[0.06] dark:text-[#F5F5F7] dark:hover:bg-white/[0.1]"
                 title={bi('分享或用其他应用打开', 'Share or open with...')}
                 aria-label={bi('分享', 'Share')}
               >
                 {busyAction === 'share' ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#4D6BFE]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
                 ) : (
                   <Share2 className="h-3.5 w-3.5" />
                 )}
@@ -175,7 +175,7 @@ export function HtmlPreviewModal({ state, onClose }) {
                 type="button"
                 disabled={Boolean(busyAction)}
                 onClick={() => void handleDownload()}
-                className="inline-flex h-8 items-center gap-1 rounded-xl bg-[#4D6BFE] px-3 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#3B59F0] active:scale-95 disabled:opacity-60"
+                className="apple-btn-primary inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold active:scale-95 disabled:opacity-60"
               >
                 {busyAction === 'download' ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -187,7 +187,7 @@ export function HtmlPreviewModal({ state, onClose }) {
             ) : (
               <span
                 title={bi('当前仅支持沙盒内预览', 'Sandbox preview only')}
-                className="inline-flex h-8 items-center rounded-xl border border-slate-200/80 bg-slate-50 px-2.5 text-[11px] font-medium text-slate-400 dark:border-slate-700/80 dark:bg-[#232630] dark:text-slate-500"
+                className="inline-flex h-8 items-center rounded-full border border-black/[0.08] bg-black/[0.03] px-2.5 text-[11px] font-medium text-[#8E8E93] dark:border-white/[0.1] dark:bg-white/[0.05]"
               >
                 {bi('仅预览', 'Preview Only')}
               </span>
@@ -195,7 +195,7 @@ export function HtmlPreviewModal({ state, onClose }) {
             <button
               type="button"
               onClick={() => onClose?.()}
-              className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 active:scale-95 dark:text-slate-400 dark:hover:bg-[#252936] dark:hover:text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-[#6E6E73] transition hover:bg-black/[0.05] hover:text-[#1D1D1F] active:scale-95 dark:text-[#98989D] dark:hover:bg-white/[0.09] dark:hover:text-[#F5F5F7]"
               aria-label={bi('关闭预览', 'Close preview')}
             >
               <X className="h-4.5 w-4.5" />
@@ -204,7 +204,7 @@ export function HtmlPreviewModal({ state, onClose }) {
         </div>
 
         {actionError && (
-          <div className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-rose-200/80 bg-rose-50 px-3 py-1.5 text-xs text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/45 dark:text-rose-200">
+          <div className="mt-2 flex items-center justify-between gap-2 rounded-[12px] border border-[#FF3B30]/25 bg-[#FF3B30]/[0.08] px-3 py-1.5 text-xs text-[#C92A22] dark:border-[#FF453A]/30 dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
             <div className="flex min-w-0 items-center gap-1.5">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{actionError}</span>
@@ -213,7 +213,7 @@ export function HtmlPreviewModal({ state, onClose }) {
               type="button"
               onClick={() => setActionError('')}
               aria-label={bi('关闭错误提示', 'Dismiss error')}
-              className="shrink-0 rounded-lg p-0.5 hover:bg-rose-200/50 dark:hover:bg-rose-900/50"
+              className="shrink-0 rounded-lg p-0.5 hover:bg-[#FF3B30]/15 dark:hover:bg-[#FF453A]/20"
             >
               <X className="h-3.5 w-3.5" />
             </button>

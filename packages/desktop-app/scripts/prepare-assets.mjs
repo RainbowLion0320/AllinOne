@@ -141,8 +141,10 @@ function generateIcons() {
   if (!existsSync(srcIcon512)) {
     throw new Error(`Missing source app icon: ${srcIcon512}`)
   }
+  const macSquircleIcon = join(DESKTOP_ROOT, 'assets', 'icon-macos.png')
+  const desktopMasterIcon = existsSync(macSquircleIcon) ? macSquircleIcon : srcIcon512
 
-  copyFileSync(srcIcon512, join(BUILD_DIR, 'icon.png'))
+  copyFileSync(desktopMasterIcon, join(BUILD_DIR, 'icon.png'))
   writeFileSync(join(BUILD_DIR, 'trayTemplate.png'), renderTrayTemplatePng(18))
   writeFileSync(join(BUILD_DIR, 'trayTemplate@2x.png'), renderTrayTemplatePng(36))
 
@@ -163,9 +165,9 @@ function generateIcons() {
       [512, 'icon_512x512.png'],
     ]
     for (const [sz, filename] of sizes) {
-      resizePngWithSips(srcIcon512, join(iconsetDir, filename), sz)
+      resizePngWithSips(desktopMasterIcon, join(iconsetDir, filename), sz)
     }
-    copyFileSync(srcIcon512, join(iconsetDir, 'icon_512x512@2x.png'))
+    resizePngWithSips(desktopMasterIcon, join(iconsetDir, 'icon_512x512@2x.png'), 1024)
     execFileSync('iconutil', ['-c', 'icns', iconsetDir, '-o', join(BUILD_DIR, 'icon.icns')], {
       stdio: 'inherit',
     })

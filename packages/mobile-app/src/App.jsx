@@ -41,6 +41,7 @@ import { useOtaUpdater } from './hooks/useOtaUpdater.js'
 import { useE2eeActions } from './hooks/useE2eeActions.js'
 import { useAccountDevices } from './hooks/useAccountDevices.js'
 import { useModalBackLayer } from './hooks/useModalBackLayer.js'
+import e2eeVaultArt from './assets/art/e2ee-vault.webp'
 import { SidebarDrawer } from './components/SidebarDrawer.jsx'
 import { ChatView } from './components/ChatView.jsx'
 import { Composer } from './components/Composer.jsx'
@@ -334,12 +335,13 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode)
+    document.documentElement.classList.toggle('mac-vibrancy', isMacDesktop)
     localStorage.setItem('allinone_dark', darkMode ? '1' : '0')
     const themeMeta = document.querySelector('meta[name="theme-color"]')
     if (themeMeta) {
-      themeMeta.setAttribute('content', darkMode ? '#03080E' : '#FFFFFF')
+      themeMeta.setAttribute('content', darkMode ? '#0A0A0C' : '#FFFFFF')
     }
-  }, [darkMode])
+  }, [darkMode, isMacDesktop])
 
   useEffect(() => {
     try {
@@ -617,7 +619,7 @@ export function App() {
   return (
     <ImageActionsProvider value={imageActions}>
       <ImageLiveStateProvider value={imageLiveState}>
-        <div className="relative flex h-full w-full bg-white dark:bg-[#16171A]">
+        <div className={`relative flex h-full w-full ${isMacDesktop ? 'bg-transparent' : 'bg-white dark:bg-[#0A0A0C]'}`}>
           {/* Responsive Sidebar (slide-over drawer on mobile, docked left column on desktop lg:) */}
           <SidebarDrawer
             open={drawerOpen}
@@ -650,19 +652,19 @@ export function App() {
           />
 
           {/* Right Main Column */}
-          <div className="relative flex min-w-0 flex-1 flex-col bg-white dark:bg-[#16171A]">
-            {/* Minimal top header */}
-            <header className="app-drag pt-safe shrink-0 border-b border-slate-100 bg-white/85 px-3 pb-2.5 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#16171A]/85">
+          <div className="relative flex min-w-0 flex-1 flex-col bg-white dark:bg-[#0A0A0C]">
+            {/* Apple Liquid Glass top header */}
+            <header className="app-drag apple-glass-header pt-safe shrink-0 px-3.5 pb-2.5">
               <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 lg:max-w-3xl">
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(true)}
                   aria-label={bi('打开对话列表', 'Open conversations')}
-                  className="app-no-drag relative flex h-9 w-9 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 lg:hidden dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="app-no-drag relative flex h-9 w-9 items-center justify-center rounded-full text-[#1D1D1F] transition hover:bg-black/[0.05] active:scale-95 lg:hidden dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]"
                 >
-                  <Menu className="h-5 w-5" />
+                  <Menu className="h-[18px] w-[18px] stroke-[1.9]" />
                   {approvals.length > 0 && (
-                    <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-rose-500" />
+                    <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#FF3B30] dark:bg-[#FF453A]" />
                   )}
                 </button>
 
@@ -681,7 +683,7 @@ export function App() {
                           activeSession?.syncState?.externalRunning,
                       )}
                     />
-                    <span className="truncate text-[14.5px] font-semibold text-slate-900 dark:text-white">
+                    <span className="truncate text-[15px] font-semibold tracking-[-0.018em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                       {activeSession?.title || 'All in One'}
                     </span>
                   </button>
@@ -690,25 +692,25 @@ export function App() {
                       type="button"
                       onClick={handleOpenDeviceSwitcher}
                       aria-label={bi('切换控制的电脑', 'Switch computer')}
-                      className="inline-flex max-w-[230px] items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] text-slate-500 transition hover:bg-slate-100 active:scale-95 dark:text-slate-400 dark:hover:bg-slate-800"
+                      className="inline-flex max-w-[230px] items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-[#6E6E73] transition hover:bg-black/[0.045] active:scale-95 dark:text-[#A1A1A6] dark:hover:bg-white/[0.07]"
                     >
                       <span
                         className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                           connState === 'unauthorized' || connState === 'error'
-                            ? 'bg-rose-500'
+                            ? 'bg-[#FF3B30] dark:bg-[#FF453A]'
                             : connState === 'connected' && bridgeOnline
                               ? !e2eeLocked && p2pState === 'failed'
-                                ? 'bg-rose-500'
+                                ? 'bg-[#FF3B30] dark:bg-[#FF453A]'
                                 : !e2eeLocked && p2pState === 'connecting'
-                                  ? 'bg-amber-400 animate-pulse'
-                                  : 'bg-emerald-500'
+                                  ? 'bg-[#FF9500] dark:bg-[#FF9F0A] animate-pulse'
+                                  : 'bg-[#34C759] dark:bg-[#30D158]'
                               : connState === 'connecting'
-                                ? 'bg-amber-400'
-                                : 'bg-rose-400'
+                                ? 'bg-[#FF9500] dark:bg-[#FF9F0A]'
+                                : 'bg-[#86868B]'
                         }`}
                       />
                       <span className="truncate">{headerSubtitle}</span>
-                      <ChevronDown className="h-3 w-3 shrink-0 opacity-65" />
+                      <ChevronDown className="h-3 w-3 shrink-0 opacity-55" />
                     </button>
                     {connState === 'connected' && bridgeOnline && !e2eeLocked && p2pState === 'connected' && (
                       <span
@@ -723,10 +725,10 @@ export function App() {
                                 `Direct WebRTC P2P connection (0 server relay traffic${p2pEngine ? ` · ${p2pEngine}` : ''})`,
                               )
                         }
-                        className={`inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                        className={`inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold tracking-tight ${
                           p2pTransport === 'relay'
-                            ? 'bg-sky-500/12 text-sky-600 dark:text-sky-400'
-                            : 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400'
+                            ? 'bg-[#007AFF]/10 text-[#007AFF] dark:bg-[#0A84FF]/16 dark:text-[#64D2FF]'
+                            : 'bg-[#34C759]/12 text-[#248A3D] dark:bg-[#30D158]/16 dark:text-[#30D158]'
                         }`}
                       >
                         <Zap className="h-2.5 w-2.5" />
@@ -744,7 +746,7 @@ export function App() {
                           })
                         }}
                         title={bi('需扫码同步端到端加密密钥', 'Sync E2EE key')}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-600 transition hover:bg-amber-500/25 active:scale-95 dark:text-amber-400"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FF9500]/14 px-2 py-0.5 text-[10px] font-semibold text-[#C97300] transition hover:bg-[#FF9500]/22 active:scale-95 dark:bg-[#FF9F0A]/18 dark:text-[#FF9F0A]"
                       >
                         <Lock className="h-2.5 w-2.5" />
                         <span>{bi('同步密钥', 'Unlock')}</span>
@@ -765,26 +767,26 @@ export function App() {
                       ? bi('返回主页（额度总览）', 'Back to Home (Quota Overview)')
                       : bi('主页（点击刷新额度）', 'Home (click to refresh quotas)')
                   }
-                  className={`app-no-drag flex h-9 w-9 items-center justify-center rounded-xl transition active:scale-95 ${
+                  className={`app-no-drag flex h-9 w-9 items-center justify-center rounded-full transition active:scale-95 ${
                     !activeSession
-                      ? 'bg-[#4D6BFE]/12 text-[#4D6BFE] hover:bg-[#4D6BFE]/20 dark:bg-[#4D6BFE]/20 dark:text-[#9BB0FF] dark:hover:bg-[#4D6BFE]/28'
-                      : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'
+                      ? 'bg-[#007AFF]/11 text-[#007AFF] hover:bg-[#007AFF]/18 dark:bg-[#0A84FF]/18 dark:text-[#409CFF] dark:hover:bg-[#0A84FF]/26'
+                      : 'text-[#1D1D1F] hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]'
                   }`}
                 >
-                  <Home className="h-4.5 w-4.5" />
+                  <Home className="h-[18px] w-[18px] stroke-[1.9]" />
                 </button>
               </div>
             </header>
 
             {/* Expired token banner */}
             {connState === 'unauthorized' && (
-              <div className="flex flex-wrap items-center justify-center gap-2 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:bg-rose-950/50 dark:text-rose-200">
+              <div className="flex flex-wrap items-center justify-center gap-2 border-b border-black/[0.05] bg-[#FF3B30]/[0.08] px-3 py-2 text-xs text-[#C92A22] dark:border-white/[0.07] dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
                 <KeyRound className="h-3.5 w-3.5 shrink-0" />
                 <span>{bi('登录已过期', 'Session expired')}</span>
                 <button
                   type="button"
                   onClick={() => setAddingDevice({ open: true, serverUrl: activeDevice.baseUrl })}
-                  className="rounded-lg bg-rose-500 px-2.5 py-0.5 text-[11px] font-semibold text-white active:scale-95"
+                  className="rounded-full bg-[#FF3B30] px-3 py-0.5 text-[11px] font-semibold text-white active:scale-95 dark:bg-[#FF453A]"
                 >
                   {bi('重新登录', 'Sign In Again')}
                 </button>
@@ -792,7 +794,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={handleOpenDeviceSwitcher}
-                    className="rounded-lg border border-rose-300 bg-white px-2 py-0.5 text-[11px] font-medium text-rose-600 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-200"
+                    className="rounded-full border border-[#FF3B30]/30 bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-[#C92A22] dark:border-[#FF453A]/35 dark:bg-white/[0.06] dark:text-[#FF8A80]"
                   >
                     {t('common.switch')}
                   </button>
@@ -802,13 +804,13 @@ export function App() {
 
             {/* Connection limit / fatal WS error banner */}
             {connState === 'error' && (
-              <div className="flex flex-wrap items-center justify-center gap-2 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:bg-rose-950/50 dark:text-rose-200">
+              <div className="flex flex-wrap items-center justify-center gap-2 border-b border-black/[0.05] bg-[#FF3B30]/[0.08] px-3 py-2 text-xs text-[#C92A22] dark:border-white/[0.07] dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
                 <WifiOff className="h-3.5 w-3.5 shrink-0" />
                 <span>{connError || bi('连接已断开，请重试', 'Connection closed. Please reconnect.')}</span>
                 <button
                   type="button"
                   onClick={() => clientRef.current?.connect()}
-                  className="rounded-lg bg-rose-500 px-2.5 py-0.5 text-[11px] font-semibold text-white active:scale-95"
+                  className="rounded-full bg-[#FF3B30] px-3 py-0.5 text-[11px] font-semibold text-white active:scale-95 dark:bg-[#FF453A]"
                 >
                   {bi('重新连接', 'Reconnect')}
                 </button>
@@ -817,7 +819,7 @@ export function App() {
 
             {/* Offline warning bar if control server connected but target PC bridge offline */}
             {connState === 'connected' && !bridgeOnline && (
-              <div className="flex flex-wrap items-center justify-center gap-2 bg-amber-50 px-3 py-1.5 text-xs text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
+              <div className="flex flex-wrap items-center justify-center gap-2 border-b border-black/[0.05] bg-[#FF9500]/[0.09] px-3 py-1.5 text-xs text-[#9A5B00] dark:border-white/[0.07] dark:bg-[#FF9F0A]/[0.14] dark:text-[#FFD170]">
                 <WifiOff className="h-3.5 w-3.5 shrink-0" />
                 <span>
                   {accountDevices.length === 0
@@ -827,7 +829,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={handleOpenDeviceSwitcher}
-                  className="inline-flex items-center gap-1 rounded-lg bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-800 hover:bg-amber-500/25 dark:text-amber-100"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#FF9500]/16 px-2.5 py-0.5 text-[11px] font-semibold text-[#9A5B00] hover:bg-[#FF9500]/24 dark:bg-[#FF9F0A]/22 dark:text-[#FFD170]"
                 >
                   <ArrowLeftRight className="h-3 w-3" />
                   <span>{accountDevices.length === 0 ? bi('绑定', 'Link') : t('common.switch')}</span>
@@ -837,7 +839,7 @@ export function App() {
 
             {/* Honest P2P unreachable banner */}
             {connState === 'connected' && bridgeOnline && !e2eeLocked && p2pState === 'failed' && (
-              <div className="flex flex-wrap items-center justify-center gap-2 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:bg-rose-950/50 dark:text-rose-200">
+              <div className="flex flex-wrap items-center justify-center gap-2 border-b border-black/[0.05] bg-[#FF3B30]/[0.08] px-3 py-2 text-xs text-[#C92A22] dark:border-white/[0.07] dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
                 <WifiOff className="h-3.5 w-3.5 shrink-0" />
                 <span>
                   {turnQuota?.exceeded
@@ -855,7 +857,7 @@ export function App() {
                       ?.then(() => loadWorkspaceData(activeBridgeId))
                       .catch(() => {})
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg bg-rose-500 px-2.5 py-0.5 text-[11px] font-semibold text-white active:scale-95"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#FF3B30] px-3 py-0.5 text-[11px] font-semibold text-white active:scale-95 dark:bg-[#FF453A]"
                 >
                   <RefreshCw className="h-3 w-3" />
                   <span>{bi('重试直连', 'Retry P2P')}</span>
@@ -869,8 +871,8 @@ export function App() {
               const targetSess = sessions.find((s) => s.id === first.sessionId)
               const jumpTarget = targetSess || first.sessionId
               return (
-                <div className="flex items-center justify-center gap-2 bg-[#EEF2FF] px-3 py-1.5 text-xs text-[#2842C9] dark:bg-[#1F2742] dark:text-[#B4C4FF]">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#4D6BFE] animate-pulse" />
+                <div className="flex items-center justify-center gap-2 border-b border-black/[0.06] bg-[#007AFF]/[0.06] px-3 py-1.5 text-xs text-[#0055B3] dark:border-white/[0.07] dark:bg-[#0A84FF]/[0.12] dark:text-[#70B8FF]">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#007AFF] dark:bg-[#0A84FF] animate-pulse" />
                   <span className="truncate">
                     {bi(
                       `「${targetSess?.title || first.title}」等待你的选择`,
@@ -881,7 +883,7 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => openSession(jumpTarget)}
-                      className="shrink-0 rounded-lg bg-[#4D6BFE] px-2.5 py-0.5 text-[11px] font-semibold text-white active:scale-95"
+                      className="apple-btn-primary shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
                     >
                       {bi('去查看', 'View')}
                     </button>
@@ -897,9 +899,9 @@ export function App() {
               activeBridgeE2ee.shareableKey &&
               (!qrNudge.wantedKeyId || activeBridgeE2ee.shareableKeyId === qrNudge.wantedKeyId) &&
               !e2eeModal.open && (
-                <div className="animate-reveal-down flex flex-wrap items-center justify-center gap-2 border-b border-[#4D6BFE]/20 bg-[#EEF2FF] px-3 py-2 text-xs text-[#2842C9] dark:border-[#4D6BFE]/30 dark:bg-[#1C243C] dark:text-[#C5D3FF]">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#4D6BFE] animate-pulse" />
-                  <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#4D6BFE]" />
+                <div className="animate-reveal-down flex flex-wrap items-center justify-center gap-2 border-b border-black/[0.06] bg-[#007AFF]/[0.06] px-3 py-2 text-xs text-[#1D1D1F] dark:border-white/[0.07] dark:bg-[#0A84FF]/[0.12] dark:text-[#F5F5F7]">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#007AFF] dark:bg-[#0A84FF] animate-pulse" />
+                  <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
                   <span>
                     {bi(
                       `「${qrNudge.deviceName}」正在等待扫码同步密钥`,
@@ -909,7 +911,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={openDesktopQrModal}
-                    className="scan-btn-sweep inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#4D6BFE] px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs transition hover:bg-[#3B59ED] active:scale-95"
+                    className="apple-btn-primary inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
                   >
                     <QrCode className="h-3 w-3" />
                     <span>{bi('一键显示二维码', 'Show QR Code')}</span>
@@ -918,7 +920,7 @@ export function App() {
                     type="button"
                     onClick={() => setQrNudge(null)}
                     aria-label={bi('关闭提示', 'Dismiss')}
-                    className="rounded-lg p-1 text-[#4D6BFE]/70 transition hover:bg-[#4D6BFE]/12 hover:text-[#2842C9] dark:text-slate-400 dark:hover:text-slate-200"
+                    className="rounded-full p-1 text-[#6E6E73] transition hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/[0.08] dark:hover:text-white"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -935,8 +937,8 @@ export function App() {
               !phoneGuideDismissed &&
               !qrNudge &&
               !e2eeModal.open && (
-                <div className="animate-reveal-down flex flex-wrap items-center justify-center gap-2 border-b border-slate-200/70 bg-[#F4F7FF] px-3 py-2 text-xs text-slate-700 dark:border-slate-800 dark:bg-[#1A1F30] dark:text-slate-200">
-                  <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#4D6BFE]" />
+                <div className="animate-reveal-down flex flex-wrap items-center justify-center gap-2 border-b border-black/[0.06] bg-[#F5F5F7]/85 px-3 py-2 text-xs text-[#1D1D1F] dark:border-white/[0.07] dark:bg-[#141418]/90 dark:text-[#E5E5EA]">
+                  <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
                   <span>
                     {bi(
                       '想用手机随时远程控制？手机登录同账号后扫本机二维码即可解锁',
@@ -946,7 +948,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={openDesktopQrModal}
-                    className="scan-btn-sweep inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#4D6BFE] px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-[#3B59ED] active:scale-95"
+                    className="apple-btn-primary inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
                   >
                     <QrCode className="h-3 w-3" />
                     <span>{bi('显示二维码', 'Show QR')}</span>
@@ -955,17 +957,17 @@ export function App() {
                     type="button"
                     onClick={dismissPhoneGuide}
                     aria-label={bi('以后再说', 'Dismiss')}
-                    className="rounded-lg px-1.5 py-0.5 text-[11px] text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    className="rounded-full px-2 py-0.5 text-[11px] text-[#6E6E73] transition hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/[0.08] dark:hover:text-white"
                   >
                     {bi('暂不', 'Later')}
                   </button>
                 </div>
               )}
 
-            {/* Non-intrusive toast pill */}
+            {/* Apple Liquid Glass Floating Toast Pill */}
             {toastMsg && (
               <div className="pointer-events-none fixed top-16 left-1/2 z-[60] -translate-x-1/2">
-                <div className="animate-toast-in rounded-full bg-slate-900/90 px-4 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur-md dark:bg-white/95 dark:text-slate-900">
+                <div className="animate-toast-in apple-glass rounded-full px-4 py-1.5 text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                   {toastMsg}
                 </div>
               </div>
@@ -973,79 +975,88 @@ export function App() {
 
             {/* Main Chat Viewport or E2EE Key Sync Lock Screen */}
             {connState === 'connected' && bridgeOnline && e2eeLocked ? (
-              <div className="flex flex-1 flex-col items-center justify-center px-6 py-10 text-center">
-                <div className="animate-sheet-in w-full max-w-sm rounded-3xl border border-slate-200/80 bg-slate-50/70 p-6 shadow-sm dark:border-slate-800 dark:bg-[#1C1F27]">
-                  <div className="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-500">
-                    <Lock className="h-6 w-6" />
+              <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-8 text-center">
+                <div className="animate-sheet-in apple-card w-full max-w-[360px] overflow-hidden rounded-[28px]">
+                  <div className="apple-hero-frame relative h-40 w-full">
+                    <img
+                      src={e2eeVaultArt}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-full w-full object-cover object-center"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#09090B] to-transparent" />
                   </div>
-                  <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                    {bi('同步加密密钥', 'Sync Encryption Key')}
-                  </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                    {bi(
-                      `同步「${activeDeviceName}」的密钥后即可查看会话`,
-                      `Sync the key for ${activeDeviceName} to unlock chats`,
+                  <div className="px-6 pt-5 pb-6">
+                    <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      {bi('端到端加密已锁定', 'End-to-End Encrypted')}
+                    </h2>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#6E6E73] dark:text-[#A1A1A6]">
+                      {bi(
+                        `同步「${activeDeviceName}」的密钥后即可安全访问全部对话`,
+                        `Sync the encryption key for ${activeDeviceName} to unlock conversations`,
+                      )}
+                    </p>
+                    {activeBridgeE2ee.keyId && (
+                      <div className="mt-3.5 inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-[#F5F5F7] px-3 py-1 font-mono text-[11px] font-semibold text-[#1D1D1F] dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-[#F5F5F7]">
+                        <Lock className="h-3 w-3 text-[#007AFF] dark:text-[#0A84FF]" />
+                        <span>{formatE2eeFingerprint(activeBridgeE2ee.keyId)}</span>
+                      </div>
                     )}
-                  </p>
-                  {activeBridgeE2ee.keyId && (
-                    <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-mono text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80 dark:bg-[#14171F] dark:text-slate-300 dark:ring-slate-700/80">
-                      <span className="text-[#4D6BFE]">{formatE2eeFingerprint(activeBridgeE2ee.keyId)}</span>
+                    <div className="mt-5 space-y-2.5">
+                      {desktopApi ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => setE2eeModal({ open: true, tab: 'request', autoOpenScanner: false })}
+                            className="apple-btn-primary flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-[14px] font-semibold"
+                          >
+                            <Smartphone className="h-4 w-4" />
+                            <span>{bi('用已授权手机同步', 'Approve from Phone')}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setE2eeModal({ open: true, tab: 'import', autoOpenScanner: false })}
+                            className="flex w-full items-center justify-center gap-1.5 rounded-full border border-black/[0.09] bg-black/[0.03] py-2.5 text-[13px] font-medium text-[#1D1D1F] transition hover:bg-black/[0.06] active:scale-[0.985] dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.09]"
+                          >
+                            <KeyRound className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#0A84FF]" />
+                            <span>{bi('扫码或粘贴密钥', 'Scan or Paste Key')}</span>
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => setE2eeModal({ open: true, tab: 'import', autoOpenScanner: true })}
+                            className="apple-btn-primary flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-[14px] font-semibold"
+                          >
+                            <ScanLine className="h-4 w-4" />
+                            <span>{bi('扫一扫二维码', 'Scan QR Code')}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setE2eeModal({ open: true, tab: 'request', autoOpenScanner: false })}
+                            className="flex w-full items-center justify-center gap-1.5 rounded-full border border-black/[0.09] bg-black/[0.03] py-2.5 text-[13px] font-medium text-[#1D1D1F] transition hover:bg-black/[0.06] active:scale-[0.985] dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.09]"
+                          >
+                            <Smartphone className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#0A84FF]" />
+                            <span>{bi('向已授权设备请求同步', 'Approve from Another Device')}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setE2eeModal({ open: true, tab: 'import', autoOpenScanner: false })}
+                            className="flex w-full items-center justify-center gap-1.5 rounded-full py-2 text-[12px] font-medium text-[#6E6E73] transition hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]"
+                          >
+                            <KeyRound className="h-3.5 w-3.5" />
+                            <span>{bi('粘贴恢复密钥', 'Paste Recovery Key')}</span>
+                          </button>
+                          <p className="pt-1 text-[11px] leading-relaxed text-[#86868B]">
+                            {bi(
+                              '电脑端已自动弹出提示，或点击电脑端左下角「连手机」显示二维码',
+                              'Check the prompt on your computer, or click "Phone" in the bottom-left to display the QR code',
+                            )}
+                          </p>
+                        </>
+                      )}
                     </div>
-                  )}
-                  <div className="mt-5 space-y-2">
-                    {desktopApi ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => setE2eeModal({ open: true, tab: 'request', autoOpenScanner: false })}
-                          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#4D6BFE] py-3 text-sm font-semibold text-white shadow-md shadow-[#4D6BFE]/25 transition active:scale-[0.98]"
-                        >
-                          <Smartphone className="h-4 w-4" />
-                          <span>{bi('用已授权手机同步', 'Approve from Phone')}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setE2eeModal({ open: true, tab: 'import', autoOpenScanner: false })}
-                          className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#232631] dark:text-slate-200 dark:hover:bg-[#2B2F3D]"
-                        >
-                          <KeyRound className="h-3.5 w-3.5 text-[#4D6BFE]" />
-                          <span>{bi('扫码或粘贴密钥', 'Scan or Paste Key')}</span>
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => setE2eeModal({ open: true, tab: 'import', autoOpenScanner: true })}
-                          className="scan-btn-sweep flex w-full items-center justify-center gap-2 rounded-2xl bg-[#4D6BFE] py-3 text-sm font-semibold text-white shadow-md shadow-[#4D6BFE]/25 transition hover:bg-[#3B59ED] active:scale-[0.98]"
-                        >
-                          <ScanLine className="h-4 w-4" />
-                          <span>{bi('扫一扫二维码', 'Scan QR Code')}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setE2eeModal({ open: true, tab: 'request', autoOpenScanner: false })}
-                          className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#232631] dark:text-slate-200 dark:hover:bg-[#2B2F3D]"
-                        >
-                          <Smartphone className="h-3.5 w-3.5 text-[#4D6BFE]" />
-                          <span>{bi('向已授权设备请求同步', 'Approve from Another Device')}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setE2eeModal({ open: true, tab: 'import', autoOpenScanner: false })}
-                          className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-slate-200/80 bg-transparent py-2 text-[11.5px] font-medium text-slate-500 transition hover:bg-slate-100/70 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-800/50"
-                        >
-                          <KeyRound className="h-3.5 w-3.5" />
-                          <span>{bi('粘贴恢复密钥', 'Paste Recovery Key')}</span>
-                        </button>
-                        <p className="pt-1.5 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
-                          {bi(
-                            '电脑端已自动弹出提示，或点击电脑端左下角「连手机」显示二维码',
-                            'Check the prompt on your computer, or click "Phone" in the bottom-left to display the QR code',
-                          )}
-                        </p>
-                      </>
-                    )}
                   </div>
                 </div>
               </div>
@@ -1079,17 +1090,17 @@ export function App() {
                 </SectionErrorBoundary>
 
                 {isWorkbuddyReadonly ? (
-                  <div className="pb-safe shrink-0 bg-white/90 px-3 pt-2 backdrop-blur-md dark:bg-[#16171A]/90">
-                    <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#06C798]/30 bg-[#EEFBF7] px-3.5 py-2.5 lg:max-w-3xl dark:border-[#06C798]/30 dark:bg-[#142522]">
+                  <div className="pb-safe shrink-0 bg-gradient-to-t from-white via-white/95 to-transparent px-3 pt-2 dark:from-[#0A0A0C] dark:via-[#0A0A0C]/95">
+                    <div className="apple-glass-dock mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-2.5 rounded-[22px] px-3.5 py-2.5 lg:max-w-3xl">
                       <div className="flex min-w-0 flex-1 items-center gap-2">
                         <span
                           className={`h-2 w-2 shrink-0 rounded-full ${
                             isWorkbuddyWorking || isWorkbuddyAwaiting || activeSession?.syncState?.externalRunning
-                              ? 'bg-[#06C798] animate-pulse-dot'
-                              : 'bg-amber-400'
+                              ? 'bg-[#34C759] dark:bg-[#30D158] animate-pulse-dot'
+                              : 'bg-[#FF9500] dark:bg-[#FF9F0A]'
                           }`}
                         />
-                        <span className="truncate text-xs font-medium text-slate-700 dark:text-slate-200">
+                        <span className="truncate text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                           {isWorkbuddyWorking
                             ? bi('正在后台自动安装官方引擎并拉起扫码页，请稍候…', 'Setting up WorkBuddy engine & opening sign-in…')
                             : isWorkbuddyAwaiting
@@ -1107,7 +1118,7 @@ export function App() {
                             href={workbuddySetup.authUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#06C798] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#05B187] active:scale-95"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[#34C759] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#2DB84E] active:scale-95 dark:bg-[#30D158] dark:text-[#0A0A0C]"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                             <span>{bi('打开官方授权页', 'Open Sign-In Page')}</span>
@@ -1118,7 +1129,7 @@ export function App() {
                               type="button"
                               disabled={isWorkbuddyWorking || !bridgeOnline || connState !== 'connected'}
                               onClick={() => handleSetupWorkbuddy('internal')}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-[#06C798] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#05B187] active:scale-95 disabled:opacity-60"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[#34C759] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#2DB84E] active:scale-95 disabled:opacity-60 dark:bg-[#30D158] dark:text-[#0A0A0C]"
                             >
                               {isWorkbuddyWorking ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1139,7 +1150,7 @@ export function App() {
                                 disabled={!bridgeOnline || connState !== 'connected'}
                                 onClick={() => handleSetupWorkbuddy('external')}
                                 title={bi('海外版账号（Google / GitHub）登录', 'International account (Google / GitHub)')}
-                                className="rounded-full border border-slate-300/80 px-2.5 py-1.5 text-[11px] font-medium text-slate-600 transition hover:bg-white/70 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800/60"
+                                className="rounded-full border border-black/[0.1] px-2.5 py-1.5 text-[11px] font-medium text-[#6E6E73] transition hover:bg-black/[0.04] dark:border-white/[0.12] dark:text-[#98989D] dark:hover:bg-white/[0.06]"
                               >
                                 {bi('国际版', 'Global')}
                               </button>
@@ -1150,17 +1161,17 @@ export function App() {
                     </div>
                   </div>
                 ) : isZcodeReadonly ? (
-                  <div className="pb-safe shrink-0 bg-white/90 px-3 pt-2 backdrop-blur-md dark:bg-[#16171A]/90">
-                    <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-300/75 bg-slate-50 px-3.5 py-2.5 lg:max-w-3xl dark:border-slate-700/80 dark:bg-[#1E212B]">
+                  <div className="pb-safe shrink-0 bg-gradient-to-t from-white via-white/95 to-transparent px-3 pt-2 dark:from-[#0A0A0C] dark:via-[#0A0A0C]/95">
+                    <div className="apple-glass-dock mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-2.5 rounded-[22px] px-3.5 py-2.5 lg:max-w-3xl">
                       <div className="flex min-w-0 flex-1 items-center gap-2">
                         <span
                           className={`h-2 w-2 shrink-0 rounded-full ${
                             isZcodeWorking || isZcodeAwaiting || activeSession?.syncState?.externalRunning
-                              ? 'bg-[#4D6BFE] animate-pulse-dot'
-                              : 'bg-amber-400'
+                              ? 'bg-[#007AFF] dark:bg-[#0A84FF] animate-pulse-dot'
+                              : 'bg-[#FF9500] dark:bg-[#FF9F0A]'
                           }`}
                         />
-                        <span className="truncate text-xs font-medium text-slate-700 dark:text-slate-200">
+                        <span className="truncate text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                           {isZcodeWorking
                             ? bi('正在生成智谱 ZCode 官方授权链接，请稍候…', 'Starting official ZCode browser sign-in…')
                             : isZcodeAwaiting
@@ -1176,7 +1187,7 @@ export function App() {
                             href={zcodeSetup.authUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 active:scale-95 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[#1D1D1F] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#333336] active:scale-95 dark:bg-[#F5F5F7] dark:text-[#1D1D1F] dark:hover:bg-white"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                             <span>{bi('打开智谱授权页', 'Open Sign-In Page')}</span>
@@ -1187,7 +1198,7 @@ export function App() {
                               type="button"
                               disabled={isZcodeWorking || !bridgeOnline || connState !== 'connected'}
                               onClick={() => handleSetupZcode('internal')}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 active:scale-95 disabled:opacity-60 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[#1D1D1F] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#333336] active:scale-95 disabled:opacity-60 dark:bg-[#F5F5F7] dark:text-[#1D1D1F] dark:hover:bg-white"
                             >
                               {isZcodeWorking ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1206,7 +1217,7 @@ export function App() {
                                 disabled={!bridgeOnline || connState !== 'connected'}
                                 onClick={() => handleSetupZcode('external')}
                                 title={bi('Z.AI 国际版账号登录', 'Sign in with Z.AI Global')}
-                                className="rounded-full border border-slate-300/80 px-2.5 py-1.5 text-[11px] font-medium text-slate-600 transition hover:bg-white/70 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800/60"
+                                className="rounded-full border border-black/[0.1] px-2.5 py-1.5 text-[11px] font-medium text-[#6E6E73] transition hover:bg-black/[0.04] dark:border-white/[0.12] dark:text-[#98989D] dark:hover:bg-white/[0.06]"
                               >
                                 {bi('Z.AI 国际版', 'Z.AI')}
                               </button>
@@ -1217,11 +1228,11 @@ export function App() {
                     </div>
                   </div>
                 ) : isKimiReadonly ? (
-                  <div className="pb-safe shrink-0 bg-white/90 px-3 pt-2 backdrop-blur-md dark:bg-[#16171A]/90">
-                    <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-2.5 rounded-2xl border border-[#0A84FF]/30 bg-[#EEF6FF] px-3.5 py-2.5 lg:max-w-3xl dark:border-[#0A84FF]/30 dark:bg-[#142032]">
+                  <div className="pb-safe shrink-0 bg-gradient-to-t from-white via-white/95 to-transparent px-3 pt-2 dark:from-[#0A0A0C] dark:via-[#0A0A0C]/95">
+                    <div className="apple-glass-dock mx-auto flex w-full max-w-2xl items-center justify-between gap-2.5 rounded-[22px] px-3.5 py-2.5 lg:max-w-3xl">
                       <div className="flex min-w-0 items-center gap-2">
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-amber-400" />
-                        <span className="truncate text-xs font-medium text-slate-700 dark:text-slate-200">
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF9500] dark:bg-[#FF9F0A]" />
+                        <span className="truncate text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                           {bi(
                             'Kimi 桌面端未运行（只读同步历史）· 打开 Kimi 桌面端后自动解锁实时收发',
                             'Kimi Desktop is closed (read-only history) · Open Kimi Desktop to unlock live chat',
@@ -1231,7 +1242,7 @@ export function App() {
                       <button
                         type="button"
                         onClick={handleRefreshWorkspace}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0A84FF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0071E3] active:scale-95"
+                        className="apple-btn-primary inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold active:scale-95"
                       >
                         <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
                         <span>{bi('刷新检测', 'Retry')}</span>
@@ -1239,17 +1250,17 @@ export function App() {
                     </div>
                   </div>
                 ) : activeSession?.writable === false ? (
-                  <div className="pb-safe shrink-0 bg-white/90 px-3 pt-2 backdrop-blur-md dark:bg-[#16171A]/90">
-                    <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-2.5 rounded-2xl border border-slate-200/90 bg-[#F4F6FA] px-3.5 py-2.5 lg:max-w-3xl dark:border-slate-700/80 dark:bg-[#21232B]">
+                  <div className="pb-safe shrink-0 bg-gradient-to-t from-white via-white/95 to-transparent px-3 pt-2 dark:from-[#0A0A0C] dark:via-[#0A0A0C]/95">
+                    <div className="apple-glass-dock mx-auto flex w-full max-w-2xl items-center justify-between gap-2.5 rounded-[22px] px-3.5 py-2.5 lg:max-w-3xl">
                       <div className="flex min-w-0 items-center gap-2">
                         <span
                           className={`h-2 w-2 shrink-0 rounded-full ${
                             activeSession?.syncState?.externalRunning
-                              ? 'bg-emerald-500 animate-pulse-dot'
-                              : 'bg-slate-400 dark:bg-slate-500'
+                              ? 'bg-[#34C759] dark:bg-[#30D158] animate-pulse-dot'
+                              : 'bg-[#8E8E93]'
                           }`}
                         />
-                        <span className="truncate text-xs font-medium text-slate-600 dark:text-slate-300">
+                        <span className="truncate text-xs font-medium text-[#6E6E73] dark:text-[#AEAEB2]">
                           {activeSession?.syncState?.externalRunning
                             ? bi('Claude Desktop 正在电脑端执行 · 实时只读同步中', 'Claude Desktop running on PC · Live read-only sync')
                             : bi('Claude Desktop (Cowork) 只读同步视图', 'Claude Desktop (Cowork) read-only mirror')}
@@ -1258,7 +1269,7 @@ export function App() {
                       <button
                         type="button"
                         onClick={() => openNewChatModal(activeSession?.cwd || '', activeSession?.app || 'claude')}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#4D6BFE] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#3B59ED] active:scale-95"
+                        className="apple-btn-primary inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold active:scale-95"
                       >
                         <SquarePen className="h-3.5 w-3.5" />
                         <span>{bi('同目录新建可写对话', 'New Writable Chat')}</span>

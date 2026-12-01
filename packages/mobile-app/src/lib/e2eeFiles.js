@@ -10,6 +10,8 @@ const MAX_SINGLE_CACHED_FILE_BYTES = 12 * 1024 * 1024 // Skip caching >12 MB blo
 const NATIVE_EXPORT_CHUNK_BYTES = 512 * 1024 // 512 KB base64 bridge chunks (~682 KB string) -> zero Android OOM!
 /** @type {Map<string, { blob: Blob, url: string, filename: string, mimeType: string, size: number, path: string, ts: number }>} */
 const deliverableCache = new Map()
+/** @type {Map<string, { uri: string, filename: string, mimeType: string, size: number, ts: number }>} */
+const savedDeliverables = new Map()
 /** @type {Map<string, Promise<any>>} */
 const inflightFileLoads = new Map()
 let fileCacheEpoch = 0
@@ -71,6 +73,7 @@ export function clearE2eeDeliverableCache() {
     }
   }
   deliverableCache.clear()
+  savedDeliverables.clear()
   deliverableCacheBytes = 0
   inflightFileLoads.clear()
 }
@@ -78,6 +81,30 @@ export function clearE2eeDeliverableCache() {
 export function getCachedDeliverableFile(rawPath, context = {}) {
   const key = makeCacheKey(rawPath, context)
   return deliverableCache.get(key) || null
+}
+
+export function getSavedDeliverableHandle(rawPath, context = {}) {
+  const key = makeCacheKey(rawPath, context)
+  return savedDeliverables.get(key) || null
+}
+
+export function recordSavedDeliverableHandle(rawPath, context = {}, info = {}) {
+  const key = makeCacheKey(rawPath, context)
+  const record = {
+    uri: String(info?.uri || ''),
+    filename: String(info?.filename || getDeliverableName(rawPath, 'document')),
+    mimeType: String(info?.mimeType || 'application/octet-stream'),
+    size: Number(info?.size || 0),
+    ts: Date.now(),
+  }
+  savedDeliverables.delete(key)
+  savedDeliverables.set(key, record)
+  while (savedDeliverables.size > 64) {
+    const oldest = savedDeliverables.keys().next().value
+    if (!oldest) break
+    savedDeliverables.delete(oldest)
+  }
+  return record
 }
 
 /**
@@ -227,8 +254,14 @@ export async function saveOrShareBlobNatively(blob, { filename = 'document', mim
           chunkBase64: uint8ToBase64(new Uint8Array(sliceBuf)),
         })
       }
-      await plugin.finishExport({ exportId, cancel: false })
-      return true
+      const res = await plugin.finishExport({ exportId, cancel: false })
+      return {
+        ok: true,
+        uri: String(res?.uri || ''),
+        filename: cleanFilename,
+        mimeType: cleanMime,
+        size: Number(blob.size || 0),
+      }
     } catch (err) {
       await plugin.finishExport({ exportId, cancel: true }).catch(() => {})
       throw err
@@ -236,13 +269,19 @@ export async function saveOrShareBlobNatively(blob, { filename = 'document', mim
   }
 
   const dataBase64 = await blobToBase64(blob)
-  await plugin.saveAndShare({
+  const res = await plugin.saveAndShare({
     filename: cleanFilename,
     mimeType: cleanMime,
     dataBase64,
     mode: cleanMode,
   })
-  return true
+  return {
+    ok: true,
+    uri: String(res?.uri || ''),
+    filename: cleanFilename,
+    mimeType: cleanMime,
+    size: Number(blob.size || 0),
+  }
 }
 
 /**
@@ -271,6 +310,7 @@ export async function streamExportDeliverableDirect(rawPath, context = {}, { mod
   }
   const mimeType = String(result?.mimeType || 'application/octet-stream')
   const filename = String(result?.filename || getDeliverableName(target, 'download'))
+  const fileSize = Number(result?.size || 0)
   const { exportId } = await plugin.openExport({
     filename,
     mimeType,
@@ -279,7 +319,7 @@ export async function streamExportDeliverableDirect(rawPath, context = {}, { mod
   try {
     await client.downloadP2pBulk(result.streamId, {
       mimeType,
-      size: Number(result?.size || 0),
+      size: fileSize,
       bridgeId,
       onProgress,
       onPlainChunk: async (plainChunk) => {
@@ -292,8 +332,14 @@ export async function streamExportDeliverableDirect(rawPath, context = {}, { mod
         }
       },
     })
-    await plugin.finishExport({ exportId, cancel: false })
-    return true
+    const res = await plugin.finishExport({ exportId, cancel: false })
+    const saved = recordSavedDeliverableHandle(target, context, {
+      uri: res?.uri || '',
+      filename,
+      mimeType,
+      size: fileSize,
+    })
+    return saved
   } catch (err) {
     await plugin.finishExport({ exportId, cancel: true }).catch(() => {})
     throw err
@@ -365,8 +411,9 @@ function isCapacitorMobile() {
  * In Android/iOS Capacitor WebViews, `<a download="blob:...">` is ignored by default, so we use
  * our native `AllinOneFiles` Capacitor plugin (Android MediaStore / iOS Photos & Share Sheet) first.
  */
-export async function triggerDeliverableDownload(entry) {
+export async function triggerDeliverableDownload(entry, rawPath = '', context = null) {
   if (!entry?.blob || !entry?.url) return false
+  const targetPath = rawPath || entry.path || ''
 
   if (getNativeMobileFilesPlugin()) {
     const saved = await saveOrShareBlobNatively(entry.blob, {
@@ -375,14 +422,25 @@ export async function triggerDeliverableDownload(entry) {
       mode: 'save',
     })
     if (saved) {
+      if (targetPath && context) {
+        recordSavedDeliverableHandle(targetPath, context, saved)
+      }
       scheduleEphemeralDeliverableRevoke(entry, 5_000)
-      return true
+      return saved
     }
   }
 
   if (isCapacitorMobile() && canNativeShareFiles()) {
     const shared = await shareDeliverableFile(entry)
     if (shared) {
+      if (targetPath && context) {
+        recordSavedDeliverableHandle(targetPath, context, {
+          uri: typeof shared === 'object' ? shared.uri : '',
+          filename: entry.filename,
+          mimeType: entry.mimeType,
+          size: entry.size,
+        })
+      }
       scheduleEphemeralDeliverableRevoke(entry, 5_000)
       return true
     }
@@ -403,5 +461,80 @@ export async function triggerDeliverableDownload(entry) {
     // Revoke uncached (>12 MB) temporary download Blob URLs after browser download starts
     scheduleEphemeralDeliverableRevoke(entry, 60_000)
   }
+  if (targetPath && context) {
+    recordSavedDeliverableHandle(targetPath, context, {
+      uri: '',
+      filename: entry.filename,
+      mimeType: entry.mimeType,
+      size: entry.size,
+    })
+  }
   return true
+}
+
+/**
+ * Open a previously downloaded deliverable directly:
+ *  - iOS / Android native plugin (`openFile`): opens via QuickLook / UIDocumentInteractionController / Android ACTION_VIEW
+ *  - HTML previewable deliverables: opens inside our isolated HtmlPreviewModal sandbox
+ *  - Web / Remote Desktop cached blobs: opens in a new browser tab (or native share / re-download fallback)
+ */
+export async function openSavedDeliverableFile(rawPath, context = {}, { previewable = false, fallbackFilename = '' } = {}) {
+  const saved = getSavedDeliverableHandle(rawPath, context)
+  const plugin = getNativeMobileFilesPlugin()
+
+  // 1. Native iOS QuickLook / Android ACTION_VIEW when we have a saved native URI & native `openFile` support
+  if (plugin && typeof plugin.openFile === 'function' && saved?.uri) {
+    try {
+      await plugin.openFile({
+        uri: saved.uri,
+        filename: saved.filename || fallbackFilename || getDeliverableName(rawPath, 'document'),
+        mimeType: saved.mimeType || 'application/octet-stream',
+      })
+      return true
+    } catch {
+      // Saved file may have been pruned or removed by the user — fall through to re-fetch & open
+    }
+  }
+
+  // 2. HTML files on Web / older mobile builds -> open directly in isolated sandbox preview
+  if (previewable && context?.onOpenHtmlPreview) {
+    const entry = await fetchE2eeDeliverableFile(rawPath, context)
+    const htmlText = await entry.blob.text()
+    context.onOpenHtmlPreview({
+      html: htmlText,
+      filename: entry.filename || fallbackFilename || getDeliverableName(rawPath, 'preview.html'),
+      size: entry.size,
+      entry,
+    })
+    return true
+  }
+
+  // 3. Cached or freshly fetched blob -> open via native share/preview on mobile or new tab on web/desktop
+  const entry = await fetchE2eeDeliverableFile(rawPath, context)
+  if (plugin) {
+    const res = await saveOrShareBlobNatively(entry.blob, {
+      filename: entry.filename || fallbackFilename || 'document',
+      mimeType: entry.mimeType || entry.blob.type || 'application/octet-stream',
+      mode: 'share',
+    })
+    if (res && typeof plugin.openFile === 'function' && res.uri) {
+      recordSavedDeliverableHandle(rawPath, context, res)
+    }
+    return Boolean(res)
+  }
+
+  if (entry.url && typeof window !== 'undefined') {
+    const mime = String(entry.mimeType || '').toLowerCase()
+    const inlineOpenable =
+      mime.startsWith('application/pdf') ||
+      mime.startsWith('text/') ||
+      mime.startsWith('image/') ||
+      mime === 'application/json'
+    if (inlineOpenable) {
+      const opened = window.open(entry.url, '_blank', 'noopener,noreferrer')
+      if (opened) return true
+    }
+  }
+
+  return await triggerDeliverableDownload(entry, rawPath, context)
 }

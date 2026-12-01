@@ -99,15 +99,15 @@ const SessionRow = React.memo(function SessionRow({
         onSelectSession(session)
         onCloseDrawer()
       }}
-      className={`group flex w-full flex-col rounded-xl px-2.5 py-2 text-left transition-all duration-150 active:scale-[0.985] ${
+      className={`group flex w-full flex-col rounded-[11px] px-2.5 py-2 text-left transition-all duration-150 active:scale-[0.985] ${
         isActive
-          ? 'bg-[#E9EEFF] text-[#2842C9] dark:bg-[#273154] dark:text-white'
-          : 'hover:bg-slate-200/50 dark:hover:bg-slate-800/60'
+          ? 'bg-[#007AFF]/11 text-[#007AFF] dark:bg-[#0A84FF]/20 dark:text-white'
+          : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.055]'
       }`}
     >
       <div className="flex items-center gap-2">
         <VendorBadge app={session.app} size="xs" active={session.status === 'running' || hasPendingPrompt} />
-        <span className="flex-1 truncate text-[13px] font-medium text-slate-800 dark:text-slate-100">
+        <span className={`flex-1 truncate text-[13px] tracking-[-0.008em] ${isActive ? 'font-semibold text-[#007AFF] dark:text-white' : 'font-medium text-[#1D1D1F] dark:text-[#E5E5EA]'}`}>
           {session.title}
         </span>
         {(session.source === 'claude-desktop-cowork' ||
@@ -188,31 +188,31 @@ export const SidebarSessionList = React.memo(function SidebarSessionList({
           return (
             <div
               key={group.key}
-              className="overflow-hidden rounded-2xl border border-slate-200/60 bg-white/70 dark:border-slate-800/80 dark:bg-[#20232B]/70"
+              className="overflow-hidden rounded-[15px] border border-black/[0.055] bg-white/80 dark:border-white/[0.07] dark:bg-white/[0.035]"
             >
               <div className="flex items-center gap-1 pr-1.5">
                 <button
                   type="button"
                   onClick={() => onToggleProject(group.key, expanded)}
-                  className="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 text-left transition-colors hover:bg-slate-100/60 dark:hover:bg-slate-800/40"
+                  className="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 text-left transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
                 >
                   <ChevronRight
-                    className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-200 ${
+                    className={`h-3.5 w-3.5 shrink-0 text-[#86868B] transition-transform duration-200 ${
                       expanded ? 'rotate-90' : ''
                     }`}
                   />
                   {expanded ? (
-                    <FolderOpen className="h-3.5 w-3.5 shrink-0 text-[#4D6BFE]" />
+                    <FolderOpen className="h-3.5 w-3.5 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
                   ) : (
-                    <Folder className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    <Folder className="h-3.5 w-3.5 shrink-0 text-[#86868B]" />
                   )}
-                  <span className="flex-1 truncate text-[12.5px] font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="flex-1 truncate text-[12.5px] font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#E5E5EA]">
                     {group.label}
                   </span>
                   {group.hasRunning && (
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 animate-pulse-dot" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#34C759] dark:bg-[#30D158] animate-pulse-dot" />
                   )}
-                  <span className="shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                  <span className="shrink-0 rounded-full bg-black/[0.05] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[#6E6E73] dark:bg-white/[0.07] dark:text-[#A1A1A6]">
                     {group.items.length}
                   </span>
                 </button>
@@ -225,7 +225,7 @@ export const SidebarSessionList = React.memo(function SidebarSessionList({
                       onClose()
                       onNewChat(group.cwd, filterApp !== 'all' ? filterApp : '')
                     }}
-                    className="rounded-lg p-1 text-slate-400 hover:bg-slate-200/70 hover:text-[#4D6BFE] dark:hover:bg-slate-700/70"
+                    className="rounded-full p-1 text-[#86868B] transition hover:bg-black/[0.05] hover:text-[#007AFF] dark:hover:bg-white/[0.08] dark:hover:text-[#0A84FF]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -233,7 +233,7 @@ export const SidebarSessionList = React.memo(function SidebarSessionList({
               </div>
 
               {expanded && (
-                <div className="animate-reveal-down space-y-0.5 border-t border-slate-100 px-1.5 py-1.5 dark:border-slate-800/80">
+                <div className="animate-reveal-down space-y-0.5 border-t border-black/[0.05] px-1.5 py-1.5 dark:border-white/[0.06]">
                   {group.items.map((s) => (
                     <SessionRow
                       key={s.id}

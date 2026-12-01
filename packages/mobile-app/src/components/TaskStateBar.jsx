@@ -83,22 +83,22 @@ function PlanDocModal({ planDoc, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-label={planDoc?.title || 'Plan'}
-      className="animate-fullscreen-in fixed inset-0 z-[92] flex flex-col bg-white dark:bg-[#16181F]"
+      className="animate-fullscreen-in fixed inset-0 z-[92] flex flex-col bg-white dark:bg-[#0A0A0C]"
     >
       <div
         className={`${
           isMacDesktop ? 'pt-9' : 'pt-safe'
-        } shrink-0 border-b border-slate-200/80 bg-white px-4 pb-2.5 dark:border-slate-800 dark:bg-[#16181F]`}
+        } apple-glass-header shrink-0 px-4 pb-2.5`}
       >
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 pt-1.5 lg:max-w-3xl">
           <div className="flex min-w-0 items-center gap-2">
-            <FileText className="h-4 w-4 shrink-0 text-[#4D6BFE]" />
+            <FileText className="h-4 w-4 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
             <div className="min-w-0">
-              <div className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+              <div className="truncate text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {planDoc?.title || bi('执行计划', 'Plan')}
               </div>
               {planDoc?.path && (
-                <div className="truncate font-mono text-[10.5px] text-slate-400 dark:text-slate-500">
+                <div className="truncate font-mono text-[10.5px] text-[#8E8E93]">
                   {planDoc.path}
                 </div>
               )}
@@ -108,7 +108,7 @@ function PlanDocModal({ planDoc, onClose }) {
             type="button"
             onClick={() => onClose?.()}
             aria-label={bi('关闭计划预览', 'Close plan preview')}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 active:scale-95 dark:text-slate-400 dark:hover:bg-[#252936] dark:hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#6E6E73] transition hover:bg-black/[0.06] hover:text-[#1D1D1F] active:scale-95 dark:text-[#98989D] dark:hover:bg-white/[0.09] dark:hover:text-[#F5F5F7]"
           >
             <X className="h-4.5 w-4.5" />
           </button>
@@ -118,12 +118,12 @@ function PlanDocModal({ planDoc, onClose }) {
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
         <div className="mx-auto w-full max-w-2xl lg:max-w-3xl">
           {loading ? (
-            <div className="flex items-center justify-center gap-2 py-16 text-xs text-slate-400">
-              <Loader2 className="h-4 w-4 animate-spin text-[#4D6BFE]" />
+            <div className="flex items-center justify-center gap-2 py-16 text-xs text-[#8E8E93]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
               <span>{bi('正在通过端到端加密通道加载计划文档...', 'Loading plan document via E2EE...')}</span>
             </div>
           ) : errorMsg ? (
-            <div className="flex items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
+            <div className="flex items-start gap-2 rounded-[16px] border border-[#FF3B30]/25 bg-[#FF3B30]/[0.08] px-3.5 py-2.5 text-xs text-[#C92A22] dark:border-[#FF453A]/30 dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{errorMsg}</span>
             </div>
@@ -131,8 +131,8 @@ function PlanDocModal({ planDoc, onClose }) {
             <SectionErrorBoundary name="plan-doc" compact resetKey={planDoc?.path || planDoc?.title}>
               <Suspense
                 fallback={
-                  <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-400">
-                    <Loader2 className="h-4 w-4 animate-spin text-[#4D6BFE]" />
+                  <div className="flex items-center justify-center gap-2 py-12 text-xs text-[#8E8E93]">
+                    <Loader2 className="h-4 w-4 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
                   </div>
                 }
               >
@@ -150,21 +150,21 @@ function PlanDocModal({ planDoc, onClose }) {
 function StepStatusIcon({ status, running }) {
   switch (status) {
     case 'done':
-      return <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+      return <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34C759] dark:text-[#30D158]" />
     case 'in_progress':
       return running ? (
-        <Loader2 className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-spin text-[#4D6BFE]" />
+        <Loader2 className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
       ) : (
         <span className="mt-1.5 flex h-2.5 w-2.5 shrink-0 items-center justify-center">
-          <span className="h-2 w-2 rounded-full bg-[#4D6BFE]" />
+          <span className="h-2 w-2 rounded-full bg-[#007AFF] dark:bg-[#0A84FF]" />
         </span>
       )
     case 'failed':
-      return <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-500" />
+      return <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF3B30] dark:text-[#FF453A]" />
     case 'skipped':
-      return <MinusCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-slate-500" />
+      return <MinusCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8E8E93]" />
     default:
-      return <Circle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-300 dark:text-slate-600" />
+      return <Circle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-black/20 dark:text-white/20" />
   }
 }
 
@@ -310,7 +310,7 @@ export const TaskStateBar = React.memo(function TaskStateBar({ sessionId = '', t
   const goalBadge = goal ? formatGoalStatusBadge(goal.status, bi) : null
 
   return (
-    <div className="shrink-0 border-b border-slate-200/75 bg-slate-50/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#1A1C24]/95">
+    <div className="shrink-0 border-b border-black/[0.06] bg-[#F5F5F7]/85 backdrop-blur-xl dark:border-white/[0.07] dark:bg-[#111114]/90">
       <div className="mx-auto w-full max-w-2xl lg:max-w-3xl">
         {/* Collapsed slim single-line header */}
         <div className="flex items-center gap-1.5 px-3.5 py-1.5">
@@ -321,24 +321,24 @@ export const TaskStateBar = React.memo(function TaskStateBar({ sessionId = '', t
             className="flex min-w-0 flex-1 items-center gap-2 text-left disabled:cursor-default"
           >
             {running && !allDone ? (
-              <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#4D6BFE]" />
+              <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
             ) : failedSteps > 0 ? (
-              <XCircle className="h-3.5 w-3.5 shrink-0 text-rose-500" />
+              <XCircle className="h-3.5 w-3.5 shrink-0 text-[#FF3B30] dark:text-[#FF453A]" />
             ) : allDone ? (
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#34C759] dark:text-[#30D158]" />
             ) : mode === 'goal' || goal ? (
-              <Target className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+              <Target className="h-3.5 w-3.5 shrink-0 text-[#FF9500] dark:text-[#FF9F0A]" />
             ) : (
-              <ListChecks className="h-3.5 w-3.5 shrink-0 text-[#4D6BFE]" />
+              <ListChecks className="h-3.5 w-3.5 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
             )}
 
             {mode === 'plan' && (
-              <span className="shrink-0 rounded-full bg-[#4D6BFE]/12 px-1.5 py-0.5 text-[10px] font-semibold text-[#3552E8] dark:bg-[#4D6BFE]/22 dark:text-[#9AB0FF]">
+              <span className="shrink-0 rounded-full bg-[#007AFF]/11 px-1.5 py-0.5 text-[10px] font-semibold text-[#007AFF] dark:bg-[#0A84FF]/18 dark:text-[#409CFF]">
                 Plan
               </span>
             )}
             {mode === 'goal' && (
-              <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+              <span className="shrink-0 rounded-full bg-[#FF9500]/14 px-1.5 py-0.5 text-[10px] font-semibold text-[#9A5B00] dark:bg-[#FF9F0A]/18 dark:text-[#FFD170]">
                 Goal
               </span>
             )}
@@ -346,8 +346,8 @@ export const TaskStateBar = React.memo(function TaskStateBar({ sessionId = '', t
             <span
               className={`min-w-0 flex-1 truncate text-xs font-medium ${
                 allDone
-                  ? 'text-slate-500 dark:text-slate-400'
-                  : 'text-slate-700 dark:text-slate-200'
+                  ? 'text-[#8E8E93]'
+                  : 'text-[#1D1D1F] dark:text-[#F5F5F7]'
               }`}
             >
               {summaryText}
@@ -357,8 +357,8 @@ export const TaskStateBar = React.memo(function TaskStateBar({ sessionId = '', t
               <span
                 className={`shrink-0 font-mono text-[11px] font-semibold ${
                   allDone
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'text-[#34C759] dark:text-[#30D158]'
+                    : 'text-[#6E6E73] dark:text-[#98989D]'
                 }`}
               >
                 {doneSteps}/{totalSteps}
@@ -367,7 +367,7 @@ export const TaskStateBar = React.memo(function TaskStateBar({ sessionId = '', t
 
             {canExpand && (
               <ChevronDown
-                className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-200 ${
+                className={`h-3.5 w-3.5 shrink-0 text-[#8E8E93] transition-transform duration-200 ${
                   expanded ? 'rotate-180' : ''
                 }`}
               />
@@ -378,10 +378,10 @@ export const TaskStateBar = React.memo(function TaskStateBar({ sessionId = '', t
             <button
               type="button"
               onClick={() => setPlanOpen(true)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200/80 bg-white px-2 py-0.5 text-[10.5px] font-medium text-slate-600 transition hover:border-[#4D6BFE]/50 hover:text-[#4D6BFE] active:scale-95 dark:border-slate-700 dark:bg-[#232630] dark:text-slate-300"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-black/[0.08] bg-white px-2.5 py-0.5 text-[10.5px] font-medium text-[#1D1D1F] transition hover:border-[#007AFF]/45 hover:text-[#007AFF] active:scale-95 dark:border-white/[0.1] dark:bg-[#1C1C20] dark:text-[#F5F5F7] dark:hover:border-[#0A84FF]/50 dark:hover:text-[#409CFF]"
               title={planDoc.title}
             >
-              <FileText className="h-3 w-3 text-[#4D6BFE]" />
+              <FileText className="h-3 w-3 text-[#007AFF] dark:text-[#0A84FF]" />
               <span>{bi('计划', 'Plan')}</span>
             </button>
           )}
@@ -389,20 +389,20 @@ export const TaskStateBar = React.memo(function TaskStateBar({ sessionId = '', t
 
         {/* Expanded detail drawer */}
         {expanded && canExpand && (
-          <div className="animate-reveal-down space-y-2 border-t border-slate-200/60 px-3.5 pt-2 pb-2.5 dark:border-slate-800/80">
+          <div className="animate-reveal-down space-y-2 border-t border-black/[0.06] px-3.5 pt-2 pb-2.5 dark:border-white/[0.07]">
             {goal && (
               <div className="flex items-start gap-2 text-xs">
                 <span className={`mt-0.5 shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${goalBadge.cls}`}>
                   {goalBadge.label}
                 </span>
-                <span className="min-w-0 flex-1 leading-relaxed text-slate-700 dark:text-slate-200">
+                <span className="min-w-0 flex-1 leading-relaxed text-[#1D1D1F] dark:text-[#F5F5F7]">
                   {goal.objective}
                 </span>
               </div>
             )}
 
             {focus && (!activeStep || focus !== activeStep.title) && (!goal || focus !== goal.objective) && (
-              <div className="text-[11.5px] leading-snug text-slate-500 dark:text-slate-400">
+              <div className="text-[11.5px] leading-snug text-[#6E6E73] dark:text-[#98989D]">
                 {focus}
               </div>
             )}
@@ -415,12 +415,12 @@ export const TaskStateBar = React.memo(function TaskStateBar({ sessionId = '', t
                     <span
                       className={`min-w-0 flex-1 leading-snug ${
                         step.status === 'done' || step.status === 'skipped'
-                          ? 'text-slate-400 line-through decoration-slate-300 dark:text-slate-500 dark:decoration-slate-600'
+                          ? 'text-[#8E8E93] line-through decoration-black/20 dark:decoration-white/20'
                           : step.status === 'in_progress'
-                            ? 'font-semibold text-slate-900 dark:text-white'
+                            ? 'font-semibold text-[#1D1D1F] dark:text-white'
                             : step.status === 'failed'
-                              ? 'text-rose-600 dark:text-rose-400'
-                              : 'text-slate-600 dark:text-slate-300'
+                              ? 'text-[#FF3B30] dark:text-[#FF453A]'
+                              : 'text-[#6E6E73] dark:text-[#AEAEB2]'
                       }`}
                     >
                       {step.title}
@@ -435,9 +435,9 @@ export const TaskStateBar = React.memo(function TaskStateBar({ sessionId = '', t
                 <button
                   type="button"
                   onClick={() => setPlanOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/85 bg-white px-2.5 py-1 text-[11.5px] font-medium text-slate-700 transition hover:border-[#4D6BFE]/50 hover:text-[#4D6BFE] active:scale-95 dark:border-slate-700 dark:bg-[#232630] dark:text-slate-200"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1 text-[11.5px] font-medium text-[#1D1D1F] transition hover:border-[#007AFF]/45 hover:text-[#007AFF] active:scale-95 dark:border-white/[0.1] dark:bg-[#1C1C20] dark:text-[#F5F5F7]"
                 >
-                  <FileText className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                  <FileText className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#0A84FF]" />
                   <span className="max-w-[240px] truncate">{bi(`查看计划：${planDoc.title}`, `View Plan: ${planDoc.title}`)}</span>
                 </button>
               </div>
@@ -448,14 +448,14 @@ export const TaskStateBar = React.memo(function TaskStateBar({ sessionId = '', t
 
       {/* Subtle 2px progress track along bottom edge when steps exist */}
       {totalSteps > 0 && (
-        <div className="h-[2px] w-full bg-slate-200/70 dark:bg-slate-800/80">
+        <div className="h-[2px] w-full bg-black/[0.06] dark:bg-white/[0.07]">
           <div
             className={`h-full transition-all duration-300 ${
               failedSteps > 0
-                ? 'bg-rose-500'
+                ? 'bg-[#FF3B30] dark:bg-[#FF453A]'
                 : allDone
-                  ? 'bg-emerald-500'
-                  : 'bg-[#4D6BFE]'
+                  ? 'bg-[#34C759] dark:bg-[#30D158]'
+                  : 'bg-[#007AFF] dark:bg-[#0A84FF]'
             }`}
             style={{ width: `${Math.max(allDone ? 100 : 4, progressPct)}%` }}
           />

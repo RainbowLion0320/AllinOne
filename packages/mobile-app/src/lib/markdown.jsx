@@ -285,9 +285,9 @@ const CodeBlock = React.memo(function CodeBlock({ language, code }) {
   }
 
   return (
-    <div className="my-2.5 max-w-full overflow-hidden rounded-2xl border border-slate-200/85 bg-[#F7F9FC] dark:border-slate-700/80 dark:bg-[#191B23]">
-      <div className="flex items-center justify-between gap-2 border-b border-slate-200/75 bg-slate-100/70 px-3.5 py-1.5 text-[11px] font-medium text-slate-500 dark:border-slate-700/70 dark:bg-[#20232E] dark:text-slate-400">
-        <span className="truncate font-mono uppercase tracking-wide text-[10.5px]">
+    <div className="my-3 max-w-full overflow-hidden rounded-[16px] border border-black/[0.08] bg-[#F5F5F7] dark:border-white/[0.09] dark:bg-[#131317]">
+      <div className="flex items-center justify-between gap-2 border-b border-black/[0.06] bg-black/[0.025] px-3.5 py-2 text-[11px] font-medium text-[#6E6E73] dark:border-white/[0.07] dark:bg-white/[0.03] dark:text-[#98989D]">
+        <span className="truncate font-mono uppercase tracking-[0.06em] text-[10.5px]">
           {language || 'code'}
         </span>
         <div className="flex shrink-0 items-center gap-1">
@@ -295,10 +295,10 @@ const CodeBlock = React.memo(function CodeBlock({ language, code }) {
             type="button"
             onClick={() => setWrap((v) => !v)}
             title={wrap ? bi('取消自动换行', 'Disable wrap') : bi('自动换行', 'Wrap lines')}
-            className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 transition ${
+            className={`inline-flex items-center gap-1 rounded-[8px] px-1.5 py-0.5 transition ${
               wrap
-                ? 'bg-[#4D6BFE]/12 text-[#4D6BFE] dark:bg-[#4D6BFE]/20 dark:text-[#96AEFF]'
-                : 'hover:bg-slate-200/70 dark:hover:bg-slate-700/60'
+                ? 'bg-[#007AFF]/12 text-[#007AFF] dark:bg-[#0A84FF]/20 dark:text-[#409CFF]'
+                : 'hover:bg-black/[0.06] dark:hover:bg-white/[0.08]'
             }`}
           >
             <WrapText className="h-3.5 w-3.5" />
@@ -306,15 +306,15 @@ const CodeBlock = React.memo(function CodeBlock({ language, code }) {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 transition hover:bg-slate-200/70 dark:hover:bg-slate-700/60"
+            className="inline-flex items-center gap-1 rounded-[8px] px-1.5 py-0.5 transition hover:bg-black/[0.06] dark:hover:bg-white/[0.08]"
           >
-            {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? <Check className="h-3.5 w-3.5 text-[#34C759] dark:text-[#30D158]" /> : <Copy className="h-3.5 w-3.5" />}
             <span>{copied ? t('common.copied') : t('common.copy')}</span>
           </button>
         </div>
       </div>
       <pre
-        className={`max-w-full p-3.5 font-mono text-[12.5px] leading-relaxed text-slate-800 dark:text-slate-200 ${
+        className={`max-w-full p-3.5 font-mono text-[12.5px] leading-[1.65] text-[#1D1D1F] dark:text-[#E5E5EA] ${
           wrap ? 'overflow-x-hidden whitespace-pre-wrap break-words [overflow-wrap:anywhere]' : 'overflow-x-auto'
         }`}
       >
@@ -344,7 +344,7 @@ function ImageChip({ target, label, imageContext }) {
     return (
       <span
         title={bi('已拦截不安全/内网图片地址', 'Blocked unsafe / private image URL')}
-        className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 align-baseline text-[12px] font-medium text-rose-600 dark:bg-rose-950/45 dark:text-rose-300"
+        className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-lg bg-[#FF3B30]/10 px-2 py-0.5 align-baseline text-[12px] font-medium text-[#C92A22] dark:bg-[#FF453A]/16 dark:text-[#FF8A80]"
       >
         <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
         <span className="truncate">{bi('已拦截图片', 'Blocked image')}</span>
@@ -361,7 +361,7 @@ function ImageChip({ target, label, imageContext }) {
           index: 0,
         })
       }
-      className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-lg bg-[#EEF2FF] px-2 py-0.5 align-baseline text-[13px] font-medium text-[#3552E8] transition hover:bg-[#E0E7FF] active:scale-95 dark:bg-[#273154] dark:text-[#96AEFF]"
+      className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-[8px] bg-[#007AFF]/10 px-2 py-0.5 align-baseline text-[13px] font-medium text-[#007AFF] transition hover:bg-[#007AFF]/16 active:scale-95 dark:bg-[#0A84FF]/16 dark:text-[#409CFF] dark:hover:bg-[#0A84FF]/24"
     >
       <ImageIcon className="h-3.5 w-3.5 shrink-0" />
       <span className="truncate">{displayLabel}</span>
@@ -416,7 +416,7 @@ function DeliverableChip({ target, label, imageContext }) {
           ? bi(`点击在安全沙盒中预览 ${displayLabel}`, `Preview ${displayLabel} in sandbox`)
           : bi(`点击下载 ${displayLabel}`, `Download ${displayLabel}`)
       }
-      className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-lg bg-[#EEF2FF] px-2 py-0.5 align-baseline text-[13px] font-medium text-[#3552E8] transition hover:bg-[#E0E7FF] active:scale-95 disabled:opacity-60 dark:bg-[#273154] dark:text-[#96AEFF] dark:hover:bg-[#313D66]"
+      className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-[8px] bg-[#007AFF]/10 px-2 py-0.5 align-baseline text-[13px] font-medium text-[#007AFF] transition hover:bg-[#007AFF]/16 active:scale-95 disabled:opacity-60 dark:bg-[#0A84FF]/16 dark:text-[#409CFF] dark:hover:bg-[#0A84FF]/24"
     >
       {busy ? (
         <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
@@ -445,8 +445,8 @@ function RichBlockquote({ children }) {
     const firstRest = alertMatch[2]
     const remainingChildren = childArr.slice(1)
     return (
-      <div className={`my-2.5 rounded-2xl border px-3.5 py-2.5 text-[14px] leading-relaxed break-words [overflow-wrap:anywhere] ${spec.box}`}>
-        <div className={`mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide ${spec.title}`}>
+      <div className={`my-2.5 rounded-[16px] border px-3.5 py-2.5 text-[14px] leading-relaxed break-words [overflow-wrap:anywhere] ${spec.box}`}>
+        <div className={`mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide ${spec.title}`}>
           <Icon className="h-3.5 w-3.5 shrink-0" />
           <span>{lang === 'en' ? spec.labelEn : spec.labelZh}</span>
         </div>
@@ -457,7 +457,7 @@ function RichBlockquote({ children }) {
   }
 
   return (
-    <blockquote className="my-2.5 rounded-r-xl border-l-3 border-[#4D6BFE]/60 bg-slate-50/75 py-1.5 pr-3 pl-3.5 text-[14px] leading-relaxed break-words [overflow-wrap:anywhere] text-slate-600 dark:bg-white/[0.025] dark:text-slate-300">
+    <blockquote className="my-2.5 rounded-r-[12px] border-l-[3px] border-[#007AFF]/50 bg-black/[0.025] py-1.5 pr-3 pl-3.5 text-[14px] leading-relaxed break-words [overflow-wrap:anywhere] text-[#6E6E73] dark:border-[#0A84FF]/55 dark:bg-white/[0.03] dark:text-[#AEAEB2]">
       {children}
     </blockquote>
   )
@@ -473,7 +473,7 @@ function MarkdownCode({ className, children }) {
     return <ImageChip target={textVal} label={getImageLabel(textVal)} imageContext={imageActions} />
   }
   return (
-    <code className="rounded-md bg-slate-100/95 px-1.5 py-0.5 font-mono text-[0.86em] break-words [overflow-wrap:anywhere] text-[#3552E8] dark:bg-[#242836] dark:text-[#9AB0FF]">
+    <code className="rounded-[6px] bg-black/[0.055] px-1.5 py-0.5 font-mono text-[0.86em] break-words [overflow-wrap:anywhere] text-[#1D1D1F] dark:bg-white/[0.09] dark:text-[#F5F5F7]">
       {children}
     </code>
   )
@@ -495,7 +495,7 @@ function MarkdownLink({ href, children }) {
         href={dest}
         target="_blank"
         rel="noreferrer"
-        className="break-all font-medium text-[#4D6BFE] underline decoration-[#4D6BFE]/40 underline-offset-2 transition hover:decoration-[#4D6BFE] dark:text-[#7F98FF]"
+        className="break-all font-medium text-[#007AFF] underline decoration-[#007AFF]/35 underline-offset-2 transition hover:decoration-[#007AFF] dark:text-[#409CFF] dark:decoration-[#409CFF]/40"
       >
         {children}
       </a>
@@ -503,7 +503,7 @@ function MarkdownLink({ href, children }) {
   }
   // Local file links (e.g. [app.js](file:///...)) -> clean inline code badge
   return (
-    <code className="rounded-md bg-[#EEF2FF] px-1.5 py-0.5 font-mono text-[0.86em] break-words [overflow-wrap:anywhere] text-[#3552E8] dark:bg-[#232B45] dark:text-[#9AB0FF]">
+    <code className="rounded-[6px] bg-[#007AFF]/10 px-1.5 py-0.5 font-mono text-[0.86em] break-words [overflow-wrap:anywhere] text-[#007AFF] dark:bg-[#0A84FF]/16 dark:text-[#409CFF]">
       {label || dest}
     </code>
   )
@@ -525,7 +525,7 @@ function MarkdownImg({ src, alt }) {
         href={safeSrc}
         target="_blank"
         rel="noreferrer"
-        className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-lg bg-[#EEF2FF] px-2 py-0.5 align-baseline text-[13px] font-medium text-[#3552E8] dark:bg-[#273154] dark:text-[#96AEFF]"
+        className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-[8px] bg-[#007AFF]/10 px-2 py-0.5 align-baseline text-[13px] font-medium text-[#007AFF] dark:bg-[#0A84FF]/16 dark:text-[#409CFF]"
       >
         <ImageIcon className="h-3.5 w-3.5 shrink-0" />
         <span className="truncate">{alt || getImageLabel(safeSrc)}</span>
@@ -538,7 +538,7 @@ function MarkdownImg({ src, alt }) {
       alt={alt || ''}
       loading="lazy"
       referrerPolicy="no-referrer"
-      className="my-2 max-h-80 max-w-full rounded-xl border border-slate-200/80 object-contain dark:border-slate-700/80"
+      className="my-2 max-h-80 max-w-full rounded-[14px] border border-black/[0.08] object-contain dark:border-white/[0.1]"
     />
   )
 }
@@ -549,63 +549,63 @@ function MarkdownImg({ src, alt }) {
  */
 const STATIC_MARKDOWN_COMPONENTS = {
   h1: ({ children }) => (
-    <h1 className="mt-4 mb-2 border-b border-slate-200/80 pb-1.5 text-[18px] font-bold tracking-tight break-words [overflow-wrap:anywhere] text-slate-900 first:mt-0 dark:border-slate-700/70 dark:text-white">
+    <h1 className="mt-4 mb-2 border-b border-black/[0.07] pb-1.5 text-[18px] font-semibold tracking-tight break-words [overflow-wrap:anywhere] text-[#1D1D1F] first:mt-0 dark:border-white/[0.08] dark:text-[#F5F5F7]">
       {children}
     </h1>
   ),
   h2: ({ children }) => (
-    <h2 className="mt-3.5 mb-2 border-b border-slate-200/60 pb-1 text-[16.5px] font-bold tracking-tight break-words [overflow-wrap:anywhere] text-slate-900 first:mt-0 dark:border-slate-700/60 dark:text-white">
+    <h2 className="mt-3.5 mb-2 border-b border-black/[0.05] pb-1 text-[16.5px] font-semibold tracking-tight break-words [overflow-wrap:anywhere] text-[#1D1D1F] first:mt-0 dark:border-white/[0.07] dark:text-[#F5F5F7]">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="mt-3 mb-1.5 text-[15.5px] font-semibold break-words [overflow-wrap:anywhere] text-slate-900 first:mt-0 dark:text-white">
+    <h3 className="mt-3 mb-1.5 text-[15.5px] font-semibold break-words [overflow-wrap:anywhere] text-[#1D1D1F] first:mt-0 dark:text-[#F5F5F7]">
       {children}
     </h3>
   ),
   h4: ({ children }) => (
-    <h4 className="mt-2.5 mb-1 text-[14.5px] font-semibold break-words [overflow-wrap:anywhere] text-slate-800 first:mt-0 dark:text-slate-100">
+    <h4 className="mt-2.5 mb-1 text-[14.5px] font-semibold break-words [overflow-wrap:anywhere] text-[#1D1D1F] first:mt-0 dark:text-[#F5F5F7]">
       {children}
     </h4>
   ),
   h5: ({ children }) => (
-    <h5 className="mt-2 mb-1 text-sm font-semibold break-words [overflow-wrap:anywhere] text-slate-700 dark:text-slate-200">
+    <h5 className="mt-2 mb-1 text-sm font-semibold break-words [overflow-wrap:anywhere] text-[#3A3A3C] dark:text-[#D1D1D6]">
       {children}
     </h5>
   ),
   h6: ({ children }) => (
-    <h6 className="mt-2 mb-1 text-xs font-semibold uppercase tracking-wide break-words [overflow-wrap:anywhere] text-slate-500 dark:text-slate-400">
+    <h6 className="mt-2 mb-1 text-xs font-semibold uppercase tracking-wide break-words [overflow-wrap:anywhere] text-[#8E8E93]">
       {children}
     </h6>
   ),
   p: ({ children }) => (
-    <p className="my-2 text-[15px] leading-[1.72] break-words [overflow-wrap:anywhere] text-slate-800 first:mt-0 last:mb-0 dark:text-slate-100">
+    <p className="my-2 text-[15px] leading-[1.72] break-words [overflow-wrap:anywhere] text-[#1D1D1F] first:mt-0 last:mb-0 dark:text-[#F5F5F7]">
       {children}
     </p>
   ),
   strong: ({ children }) => (
-    <strong className="font-semibold text-slate-950 dark:text-white">{children}</strong>
+    <strong className="font-semibold text-[#000000] dark:text-white">{children}</strong>
   ),
   em: ({ children }) => (
-    <em className="italic text-slate-700 dark:text-slate-200">{children}</em>
+    <em className="italic text-[#3A3A3C] dark:text-[#E5E5EA]">{children}</em>
   ),
   del: ({ children }) => (
-    <del className="text-slate-400 line-through dark:text-slate-500">{children}</del>
+    <del className="text-[#8E8E93] line-through">{children}</del>
   ),
-  hr: () => <hr className="my-3.5 border-slate-200/90 dark:border-slate-700/80" />,
+  hr: () => <hr className="my-3.5 border-black/[0.08] dark:border-white/[0.09]" />,
   ul: ({ className, children }) => (
     <ul
-      className={`my-2 space-y-1.5 text-[15px] leading-[1.68] break-words [overflow-wrap:anywhere] text-slate-800 dark:text-slate-100 ${
+      className={`my-2 space-y-1.5 text-[15px] leading-[1.68] break-words [overflow-wrap:anywhere] text-[#1D1D1F] dark:text-[#F5F5F7] ${
         String(className || '').includes('contains-task-list')
           ? 'list-none pl-1'
-          : 'list-disc pl-5 marker:text-slate-400 dark:marker:text-slate-500'
+          : 'list-disc pl-5 marker:text-[#8E8E93]'
       }`}
     >
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="my-2 list-decimal space-y-1.5 pl-5 text-[15px] leading-[1.68] break-words [overflow-wrap:anywhere] text-slate-800 marker:font-medium marker:text-slate-400 dark:text-slate-100 dark:marker:text-slate-500">
+    <ol className="my-2 list-decimal space-y-1.5 pl-5 text-[15px] leading-[1.68] break-words [overflow-wrap:anywhere] text-[#1D1D1F] marker:font-medium marker:text-[#8E8E93] dark:text-[#F5F5F7]">
       {children}
     </ol>
   ),
@@ -626,10 +626,10 @@ const STATIC_MARKDOWN_COMPONENTS = {
         <span
           aria-checked={Boolean(checked)}
           role="checkbox"
-          className={`mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] ${
+          className={`mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] border text-[10px] ${
             checked
-              ? 'border-[#4D6BFE] bg-[#4D6BFE] text-white'
-              : 'border-slate-300 bg-white dark:border-slate-600 dark:bg-[#16171A]'
+              ? 'border-[#007AFF] bg-[#007AFF] text-white dark:border-[#0A84FF] dark:bg-[#0A84FF]'
+              : 'border-black/20 bg-white dark:border-white/25 dark:bg-[#17171B]'
           }`}
         >
           {checked ? <Check className="h-3 w-3 stroke-[3]" /> : null}
@@ -640,31 +640,31 @@ const STATIC_MARKDOWN_COMPONENTS = {
   },
   blockquote: ({ children }) => <RichBlockquote>{children}</RichBlockquote>,
   table: ({ children }) => (
-    <div className="my-3 max-w-full overflow-x-auto rounded-2xl border border-slate-200/90 bg-white shadow-2xs dark:border-slate-700/80 dark:bg-[#1A1C24]">
+    <div className="my-3 max-w-full overflow-x-auto rounded-[16px] border border-black/[0.08] bg-white dark:border-white/[0.09] dark:bg-[#141418]">
       <table className="w-full min-w-full border-collapse text-[13px] leading-snug">
         {children}
       </table>
     </div>
   ),
   thead: ({ children }) => (
-    <thead className="bg-slate-50/95 text-slate-600 dark:bg-[#232633] dark:text-slate-200">
+    <thead className="bg-[#F5F5F7] text-[#6E6E73] dark:bg-white/[0.04] dark:text-[#98989D]">
       {children}
     </thead>
   ),
   tbody: ({ children }) => (
-    <tbody className="divide-y divide-slate-200/70 text-slate-700 dark:divide-slate-700/60 dark:text-slate-200">
+    <tbody className="divide-y divide-black/[0.06] text-[#1D1D1F] dark:divide-white/[0.06] dark:text-[#E5E5EA]">
       {children}
     </tbody>
   ),
   tr: ({ children }) => (
-    <tr className="even:bg-slate-50/45 hover:bg-[#4D6BFE]/[0.04] dark:even:bg-white/[0.015] dark:hover:bg-white/[0.03]">
+    <tr className="even:bg-black/[0.015] hover:bg-[#007AFF]/[0.04] dark:even:bg-white/[0.015] dark:hover:bg-white/[0.03]">
       {children}
     </tr>
   ),
   th: ({ style, children }) => (
     <th
       style={style}
-      className="border-b border-slate-200/90 px-3 py-2.5 text-left font-semibold whitespace-nowrap dark:border-slate-700/80"
+      className="border-b border-black/[0.07] px-3 py-2.5 text-left font-semibold whitespace-nowrap dark:border-white/[0.08]"
     >
       {children}
     </th>

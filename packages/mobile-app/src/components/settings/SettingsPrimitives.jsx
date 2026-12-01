@@ -50,13 +50,15 @@ export function ToggleSwitch({ checked, onChange, disabled = false, label }) {
       aria-label={label}
       disabled={disabled}
       onClick={onChange}
-      className={`relative inline-flex h-5.5 w-10 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${
-        checked ? 'bg-[#4D6BFE]' : 'bg-slate-300 dark:bg-slate-700'
+      className={`relative inline-flex h-[24px] w-[42px] shrink-0 items-center rounded-full transition-colors duration-200 disabled:opacity-50 ${
+        checked
+          ? 'bg-[#34C759] dark:bg-[#30D158]'
+          : 'bg-black/[0.16] dark:bg-white/[0.18]'
       }`}
     >
       <span
-        className={`inline-block h-4 w-4 rounded-full bg-white shadow-xs transition-transform ${
-          checked ? 'translate-x-5' : 'translate-x-1'
+        className={`inline-block h-[20px] w-[20px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.22)] transition-transform duration-200 ${
+          checked ? 'translate-x-[20px]' : 'translate-x-[2px]'
         }`}
       />
     </button>
@@ -75,8 +77,8 @@ export function HelpButton({ active, onClick, label }) {
       aria-label={label}
       className={`inline-flex shrink-0 items-center justify-center rounded-full p-0.5 transition ${
         active
-          ? 'text-[#4D6BFE] bg-[#4D6BFE]/12'
-          : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200'
+          ? 'bg-[#007AFF]/12 text-[#007AFF] dark:bg-[#0A84FF]/20 dark:text-[#409CFF]'
+          : 'text-[#8E8E93] hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]'
       }`}
     >
       <HelpCircle className="h-3.5 w-3.5" />
@@ -87,7 +89,7 @@ export function HelpButton({ active, onClick, label }) {
 export function HelpCallout({ show, children }) {
   if (!show) return null
   return (
-    <div className="mt-2 rounded-xl border border-slate-200/70 bg-slate-50/90 px-2.5 py-2 text-[11px] leading-relaxed text-slate-500 dark:border-slate-700/70 dark:bg-[#171921] dark:text-slate-400">
+    <div className="mt-2 rounded-[12px] border border-black/[0.06] bg-black/[0.03] px-3 py-2 text-[11px] leading-relaxed text-[#6E6E73] dark:border-white/[0.07] dark:bg-white/[0.04] dark:text-[#98989D]">
       {children}
     </div>
   )

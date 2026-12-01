@@ -587,32 +587,32 @@ export function E2eeSyncModal({
   return (
     <>
       <div
-        className="animate-backdrop-in fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-[2px] sm:items-center sm:p-4"
+        className="animate-backdrop-in fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-[6px] sm:items-center sm:p-4"
         onClick={onClose}
       >
         <div
-          className="animate-sheet-in pb-safe flex max-h-[90vh] w-full max-w-md flex-col rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl dark:bg-[#1B1D23]"
+          className="apple-sheet animate-sheet-in pb-safe flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] sm:rounded-[28px]"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-slate-200/80 px-4 py-3 dark:border-slate-800">
-            <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center justify-between border-b border-black/[0.06] px-4 py-3.5 dark:border-white/[0.08]">
+            <div className="flex items-center gap-2.5">
               <div
-                className={`flex h-7.5 w-7.5 items-center justify-center rounded-xl ${
+                className={`flex h-8 w-8 items-center justify-center rounded-[10px] ${
                   isLocked
-                    ? 'bg-amber-500/15 text-amber-500'
+                    ? 'bg-[#FF9500]/14 text-[#FF9500] dark:bg-[#FF9F0A]/18 dark:text-[#FF9F0A]'
                     : activeKey
-                      ? 'bg-emerald-500/15 text-emerald-500'
-                      : 'bg-[#4D6BFE]/12 text-[#4D6BFE]'
+                      ? 'bg-[#34C759]/14 text-[#34C759] dark:bg-[#30D158]/18 dark:text-[#30D158]'
+                      : 'bg-[#007AFF]/12 text-[#007AFF] dark:bg-[#0A84FF]/18 dark:text-[#409CFF]'
                 }`}
               >
                 {isLocked ? <Lock className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />}
               </div>
               <div>
-                <h2 className="text-[14.5px] font-bold text-slate-900 dark:text-white">
+                <h2 className="text-[15px] font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
                   {bi('端到端加密', 'End-to-End Encryption')}
                 </h2>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#8E8E93]">
                   {bridgeName || (username ? `@${username}` : 'AES-256-GCM')}
                 </p>
               </div>
@@ -621,7 +621,7 @@ export function E2eeSyncModal({
               type="button"
               onClick={onClose}
               aria-label={bi('关闭', 'Close')}
-              className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-black/[0.06] text-[#6E6E73] transition hover:bg-black/[0.1] hover:text-[#1D1D1F] dark:bg-white/[0.1] dark:text-[#AEAEB2] dark:hover:bg-white/[0.16] dark:hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -631,7 +631,7 @@ export function E2eeSyncModal({
           {tabs.length > 1 && (
             <div className="px-4 pt-3">
               <div
-                className={`grid gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-[#14161C] ${
+                className={`grid gap-1 rounded-[12px] bg-black/[0.06] p-0.5 dark:bg-white/[0.08] ${
                   tabs.length === 3 ? 'grid-cols-3' : 'grid-cols-2'
                 }`}
               >
@@ -647,10 +647,10 @@ export function E2eeSyncModal({
                         setError('')
                         setInfo('')
                       }}
-                      className={`flex items-center justify-center gap-1 rounded-xl py-1.5 text-[11.5px] font-semibold transition ${
+                      className={`flex items-center justify-center gap-1 rounded-[10px] py-1.5 text-[11.5px] font-semibold transition ${
                         active
-                          ? 'bg-white text-[#4D6BFE] shadow-xs dark:bg-[#262A36] dark:text-white'
-                          : 'text-slate-500 hover:text-slate-700 dark:text-slate-400'
+                          ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#2C2C2E] dark:text-white'
+                          : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D] dark:hover:text-[#F5F5F7]'
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -666,9 +666,9 @@ export function E2eeSyncModal({
           <div className="flex-1 space-y-3.5 overflow-y-auto px-4 py-3.5">
             {tab === 'show' && canShowMyKey ? (
               <>
-                <div className="flex flex-col items-center rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-center dark:border-slate-800 dark:bg-[#14171F]">
+                <div className="apple-card flex flex-col items-center rounded-[20px] p-4 text-center">
                   {qrDataUrl && (
-                    <div className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/70">
+                    <div className="rounded-[18px] bg-white p-3 shadow-sm ring-1 ring-black/[0.08]">
                       <img
                         src={qrDataUrl}
                         alt="E2EE Sync QR"
@@ -676,13 +676,13 @@ export function E2eeSyncModal({
                       />
                     </div>
                   )}
-                  <p className="mt-3 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                  <p className="mt-3 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                     {bi('用手机 All in One 扫此码即可解锁', 'Scan with All in One on your phone to unlock')}
                   </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-[11px] leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
                     {bi('手机登录同账号后点击「扫一扫」（请勿使用微信扫码）', 'Sign in on your phone and tap Scan QR (do not use WeChat)')}
                   </p>
-                  <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#34C759]/12 px-2.5 py-1 text-[11px] font-semibold text-[#1B7A34] dark:bg-[#30D158]/16 dark:text-[#6EE78F]">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>{activeFp}</span>
                   </div>
@@ -697,33 +697,32 @@ export function E2eeSyncModal({
                       setError('')
                       setScannerOpen(true)
                     }}
-                    className="scan-btn-sweep scan-btn-sweep-subtle flex w-full items-center justify-between gap-3 rounded-2xl border border-[#4D6BFE]/35 bg-[#F2F5FF] px-3.5 py-2.5 text-left transition hover:border-[#4D6BFE] hover:bg-[#E9EEFF] active:scale-[0.99] disabled:opacity-60 dark:border-[#4D6BFE]/40 dark:bg-[#1E253A]"
+                    className="flex w-full items-center justify-between gap-3 rounded-[18px] border border-[#007AFF]/25 bg-[#007AFF]/[0.07] px-3.5 py-2.5 text-left transition hover:border-[#007AFF]/45 hover:bg-[#007AFF]/[0.11] active:scale-[0.99] disabled:opacity-60 dark:border-[#0A84FF]/30 dark:bg-[#0A84FF]/[0.12] dark:hover:bg-[#0A84FF]/[0.18]"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#4D6BFE] text-white">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#007AFF] text-white dark:bg-[#0A84FF]">
                         <ScanLine className="h-4 w-4" />
-                        <span aria-hidden="true" className="scan-btn-beam" />
                       </div>
-                      <span className="truncate text-xs font-bold text-[#2842C9] dark:text-white">
+                      <span className="truncate text-xs font-semibold text-[#0055B3] dark:text-white">
                         {bi('扫一扫授权新设备', 'Scan to Authorize New Device')}
                       </span>
                     </div>
-                    <QrCode className="h-4 w-4 shrink-0 text-[#4D6BFE]" />
+                    <QrCode className="h-4 w-4 shrink-0 text-[#007AFF] dark:text-[#409CFF]" />
                   </button>
                 )}
 
                 {/* Recovery key box */}
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-3 dark:border-slate-800 dark:bg-[#22252E]">
+                <div className="apple-card rounded-[18px] p-3">
                   <div className="mb-1.5 flex items-center justify-between text-[11.5px]">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
-                      <KeyRound className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <KeyRound className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#0A84FF]" />
                       <span>{bi('恢复密钥', 'Recovery Key')}</span>
                     </span>
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
                         onClick={() => setShowPlainKey((v) => !v)}
-                        className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        className="rounded-lg p-1 text-[#8E8E93] hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]"
                         title={showPlainKey ? bi('隐藏密钥', 'Hide key') : bi('显示密钥', 'Show key')}
                       >
                         {showPlainKey ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
@@ -731,14 +730,14 @@ export function E2eeSyncModal({
                       <button
                         type="button"
                         onClick={handleCopyKey}
-                        className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-200/80 dark:bg-slate-800 dark:text-slate-200"
+                        className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-2.5 py-1 text-[11px] font-medium text-[#1D1D1F] hover:bg-black/[0.09] dark:bg-white/[0.08] dark:text-[#F5F5F7]"
                       >
-                        {copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+                        {copied ? <Check className="h-3 w-3 text-[#34C759] dark:text-[#30D158]" /> : <Copy className="h-3 w-3" />}
                         <span>{copied ? t('common.copied') : t('common.copy')}</span>
                       </button>
                     </div>
                   </div>
-                  <div className="break-all rounded-xl bg-slate-50 px-2.5 py-2 font-mono text-[11px] text-slate-700 select-all dark:bg-[#14171F] dark:text-slate-200">
+                  <div className="break-all rounded-[12px] bg-black/[0.035] px-2.5 py-2 font-mono text-[11px] text-[#1D1D1F] select-all dark:bg-white/[0.04] dark:text-[#E5E5EA]">
                     {showPlainKey
                       ? activeKey
                       : `${activeKey.slice(0, 6)}•••••••••••••••••••••••••••••••${activeKey.slice(-6)}`}
@@ -747,24 +746,24 @@ export function E2eeSyncModal({
 
                 {/* Desktop key rotation */}
                 {isDesktopApp && onRotateDesktopKey && (
-                  <div className="rounded-2xl border border-slate-200/80 bg-white p-3 dark:border-slate-800 dark:bg-[#22252E]">
+                  <div className="apple-card rounded-[18px] p-3">
                     {!confirmRotate ? (
                       <div className="flex items-center justify-between gap-2">
-                        <div className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+                        <div className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                           {bi('重置本机密钥', 'Rotate Local Key')}
                         </div>
                         <button
                           type="button"
                           onClick={() => setConfirmRotate(true)}
-                          className="shrink-0 rounded-xl border border-slate-200 px-2.5 py-1.5 text-[11.5px] font-semibold text-slate-700 hover:border-amber-400 hover:text-amber-600 dark:border-slate-700 dark:text-slate-200"
+                          className="shrink-0 rounded-full border border-black/[0.09] px-3 py-1.5 text-[11.5px] font-medium text-[#1D1D1F] hover:border-[#FF9500]/50 hover:text-[#FF9500] dark:border-white/[0.12] dark:text-[#F5F5F7] dark:hover:border-[#FF9F0A]/50 dark:hover:text-[#FF9F0A]"
                         >
                           {bi('重置', 'Rotate')}
                         </button>
                       </div>
                     ) : (
                       <div className="space-y-2 text-xs">
-                        <div className="flex items-start gap-2 text-amber-600 dark:text-amber-400">
-                          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                        <div className="flex items-start gap-2 text-[#9A5B00] dark:text-[#FFD170]">
+                          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9500] dark:text-[#FF9F0A]" />
                           <span>
                             {bi(
                               '重置后，已同步的手机需重新扫码才能访问本电脑。',
@@ -776,7 +775,7 @@ export function E2eeSyncModal({
                           <button
                             type="button"
                             onClick={() => setConfirmRotate(false)}
-                            className="rounded-lg px-2.5 py-1 text-[11px] text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                            className="rounded-full px-2.5 py-1 text-[11px] text-[#6E6E73] hover:bg-black/[0.05] dark:text-[#98989D] dark:hover:bg-white/[0.08]"
                           >
                             {t('common.cancel')}
                           </button>
@@ -784,7 +783,7 @@ export function E2eeSyncModal({
                             type="button"
                             disabled={busy}
                             onClick={handleRotate}
-                            className="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-3 py-1 text-[11px] font-semibold text-white disabled:opacity-60"
+                            className="inline-flex items-center gap-1 rounded-full bg-[#FF9500] px-3 py-1 text-[11px] font-semibold text-white disabled:opacity-60 dark:bg-[#FF9F0A] dark:text-[#0A0A0C]"
                           >
                             {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />}
                             <span>{bi('确认重置', 'Confirm')}</span>
@@ -798,25 +797,25 @@ export function E2eeSyncModal({
             ) : tab === 'request' && canRequestGrant ? (
               <>
                 {grantState?.phase === 'sas' ? (
-                  <div className="flex flex-col items-center rounded-2xl border border-[#4D6BFE]/35 bg-[#F2F5FF] p-5 text-center dark:border-[#4D6BFE]/40 dark:bg-[#1E253A]">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#2842C9] shadow-xs dark:bg-[#14171F] dark:text-[#8DA2FF]">
+                  <div className="flex flex-col items-center rounded-[20px] border border-[#007AFF]/28 bg-[#007AFF]/[0.07] p-5 text-center dark:border-[#0A84FF]/35 dark:bg-[#0A84FF]/[0.12]">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#007AFF] shadow-xs dark:bg-[#17171B] dark:text-[#409CFF]">
                       <ShieldCheck className="h-3.5 w-3.5" />
                       <span>{grantState.approverDeviceName}</span>
                     </div>
-                    <div className="mt-4 font-mono text-4xl font-extrabold tracking-[0.22em] text-[#2842C9] dark:text-white">
+                    <div className="mt-4 font-mono text-4xl font-bold tracking-[0.22em] text-[#007AFF] dark:text-white">
                       {grantState.sasCode.replace('-', ' · ')}
                     </div>
-                    <p className="mt-3 text-xs text-slate-600 dark:text-slate-300">
+                    <p className="mt-3 text-xs text-[#6E6E73] dark:text-[#AEAEB2]">
                       {bi('核对手机上的 6 位数字一致后，在手机点击确认', 'Confirm this code matches your phone, then approve')}
                     </p>
-                    <div className="mt-2 font-mono text-[11px] text-slate-400">
+                    <div className="mt-2 font-mono text-[11px] text-[#8E8E93]">
                       {grantState.approverIp ? `${grantState.approverIp} · ${grantCountdownSec}s` : `${grantCountdownSec}s`}
                     </div>
                   </div>
                 ) : grantState?.phase === 'rejected' || grantState?.phase === 'expired' ? (
-                  <div className="flex flex-col items-center rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 text-center dark:border-slate-800 dark:bg-[#14171F]">
-                    <AlertTriangle className="h-8 w-8 text-amber-500" />
-                    <div className="mt-2 text-sm font-bold text-slate-800 dark:text-white">
+                  <div className="apple-card flex flex-col items-center rounded-[20px] p-5 text-center">
+                    <AlertTriangle className="h-8 w-8 text-[#FF9500] dark:text-[#FF9F0A]" />
+                    <div className="mt-2 text-sm font-semibold text-[#1D1D1F] dark:text-white">
                       {grantState.phase === 'rejected'
                         ? bi(`已被「${grantState.approverDeviceName}」拒绝`, `Declined by ${grantState.approverDeviceName}`)
                         : bi('授权请求已过期', 'Request expired')}
@@ -824,16 +823,16 @@ export function E2eeSyncModal({
                     <button
                       type="button"
                       onClick={() => void startGrantSession()}
-                      className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#4D6BFE] px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-[#4D6BFE]/25"
+                      className="apple-btn-primary mt-4 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       <span>{bi('重新生成', 'Try Again')}</span>
                     </button>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-center dark:border-slate-800 dark:bg-[#14171F]">
+                  <div className="apple-card flex flex-col items-center rounded-[20px] p-4 text-center">
                     {grantState?.qrDataUrl ? (
-                      <div className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/70">
+                      <div className="rounded-[18px] bg-white p-3 shadow-sm ring-1 ring-black/[0.08]">
                         <img
                           src={grantState.qrDataUrl}
                           alt="E2EE Reverse Auth QR"
@@ -841,37 +840,37 @@ export function E2eeSyncModal({
                         />
                       </div>
                     ) : (
-                      <div className="flex h-44 w-44 items-center justify-center rounded-2xl bg-white/60 dark:bg-[#1B1D23]">
-                        <Loader2 className="h-6 w-6 animate-spin text-[#4D6BFE]" />
+                      <div className="flex h-44 w-44 items-center justify-center rounded-[18px] bg-black/[0.03] dark:bg-white/[0.05]">
+                        <Loader2 className="h-6 w-6 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
                       </div>
                     )}
                     <div className="mt-3 flex items-center gap-2">
-                      <div className="inline-flex items-center gap-1.5 rounded-full bg-[#4D6BFE]/12 px-2.5 py-1 text-[11px] font-semibold text-[#4D6BFE]">
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF]/10 px-2.5 py-1 text-[11px] font-semibold text-[#007AFF] dark:bg-[#0A84FF]/18 dark:text-[#409CFF]">
                         <Loader2 className="h-3 w-3 animate-spin" />
                         <span>{bi(`等待授权 (${grantCountdownSec || 120}s)`, `Waiting (${grantCountdownSec || 120}s)`)}</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => void startGrantSession()}
-                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-[#4D6BFE] hover:bg-[#4D6BFE]/10"
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium text-[#007AFF] hover:bg-[#007AFF]/10 dark:text-[#409CFF] dark:hover:bg-[#0A84FF]/15"
                       >
                         <RefreshCw className="h-3 w-3" />
                         <span>{bi('刷新', 'Refresh')}</span>
                       </button>
                     </div>
-                    <p className="mt-2 text-[11.5px] text-slate-500 dark:text-slate-400">
+                    <p className="mt-2 text-[11.5px] text-[#6E6E73] dark:text-[#98989D]">
                       {bi('用已授权手机扫码，或直接确认手机弹窗', 'Scan with your phone, or approve the popup on it')}
                     </p>
                   </div>
                 )}
 
                 {isDesktopApp && (
-                  <label className="flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-[11.5px] text-slate-600 dark:border-slate-800 dark:bg-[#22252E] dark:text-slate-300">
+                  <label className="apple-card flex cursor-pointer items-center gap-2 rounded-[16px] px-3.5 py-2.5 text-[11.5px] text-[#6E6E73] dark:text-[#AEAEB2]">
                     <input
                       type="checkbox"
                       checked={applyToDesktop}
                       onChange={(e) => setApplyToDesktop(e.target.checked)}
-                      className="h-3.5 w-3.5 rounded accent-[#4D6BFE]"
+                      className="h-3.5 w-3.5 rounded accent-[#007AFF]"
                     />
                     <span>{bi('同步至本机桌面桥接', 'Also apply to local bridge')}</span>
                   </label>
@@ -880,9 +879,9 @@ export function E2eeSyncModal({
             ) : (
               <>
                 {isLocked && expectedFp && (
-                  <div className="flex items-center justify-between gap-2 rounded-2xl border border-amber-300/60 bg-amber-50/90 px-3.5 py-2.5 text-xs text-amber-800 dark:border-amber-500/35 dark:bg-amber-950/35 dark:text-amber-200">
+                  <div className="flex items-center justify-between gap-2 rounded-[16px] border border-[#FF9500]/30 bg-[#FF9500]/[0.08] px-3.5 py-2.5 text-xs text-[#9A5B00] dark:border-[#FF9F0A]/30 dark:bg-[#FF9F0A]/[0.12] dark:text-[#FFD170]">
                     <span className="inline-flex items-center gap-1.5 font-medium">
-                      <Lock className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                      <Lock className="h-3.5 w-3.5 shrink-0 text-[#FF9500] dark:text-[#FF9F0A]" />
                       <span>{bridgeName || bi('目标电脑', 'Target PC')}</span>
                     </span>
                     <span className="font-mono text-[11px] font-semibold">{expectedFp}</span>
@@ -896,23 +895,22 @@ export function E2eeSyncModal({
                     setError('')
                     setScannerOpen(true)
                   }}
-                  className="scan-btn-sweep scan-btn-sweep-subtle flex w-full items-center justify-between gap-3 rounded-2xl border border-[#4D6BFE]/35 bg-[#F2F5FF] px-3.5 py-3 text-left transition hover:border-[#4D6BFE] hover:bg-[#E9EEFF] active:scale-[0.99] disabled:opacity-60 dark:border-[#4D6BFE]/40 dark:bg-[#1E253A]"
+                  className="flex w-full items-center justify-between gap-3 rounded-[18px] border border-[#007AFF]/25 bg-[#007AFF]/[0.07] px-3.5 py-3 text-left transition hover:border-[#007AFF]/45 hover:bg-[#007AFF]/[0.11] active:scale-[0.99] disabled:opacity-60 dark:border-[#0A84FF]/30 dark:bg-[#0A84FF]/[0.12] dark:hover:bg-[#0A84FF]/[0.18]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#4D6BFE] text-white">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-[#007AFF] text-white dark:bg-[#0A84FF]">
                       <ScanLine className="h-4.5 w-4.5" />
-                      <span aria-hidden="true" className="scan-btn-beam" />
                     </div>
-                    <span className="truncate text-[13px] font-bold text-[#2842C9] dark:text-white">
+                    <span className="truncate text-[13px] font-semibold text-[#0055B3] dark:text-white">
                       {bi('扫一扫二维码', 'Scan QR Code')}
                     </span>
                   </div>
-                  <QrCode className="h-4.5 w-4.5 shrink-0 text-[#4D6BFE]" />
+                  <QrCode className="h-4.5 w-4.5 shrink-0 text-[#007AFF] dark:text-[#409CFF]" />
                 </button>
 
-                <form onSubmit={handleManualSubmit} className="space-y-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-[#14171F]">
-                  <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    <KeyRound className="h-3.5 w-3.5 text-[#4D6BFE]" />
+                <form onSubmit={handleManualSubmit} className="apple-card space-y-2.5 rounded-[18px] p-3">
+                  <label className="flex items-center gap-1.5 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <KeyRound className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#0A84FF]" />
                     <span>{bi('恢复密钥', 'Recovery Key')}</span>
                   </label>
                   <input
@@ -923,16 +921,16 @@ export function E2eeSyncModal({
                     autoCapitalize="none"
                     autoCorrect="off"
                     spellCheck={false}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 font-mono text-xs text-slate-900 outline-none placeholder:font-sans focus:border-[#4D6BFE] dark:border-slate-700 dark:bg-[#1C1F28] dark:text-white"
+                    className="w-full rounded-[12px] border border-black/[0.08] bg-black/[0.025] px-3 py-2 font-mono text-xs text-[#1D1D1F] outline-none placeholder:font-sans focus:border-[#007AFF] focus:bg-white dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#F5F5F7] dark:focus:border-[#0A84FF] dark:focus:bg-[#1C1C20]"
                   />
 
                   {isDesktopApp && (
-                    <label className="flex cursor-pointer items-center gap-2 text-[11.5px] text-slate-600 dark:text-slate-300">
+                    <label className="flex cursor-pointer items-center gap-2 text-[11.5px] text-[#6E6E73] dark:text-[#AEAEB2]">
                       <input
                         type="checkbox"
                         checked={applyToDesktop}
                         onChange={(e) => setApplyToDesktop(e.target.checked)}
-                        className="h-3.5 w-3.5 rounded accent-[#4D6BFE]"
+                        className="h-3.5 w-3.5 rounded accent-[#007AFF]"
                       />
                       <span>{bi('同步至本机桌面桥接', 'Also apply to local bridge')}</span>
                     </label>
@@ -941,7 +939,7 @@ export function E2eeSyncModal({
                   <button
                     type="submit"
                     disabled={busy || !manualInput.trim()}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#4D6BFE] py-2 text-xs font-semibold text-white shadow-sm shadow-[#4D6BFE]/20 transition active:scale-[0.99] disabled:opacity-55"
+                    className="apple-btn-primary flex w-full items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition active:scale-[0.99] disabled:opacity-50"
                   >
                     {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ShieldCheck className="h-3.5 w-3.5" />}
                     <span>{bi('导入并解锁', 'Import & Unlock')}</span>
@@ -951,13 +949,13 @@ export function E2eeSyncModal({
             )}
 
             {info && (
-              <div className="rounded-xl bg-emerald-50 px-3 py-2 text-xs text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+              <div className="rounded-[12px] bg-[#34C759]/[0.1] px-3 py-2 text-xs text-[#1B7A34] dark:bg-[#30D158]/[0.14] dark:text-[#6EE78F]">
                 {info}
               </div>
             )}
 
             {error && (
-              <div className="rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-600 dark:bg-rose-950/50 dark:text-rose-300">
+              <div className="rounded-[12px] bg-[#FF3B30]/[0.1] px-3 py-2 text-xs text-[#C92A22] dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
                 {error}
               </div>
             )}

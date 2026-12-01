@@ -24,13 +24,13 @@ import { translate } from '../lib/i18n.js'
 
 function getFilterTabs(lang) {
   return [
-    { id: 'all', label: translate(lang, 'common.all'), color: '#4D6BFE' },
-    { id: 'dsh', label: 'DeepSeek', color: '#4D6BFE' },
+    { id: 'all', label: translate(lang, 'common.all'), color: '#007AFF' },
+    { id: 'dsh', label: 'DeepSeek', color: '#007AFF' },
     { id: 'codex', label: 'ChatGPT', color: '#10A37F' },
     { id: 'claude', label: 'Claude', color: '#D97757' },
-    { id: 'antigravity', label: 'Antigravity', color: '#3186FF' },
-    { id: 'workbuddy', label: 'WorkBuddy', color: '#06C798' },
-    { id: 'zcode', label: 'ZCode', color: '#64748B' },
+    { id: 'antigravity', label: 'Antigravity', color: '#0A84FF' },
+    { id: 'workbuddy', label: 'WorkBuddy', color: '#30D158' },
+    { id: 'zcode', label: 'ZCode', color: '#8E8E93' },
     { id: 'kimi', label: 'Kimi', color: '#0A84FF' },
   ]
 }
@@ -190,15 +190,19 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
       {/* Mobile Backdrop (hidden on desktop docked layout) */}
       <div
         onClick={onClose}
-        className={`fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px] transition-opacity duration-200 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-[6px] transition-opacity duration-200 lg:hidden ${
           open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       />
 
-      {/* Drawer Panel (slide-over on mobile, permanently docked sidebar on desktop lg:) */}
+      {/* Drawer Panel (slide-over on mobile, native translucent Apple sidebar on macOS desktop lg:) */}
       <aside
         aria-hidden={!shouldRenderContent}
-        className={`fixed inset-y-0 left-0 z-50 flex w-[84%] max-w-[330px] flex-col bg-[#F8F9FC] shadow-2xl transition-[transform,visibility] duration-250 ease-out dark:bg-[#1B1D23] lg:static lg:inset-auto lg:z-auto lg:visible lg:pointer-events-auto lg:w-[292px] lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:border-r lg:border-slate-200/80 lg:shadow-none lg:transition-none lg:dark:border-slate-800/80 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[84%] max-w-[324px] flex-col shadow-2xl transition-[transform,visibility] duration-250 ease-out lg:static lg:inset-auto lg:z-auto lg:visible lg:pointer-events-auto lg:w-[288px] lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:border-r lg:border-black/[0.07] lg:shadow-none lg:transition-none lg:dark:border-white/[0.08] ${
+          isMacDesktop
+            ? 'apple-sidebar-mac'
+            : 'bg-[#F5F5F7] dark:bg-[#111114]'
+        } ${
           open ? 'visible pointer-events-auto translate-x-0' : 'invisible pointer-events-none -translate-x-full'
         }`}
       >
@@ -206,8 +210,8 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
           <>
             {/* Top header (includes macOS traffic-light clearance & drag bar when running in Electron) */}
             <div
-              className={`app-drag flex items-center justify-between px-4 pb-2 ${
-                isMacDesktop ? 'pt-9' : 'pt-safe'
+              className={`app-drag flex items-center justify-between px-4 pb-2.5 ${
+                isMacDesktop ? 'pt-10' : 'pt-safe'
               }`}
             >
               <button
@@ -217,11 +221,15 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
                   onClose()
                 }}
                 title={bi('回到主界面', 'Back to home')}
-                className="app-no-drag flex min-w-0 items-center gap-2.5 rounded-xl py-0.5 pr-2 text-left transition hover:opacity-85 active:scale-[0.98]"
+                className="app-no-drag flex min-w-0 items-center gap-2.5 rounded-xl py-0.5 pr-2 text-left transition hover:opacity-80 active:scale-[0.98]"
               >
-                <img src="./icon-192.png" alt="All in One" className="h-7.5 w-7.5 rounded-xl bg-[#0B0E14] ring-1 ring-white/10" />
+                <img
+                  src="./icon-192.png"
+                  alt="All in One"
+                  className="h-7 w-7 rounded-[9px] bg-[#0A0A0C] shadow-xs ring-1 ring-black/10 dark:ring-white/14"
+                />
                 <div className="min-w-0">
-                  <div className="text-[15px] font-bold leading-tight text-slate-900 dark:text-white">
+                  <div className="text-[15px] font-semibold leading-tight tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                     All in One
                   </div>
                 </div>
@@ -233,15 +241,15 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
                   onClick={onRefresh}
                   title={bi('刷新会话列表', 'Refresh conversations')}
                   aria-label={bi('刷新会话列表', 'Refresh conversations')}
-                  className="rounded-xl p-2 text-slate-500 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:bg-slate-800"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#6E6E73] transition hover:bg-black/[0.05] hover:text-[#1D1D1F] active:scale-95 dark:text-[#A1A1A6] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]"
                 >
-                  <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin text-[#007AFF] dark:text-[#0A84FF]' : ''}`} />
                 </button>
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label={bi('关闭侧边栏', 'Close sidebar')}
-                  className="rounded-xl p-2 text-slate-500 hover:bg-slate-200/70 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#6E6E73] transition hover:bg-black/[0.05] hover:text-[#1D1D1F] lg:hidden dark:text-[#A1A1A6] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -249,47 +257,47 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
             </div>
 
             {/* Active Computer Switcher Card */}
-            <div className="px-4 pb-2">
+            <div className="px-3.5 pb-2.5">
               <button
                 type="button"
                 onClick={() => {
                   onClose()
                   onOpenDeviceSwitcher?.()
                 }}
-                className="flex w-full items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white px-3 py-1.5 text-left shadow-2xs transition hover:border-[#4D6BFE]/50 active:scale-[0.99] dark:border-slate-700/80 dark:bg-[#232631] dark:hover:border-[#4D6BFE]/50"
+                className="apple-card flex w-full items-center gap-2.5 rounded-[14px] px-3 py-2 text-left transition hover:border-black/[0.14] active:scale-[0.985] dark:hover:border-white/[0.16]"
               >
-                <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#4D6BFE]/12 text-[#4D6BFE]">
-                  <Monitor className="h-3.5 w-3.5" />
+                <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-black/[0.05] text-[#1D1D1F] dark:bg-white/[0.08] dark:text-[#F5F5F7]">
+                  <Monitor className="h-3.5 w-3.5 stroke-[1.9]" />
                   <span
-                    className={`absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white dark:ring-[#232631] ${
+                    className={`absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white dark:ring-[#17171B] ${
                       connState === 'unauthorized'
-                        ? 'bg-rose-500'
+                        ? 'bg-[#FF3B30] dark:bg-[#FF453A]'
                         : connState === 'connected' && bridgeOnline
-                          ? 'bg-emerald-500'
+                          ? 'bg-[#34C759] dark:bg-[#30D158]'
                           : connState === 'connecting'
-                            ? 'bg-amber-400'
-                            : 'bg-slate-400'
+                            ? 'bg-[#FF9500] dark:bg-[#FF9F0A]'
+                            : 'bg-[#86868B]'
                     }`}
                   />
                 </div>
 
-                <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-slate-800 dark:text-white">
+                <span className="min-w-0 flex-1 truncate text-[13px] font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                   {activeDeviceName || bi('我的电脑', 'My Computer')}
                 </span>
 
                 {connState === 'unauthorized' ? (
-                  <span className="shrink-0 rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-medium text-rose-500 dark:bg-rose-950/50 dark:text-rose-300">
+                  <span className="shrink-0 rounded-full bg-[#FF3B30]/10 px-2 py-0.5 text-[10px] font-semibold text-[#FF3B30] dark:bg-[#FF453A]/16 dark:text-[#FF453A]">
                     {t('common.expired')}
                   </span>
                 ) : connState === 'connecting' ? (
-                  <span className="shrink-0 text-[10.5px] text-amber-500">{t('common.connecting')}</span>
+                  <span className="shrink-0 text-[10.5px] font-medium text-[#FF9500] dark:text-[#FF9F0A]">{t('common.connecting')}</span>
                 ) : !(connState === 'connected' && bridgeOnline) ? (
-                  <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                  <span className="shrink-0 rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] font-medium text-[#6E6E73] dark:bg-white/[0.07] dark:text-[#A1A1A6]">
                     {t('common.offline')}
                   </span>
                 ) : null}
 
-                <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-[#86868B]" />
               </button>
             </div>
 
@@ -305,16 +313,16 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
               onSelectFilterApp={setFilterApp}
             />
 
-            {/* Grouping Mode Switcher: By Project (default) vs By Time */}
-            <div className="flex items-center justify-between px-4 pb-2 text-[11px]">
-              <div className="inline-flex rounded-lg bg-slate-200/70 p-0.5 dark:bg-[#242731]">
+            {/* Apple Segmented Control: Projects vs Recent */}
+            <div className="flex items-center justify-between px-3.5 pb-2.5 text-[11px]">
+              <div className="inline-flex rounded-[10px] bg-black/[0.055] p-[2.5px] dark:bg-white/[0.07]">
                 <button
                   type="button"
                   onClick={() => setGroupMode('project')}
-                  className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition ${
+                  className={`inline-flex items-center gap-1 rounded-[7.5px] px-2.5 py-1 font-medium transition ${
                     groupMode === 'project'
-                      ? 'bg-white text-slate-900 shadow-2xs dark:bg-[#323644] dark:text-white'
-                      : 'text-slate-500 dark:text-slate-400'
+                      ? 'bg-white text-[#1D1D1F] shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:bg-[#2C2C32] dark:text-[#F5F5F7]'
+                      : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
                   }`}
                 >
                   <Folder className="h-3 w-3" />
@@ -323,10 +331,10 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
                 <button
                   type="button"
                   onClick={() => setGroupMode('time')}
-                  className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition ${
+                  className={`inline-flex items-center gap-1 rounded-[7.5px] px-2.5 py-1 font-medium transition ${
                     groupMode === 'time'
-                      ? 'bg-white text-slate-900 shadow-2xs dark:bg-[#323644] dark:text-white'
-                      : 'text-slate-500 dark:text-slate-400'
+                      ? 'bg-white text-[#1D1D1F] shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:bg-[#2C2C32] dark:text-[#F5F5F7]'
+                      : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
                   }`}
                 >
                   <Clock className="h-3 w-3" />
@@ -338,7 +346,7 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
                 <button
                   type="button"
                   onClick={toggleAllProjects}
-                  className="text-slate-400 hover:text-[#4D6BFE]"
+                  className="rounded-md px-1.5 py-0.5 text-[11px] font-medium text-[#86868B] transition hover:text-[#007AFF] dark:hover:text-[#0A84FF]"
                 >
                   {allExpanded ? bi('折叠', 'Collapse') : bi('展开', 'Expand')}
                 </button>
@@ -365,9 +373,9 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
               />
             </div>
 
-            {/* Minimal single-row footer: User profile, Quick Scan & Settings */}
-            <div className="pb-safe border-t border-slate-200/80 px-3 pt-2 pb-2 dark:border-slate-800">
-              <div className="flex items-center gap-1">
+            {/* Quiet Apple Footer Bar: User Profile, Phone QR & Settings */}
+            <div className="pb-safe border-t border-black/[0.06] px-3 pt-2 pb-2 dark:border-white/[0.07]">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -375,24 +383,24 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
                     onOpenSettings?.()
                   }}
                   aria-label={bi('打开设置', 'Open Settings')}
-                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left transition hover:bg-slate-200/60 active:scale-[0.99] dark:hover:bg-slate-800/70"
+                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[14px] px-2 py-1.5 text-left transition hover:bg-black/[0.045] active:scale-[0.985] dark:hover:bg-white/[0.06]"
                 >
-                  <div className="relative flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-xl bg-[#4D6BFE]/14 text-xs font-bold text-[#4D6BFE]">
+                  <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1D1D1F] text-[11.5px] font-semibold text-white dark:bg-[#F5F5F7] dark:text-[#1D1D1F]">
                     {username ? username.slice(0, 1).toUpperCase() : <User className="h-3.5 w-3.5" />}
                     {hasUpdate && (
-                      <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-[#F8F9FC] dark:ring-[#1B1D23]" />
+                      <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#34C759] ring-2 ring-[#F5F5F7] dark:bg-[#30D158] dark:ring-[#111114]" />
                     )}
                   </div>
                   <div className="flex min-w-0 flex-1 items-center gap-1.5">
-                    <span className="truncate text-[13px] font-semibold text-slate-800 dark:text-slate-100">
+                    <span className="truncate text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                       {username ? `@${username}` : activeDeviceName || t('common.settings')}
                     </span>
                     {hasUpdate ? (
-                      <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9.5px] font-semibold text-emerald-600 dark:text-emerald-300">
+                      <span className="shrink-0 rounded-full bg-[#34C759]/14 px-1.5 py-0.5 text-[9.5px] font-semibold text-[#248A3D] dark:bg-[#30D158]/18 dark:text-[#30D158]">
                         {bi('有更新', 'Update')}
                       </span>
                     ) : isAdmin ? (
-                      <span className="shrink-0 rounded bg-[#4D6BFE]/12 px-1 py-0.5 text-[9.5px] font-semibold text-[#4D6BFE]">
+                      <span className="shrink-0 rounded-full bg-black/[0.06] px-1.5 py-0.5 text-[9.5px] font-semibold text-[#6E6E73] dark:bg-white/[0.09] dark:text-[#A1A1A6]">
                         {t('common.admin')}
                       </span>
                     ) : null}
@@ -408,7 +416,7 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
                     }}
                     title={bi('显示本机二维码，供手机扫码同步', 'Show QR code for phone sync')}
                     aria-label={bi('连手机', 'Connect Phone')}
-                    className="scan-btn-sweep scan-btn-sweep-subtle inline-flex h-9 shrink-0 items-center gap-1 rounded-xl bg-[#4D6BFE]/12 px-2.5 text-[11.5px] font-semibold text-[#3B59ED] ring-1 ring-[#4D6BFE]/22 transition-all duration-150 hover:bg-[#4D6BFE]/20 active:scale-95 dark:bg-[#4D6BFE]/20 dark:text-[#9BB0FF] dark:ring-[#4D6BFE]/35 dark:hover:bg-[#4D6BFE]/28"
+                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-2.5 text-[11.5px] font-semibold text-[#1D1D1F] shadow-2xs transition hover:border-[#007AFF]/40 hover:text-[#007AFF] active:scale-95 dark:border-white/[0.1] dark:bg-white/[0.07] dark:text-[#F5F5F7] dark:hover:border-[#0A84FF]/50 dark:hover:text-[#409CFF]"
                   >
                     <QrCode className="h-3.5 w-3.5 shrink-0" />
                     <span>{bi('连手机', 'Phone')}</span>
@@ -422,16 +430,15 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
                     }}
                     title={bi('扫一扫（同步密钥 / 授权新设备）', 'Scan QR (Sync Key / Authorize Device)')}
                     aria-label={bi('扫一扫', 'Scan QR')}
-                    className={`scan-btn-sweep scan-btn-sweep-subtle relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 transition-all duration-150 hover:scale-105 active:scale-95 ${
+                    className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition active:scale-95 ${
                       e2eeLocked
-                        ? 'bg-amber-500/15 text-amber-600 ring-amber-500/35 hover:bg-amber-500/25 dark:text-amber-400'
-                        : 'bg-[#4D6BFE]/10 text-[#4D6BFE] ring-[#4D6BFE]/22 hover:bg-[#4D6BFE]/18 dark:bg-[#4D6BFE]/18 dark:text-[#8CA3FF] dark:ring-[#4D6BFE]/32 dark:hover:bg-[#4D6BFE]/26'
+                        ? 'border-[#FF9500]/35 bg-[#FF9500]/14 text-[#C97300] hover:bg-[#FF9500]/22 dark:border-[#FF9F0A]/40 dark:bg-[#FF9F0A]/18 dark:text-[#FF9F0A]'
+                        : 'border-black/[0.08] bg-white text-[#1D1D1F] hover:border-[#007AFF]/40 hover:text-[#007AFF] dark:border-white/[0.1] dark:bg-white/[0.07] dark:text-[#F5F5F7] dark:hover:text-[#409CFF]'
                     }`}
                   >
-                    <ScanLine className="relative z-10 h-4.5 w-4.5" />
-                    <span aria-hidden="true" className="scan-btn-beam z-20" />
+                    <ScanLine className="h-4 w-4" />
                     {e2eeLocked && (
-                      <span className="absolute top-1 right-1 z-30 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-[#F8F9FC] animate-pulse-dot dark:ring-[#1B1D23]" />
+                      <span className="absolute top-0.5 right-0.5 h-2 w-2 rounded-full bg-[#FF9500] ring-2 ring-[#F5F5F7] animate-pulse-dot dark:bg-[#FF9F0A] dark:ring-[#111114]" />
                     )}
                   </button>
                 ) : null}
@@ -444,7 +451,7 @@ export const SidebarDrawer = React.memo(function SidebarDrawer({
                   }}
                   title={bi('设置', 'Settings')}
                   aria-label={bi('打开设置', 'Open Settings')}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700 active:scale-95 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#6E6E73] transition hover:bg-black/[0.05] hover:text-[#1D1D1F] active:scale-95 dark:text-[#A1A1A6] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]"
                 >
                   <Settings className="h-4 w-4" />
                 </button>

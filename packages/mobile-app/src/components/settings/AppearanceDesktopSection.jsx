@@ -30,16 +30,16 @@ export function AppearanceDesktopSection({
   const bridgeBadge = (() => {
     if (!desktopBridge) return null
     if (desktopBridge.state === 'connected') {
-      return { text: bi('已连接', 'Online'), cls: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400' }
+      return { text: bi('已连接', 'Online'), cls: 'bg-[#34C759]/12 text-[#1B7A34] dark:bg-[#30D158]/16 dark:text-[#6EE78F]' }
     }
     if (desktopBridge.state === 'starting' || desktopBridge.state === 'binding') {
-      return { text: bi('连接中', 'Connecting'), cls: 'bg-amber-500/12 text-amber-600 dark:text-amber-400' }
+      return { text: bi('连接中', 'Connecting'), cls: 'bg-[#FF9500]/14 text-[#9A5B00] dark:bg-[#FF9F0A]/18 dark:text-[#FFD170]' }
     }
     if (desktopBridge.state === 'paused') {
-      return { text: bi('已暂停', 'Paused'), cls: 'bg-slate-200/80 text-slate-500 dark:bg-slate-800 dark:text-slate-400' }
+      return { text: bi('已暂停', 'Paused'), cls: 'bg-black/[0.06] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#98989D]' }
     }
     if (desktopBridge.state === 'error') {
-      return { text: bi('异常', 'Error'), cls: 'bg-rose-500/12 text-rose-600 dark:text-rose-400' }
+      return { text: bi('异常', 'Error'), cls: 'bg-[#FF3B30]/12 text-[#C92A22] dark:bg-[#FF453A]/16 dark:text-[#FF8A80]' }
     }
     return null
   })()
@@ -50,23 +50,23 @@ export function AppearanceDesktopSection({
     <>
       {/* Appearance & Language */}
       <section>
-        <div className="mb-1 px-1 text-[11px] font-semibold tracking-wide text-slate-400">
+        <div className="mb-1.5 px-3 text-[11px] font-medium tracking-wide text-[#8E8E93]">
           {bi('外观与语言', 'Appearance & Language')}
         </div>
-        <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#22252E]">
+        <div className="apple-inset-group divide-y divide-black/[0.06] overflow-hidden rounded-[18px] dark:divide-white/[0.07]">
           <div className="flex items-center justify-between px-3.5 py-2.5">
-            <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
-              {darkMode ? <Moon className="h-3.5 w-3.5 text-[#4D6BFE]" /> : <Sun className="h-3.5 w-3.5 text-amber-500" />}
+            <div className="flex items-center gap-2 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {darkMode ? <Moon className="h-3.5 w-3.5 text-[#0A84FF]" /> : <Sun className="h-3.5 w-3.5 text-[#FF9500]" />}
               <span>{bi('主题', 'Theme')}</span>
             </div>
-            <div className="inline-flex rounded-xl bg-slate-100 p-0.5 text-xs dark:bg-[#161820]">
+            <div className="inline-flex rounded-[10px] bg-black/[0.06] p-0.5 text-xs dark:bg-white/[0.08]">
               <button
                 type="button"
                 onClick={() => darkMode && onToggleDark?.()}
-                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition ${
+                className={`inline-flex items-center gap-1 rounded-[8px] px-2.5 py-1 font-medium transition ${
                   !darkMode
-                    ? 'bg-white text-slate-900 shadow-2xs dark:bg-[#2C303D] dark:text-white'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#2C2C2E] dark:text-white'
+                    : 'text-[#6E6E73] dark:text-[#98989D]'
                 }`}
               >
                 <Sun className="h-3 w-3" />
@@ -75,10 +75,10 @@ export function AppearanceDesktopSection({
               <button
                 type="button"
                 onClick={() => !darkMode && onToggleDark?.()}
-                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition ${
+                className={`inline-flex items-center gap-1 rounded-[8px] px-2.5 py-1 font-medium transition ${
                   darkMode
-                    ? 'bg-white text-slate-900 shadow-2xs dark:bg-[#2C303D] dark:text-white'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#2C2C2E] dark:text-white'
+                    : 'text-[#6E6E73] dark:text-[#98989D]'
                 }`}
               >
                 <Moon className="h-3 w-3" />
@@ -88,18 +88,18 @@ export function AppearanceDesktopSection({
           </div>
 
           <div className="flex items-center justify-between px-3.5 py-2.5">
-            <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
-              <Globe className="h-3.5 w-3.5 text-[#4D6BFE]" />
+            <div className="flex items-center gap-2 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <Globe className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#0A84FF]" />
               <span>{bi('语言', 'Language')}</span>
             </div>
-            <div className="inline-flex rounded-xl bg-slate-100 p-0.5 text-xs dark:bg-[#161820]">
+            <div className="inline-flex rounded-[10px] bg-black/[0.06] p-0.5 text-xs dark:bg-white/[0.08]">
               <button
                 type="button"
                 onClick={() => setLang('zh')}
-                className={`rounded-lg px-2.5 py-1 font-medium transition ${
+                className={`rounded-[8px] px-2.5 py-1 font-medium transition ${
                   lang === 'zh'
-                    ? 'bg-white text-slate-900 shadow-2xs dark:bg-[#2C303D] dark:text-white'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#2C2C2E] dark:text-white'
+                    : 'text-[#6E6E73] dark:text-[#98989D]'
                 }`}
               >
                 中文
@@ -107,10 +107,10 @@ export function AppearanceDesktopSection({
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                className={`rounded-lg px-2.5 py-1 font-medium transition ${
+                className={`rounded-[8px] px-2.5 py-1 font-medium transition ${
                   lang === 'en'
-                    ? 'bg-white text-slate-900 shadow-2xs dark:bg-[#2C303D] dark:text-white'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'bg-white text-[#1D1D1F] shadow-2xs dark:bg-[#2C2C2E] dark:text-white'
+                    : 'text-[#6E6E73] dark:text-[#98989D]'
                 }`}
               >
                 English
@@ -123,16 +123,16 @@ export function AppearanceDesktopSection({
       {/* Desktop Controls (Electron only) */}
       {desktopApi && (
         <section>
-          <div className="mb-1 px-1 text-[11px] font-semibold tracking-wide text-slate-400">
+          <div className="mb-1.5 px-3 text-[11px] font-medium tracking-wide text-[#8E8E93]">
             {bi('桌面端', 'Desktop')}
           </div>
-          <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#22252E]">
+          <div className="apple-inset-group divide-y divide-black/[0.06] overflow-hidden rounded-[18px] dark:divide-white/[0.07]">
             <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
-              <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-800 dark:text-slate-100">
-                <Laptop className="h-3.5 w-3.5 shrink-0 text-[#4D6BFE]" />
+              <div className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <Laptop className="h-3.5 w-3.5 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
                 <span className="truncate">{bi('本机后台桥接', 'Local Bridge')}</span>
                 {bridgeBadge && (
-                  <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${bridgeBadge.cls}`}>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${bridgeBadge.cls}`}>
                     {bridgeBadge.text}
                   </span>
                 )}
@@ -145,8 +145,8 @@ export function AppearanceDesktopSection({
             </div>
 
             <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-slate-100">
-                <Power className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <div className="flex items-center gap-2 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <Power className="h-3.5 w-3.5 shrink-0 text-[#8E8E93]" />
                 <span>{bi('开机自启', 'Launch at Login')}</span>
               </div>
               <ToggleSwitch
@@ -160,13 +160,13 @@ export function AppearanceDesktopSection({
               <button
                 type="button"
                 onClick={() => onOpenDesktopLog()}
-                className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60"
+                className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-[13px] font-medium text-[#1D1D1F] transition hover:bg-black/[0.025] dark:text-[#F5F5F7] dark:hover:bg-white/[0.04]"
               >
                 <span className="inline-flex items-center gap-2">
-                  <FileText className="h-3.5 w-3.5 text-slate-400" />
+                  <FileText className="h-3.5 w-3.5 text-[#8E8E93]" />
                   <span>{bi('桥接日志', 'Bridge Logs')}</span>
                 </span>
-                <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronRight className="h-3.5 w-3.5 text-[#8E8E93]" />
               </button>
             )}
           </div>
@@ -176,23 +176,23 @@ export function AppearanceDesktopSection({
       {/* Admin Tools */}
       {hasAdminTools && (
         <section>
-          <div className="mb-1 px-1 text-[11px] font-semibold tracking-wide text-slate-400">
+          <div className="mb-1.5 px-3 text-[11px] font-medium tracking-wide text-[#8E8E93]">
             {bi('管理', 'Admin')}
           </div>
-          <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#22252E]">
+          <div className="apple-inset-group divide-y divide-black/[0.06] overflow-hidden rounded-[18px] dark:divide-white/[0.07]">
             {activeDevice?.baseUrl && (
               <a
                 href={`${String(activeDevice.baseUrl).replace(/\/+$/, '')}/admin`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setTimeout(() => onClose?.(), 0)}
-                className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60"
+                className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-[13px] font-medium text-[#1D1D1F] transition hover:bg-black/[0.025] dark:text-[#F5F5F7] dark:hover:bg-white/[0.04]"
               >
                 <span className="inline-flex items-center gap-2">
-                  <Activity className="h-3.5 w-3.5 text-emerald-500" />
+                  <Activity className="h-3.5 w-3.5 text-[#34C759] dark:text-[#30D158]" />
                   <span>{bi('服务器监控看板', 'Server Monitor')}</span>
                 </span>
-                <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                <ExternalLink className="h-3.5 w-3.5 text-[#8E8E93]" />
               </a>
             )}
           </div>

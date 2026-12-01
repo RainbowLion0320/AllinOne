@@ -7,7 +7,7 @@ import Capacitor
 /// to be saved into iOS Photos or exported via the native iOS share sheet (`UIActivityViewController`),
 /// supporting both single-shot exports (<= 50 MB) and streaming chunked exports (up to 2 GB).
 @objc(AllinOneFilesPlugin)
-public class AllinOneFilesPlugin: CAPPlugin, CAPBridgedPlugin {
+public class AllinOneFilesPlugin: CAPPlugin, CAPBridgedPlugin, UIDocumentInteractionControllerDelegate {
     public let identifier = "AllinOneFilesPlugin"
     public let jsName = "AllinOneFiles"
     public let pluginMethods: [CAPPluginMethod] = [
@@ -15,6 +15,7 @@ public class AllinOneFilesPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "openExport", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "writeExportChunk", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "finishExport", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openFile", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "clearSharedCache", returnType: CAPPluginReturnPromise),
     ]
 
@@ -106,6 +107,7 @@ public class AllinOneFilesPlugin: CAPPlugin, CAPBridgedPlugin {
     // Serial background queue keeps all file I/O off the main thread and preserves strict chunk ordering.
     private let ioQueue = DispatchQueue(label: "com.allinone.dshmobile.files.io", qos: .userInitiated)
     private var activeExports: [String: ExportSession] = [:]
+    private var activeDocController: UIDocumentInteractionController?
 
     deinit {
         for (_, session) in activeExports {
@@ -340,6 +342,75 @@ public class AllinOneFilesPlugin: CAPPlugin, CAPBridgedPlugin {
         }
 
         presentShareSheet(fileURL: fileURL, call: call)
+    }
+
+    // MARK: - UIDocumentInteractionControllerDelegate
+
+    public func documentInteractionControllerViewControllerForPreview(_ controller: UIDocumentInteractionController) -> UIViewController {
+        return topMostViewController() ?? bridge?.viewController ?? UIViewController()
+    }
+
+    public func documentInteractionControllerDidEndPreview(_ controller: UIDocumentInteractionController) {
+        if activeDocController === controller {
+            activeDocController = nil
+        }
+    }
+
+    public func documentInteractionControllerDidDismissOpenInMenu(_ controller: UIDocumentInteractionController) {
+        if activeDocController === controller {
+            activeDocController = nil
+        }
+    }
+
+    @objc public func openFile(_ call: CAPPluginCall) {
+        guard let uriStr = call.getString("uri"), !uriStr.isEmpty,
+              let rawURL = URL(string: uriStr), rawURL.isFileURL else {
+            call.reject("Invalid file URI")
+            return
+        }
+        let targetURL = rawURL.standardizedFileURL
+        let rootURL: URL
+        do {
+            rootURL = try sharedCacheRootURL().standardizedFileURL
+        } catch {
+            call.reject("Shared cache unavailable")
+            return
+        }
+        let rootPrefix = rootURL.path.hasSuffix("/") ? rootURL.path : rootURL.path + "/"
+        guard targetURL.path.hasPrefix(rootPrefix) else {
+            call.reject("Blocked file path outside shared cache")
+            return
+        }
+        guard FileManager.default.fileExists(atPath: targetURL.path) else {
+            call.reject("Saved file no longer exists")
+            return
+        }
+
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, let presenter = self.topMostViewController() else {
+                call.reject("Unable to locate view controller")
+                return
+            }
+            let controller = UIDocumentInteractionController(url: targetURL)
+            controller.delegate = self
+            self.activeDocController = controller
+            if controller.presentPreview(animated: true) {
+                call.resolve(["ok": true, "method": "preview"])
+                return
+            }
+            let anchor = CGRect(
+                x: presenter.view.bounds.midX,
+                y: presenter.view.bounds.midY,
+                width: 1,
+                height: 1
+            )
+            if controller.presentOpenInMenu(from: anchor, in: presenter.view, animated: true) {
+                call.resolve(["ok": true, "method": "open-in"])
+                return
+            }
+            self.activeDocController = nil
+            self.presentShareSheet(fileURL: targetURL, call: call)
+        }
     }
 
     // MARK: - Plugin Methods

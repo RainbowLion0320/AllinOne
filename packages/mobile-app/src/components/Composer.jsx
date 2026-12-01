@@ -129,7 +129,7 @@ function ComposerAttachmentChip({ att, onRemove }) {
 
   if (isImg && thumbSrc) {
     return (
-      <div className="animate-chip-in relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-2xs dark:border-slate-700 dark:bg-[#232630]">
+      <div className="animate-chip-in relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-[14px] border border-black/[0.08] bg-black/[0.04] shadow-2xs dark:border-white/[0.1] dark:bg-white/[0.06]">
         <img
           src={thumbSrc}
           alt={att.filename}
@@ -139,7 +139,7 @@ function ComposerAttachmentChip({ att, onRemove }) {
         <button
           type="button"
           onClick={onRemove}
-          className="absolute top-0.5 right-0.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-black/65 text-white hover:bg-rose-500"
+          className="absolute top-0.5 right-0.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-black/70 text-white hover:bg-[#FF3B30]"
         >
           <X className="h-3 w-3" />
         </button>
@@ -148,12 +148,12 @@ function ComposerAttachmentChip({ att, onRemove }) {
   }
 
   return (
-    <span className="animate-chip-in inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700 dark:border-slate-700 dark:bg-[#232630] dark:text-slate-200">
+    <span className="animate-chip-in inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-black/[0.035] px-2.5 py-1 text-xs text-[#1D1D1F] dark:border-white/[0.1] dark:bg-white/[0.07] dark:text-[#F5F5F7]">
       <span className="max-w-[140px] truncate">{att.filename}</span>
       <button
         type="button"
         onClick={onRemove}
-        className="text-slate-400 hover:text-rose-500"
+        className="text-[#8E8E93] hover:text-[#FF3B30] dark:hover:text-[#FF453A]"
       >
         <X className="h-3.5 w-3.5" />
       </button>
@@ -567,15 +567,15 @@ export const Composer = React.memo(function Composer({
       : bi(`给 ${meta.shortName} 发送消息...`, `Message ${meta.shortName}...`)
 
   return (
-    <div className="pb-safe shrink-0 bg-white/90 px-3 pt-2 backdrop-blur-md dark:bg-[#16171A]/90">
+    <div className="pb-safe shrink-0 bg-gradient-to-t from-white via-white/96 to-transparent px-3.5 pt-2 dark:from-[#0A0A0C] dark:via-[#0A0A0C]/96 dark:to-transparent">
       <div className="relative mx-auto w-full max-w-2xl lg:max-w-3xl">
-        {/* Native Slash Command Popup (floats above composer with zero layout shift) */}
+        {/* Native Slash Command Apple Liquid Glass Popover */}
         {showSlashMenu && (
           <div
             ref={slashListRef}
             role="listbox"
             aria-label={bi('斜杠命令', 'Slash commands')}
-            className="animate-pop-up absolute right-0 bottom-full left-0 z-30 mb-2 max-h-72 overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-xl dark:border-slate-700/80 dark:bg-[#1C1E26]"
+            className="animate-pop-up apple-glass-popover absolute right-0 bottom-full left-0 z-30 mb-2 max-h-72 overflow-y-auto rounded-[20px] p-1.5"
           >
             {slashOptions.map((item, idx) => {
               const active = idx === slashIdx
@@ -589,27 +589,27 @@ export const Composer = React.memo(function Composer({
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseEnter={() => setSlashIdx(idx)}
                   onClick={() => applySlashCommand(item.cmd)}
-                  className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition ${
+                  className={`flex w-full items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-left transition ${
                     active
-                      ? 'bg-[#4D6BFE]/12 dark:bg-[#4D6BFE]/22'
-                      : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/70'
+                      ? 'bg-[#007AFF]/11 dark:bg-[#0A84FF]/20'
+                      : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'
                   }`}
                 >
                   {CmdIcon && (
                     <CmdIcon
                       className={`h-3.5 w-3.5 shrink-0 ${
-                        active ? 'text-[#3552E8] dark:text-[#96AEFF]' : 'text-slate-400 dark:text-slate-400'
+                        active ? 'text-[#007AFF] dark:text-[#409CFF]' : 'text-[#86868B]'
                       }`}
                     />
                   )}
                   <span
                     className={`shrink-0 font-mono text-xs font-semibold ${
-                      active ? 'text-[#3552E8] dark:text-[#96AEFF]' : 'text-slate-800 dark:text-slate-100'
+                      active ? 'text-[#007AFF] dark:text-[#409CFF]' : 'text-[#1D1D1F] dark:text-[#F5F5F7]'
                     }`}
                   >
                     {item.cmd}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[11.5px] text-slate-500 dark:text-slate-400">
+                  <span className="min-w-0 flex-1 truncate text-[11.5px] text-[#6E6E73] dark:text-[#A1A1A6]">
                     {bi(item.zh, item.en)}
                   </span>
                 </button>
@@ -619,7 +619,7 @@ export const Composer = React.memo(function Composer({
         )}
 
         {inlineError && (
-          <div className="animate-reveal-down mb-2 flex items-center justify-between gap-2 rounded-xl bg-rose-50 px-3 py-1.5 text-xs text-rose-600 dark:bg-rose-950/50 dark:text-rose-300">
+          <div className="animate-reveal-down mb-2 flex items-center justify-between gap-2 rounded-[14px] bg-[#FF3B30]/10 px-3 py-1.5 text-xs text-[#D70015] dark:bg-[#FF453A]/16 dark:text-[#FF6961]">
             <span className="min-w-0 flex-1 truncate">{inlineError}</span>
             <button type="button" onClick={() => setInlineError('')} className="shrink-0 p-0.5 hover:opacity-75">
               <X className="h-3.5 w-3.5" />
@@ -639,16 +639,16 @@ export const Composer = React.memo(function Composer({
           </div>
         )}
 
-        {/* Floating DeepSeek-style pill composer (supports Ctrl+V / Cmd+V paste & file drag-and-drop) */}
+        {/* Floating Apple Liquid Glass Capsule Composer */}
         <div
           onDragEnter={handleDragEnter}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          className={`rounded-[26px] border px-3.5 pt-2.5 pb-2 shadow-xs transition-all duration-200 ${
+          className={`apple-glass-dock rounded-[28px] px-4 pt-3 pb-2.5 transition-all duration-200 ${
             draggingFiles
-              ? 'border-[#4D6BFE] bg-[#F0F4FF] ring-2 ring-[#4D6BFE]/20 dark:border-[#4D6BFE] dark:bg-[#22283C]'
-              : 'border-slate-200/90 bg-[#F4F6FA] focus-within:border-[#4D6BFE]/65 focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(77,107,254,0.12)] dark:border-slate-700/80 dark:bg-[#21232B] dark:focus-within:bg-[#242731] dark:focus-within:shadow-[0_0_0_3px_rgba(77,107,254,0.18)]'
+              ? 'ring-2 ring-[#007AFF]/45 dark:ring-[#0A84FF]/55'
+              : 'focus-within:border-[#007AFF]/45 focus-within:ring-[3px] focus-within:ring-[#007AFF]/12 dark:focus-within:border-[#0A84FF]/55 dark:focus-within:ring-[#0A84FF]/18'
           }`}
         >
           <textarea
@@ -668,20 +668,20 @@ export const Composer = React.memo(function Composer({
             onPaste={handlePaste}
             onKeyDown={handleKeyDown}
             placeholder={draggingFiles ? bi('松开即可上传图片或文件...', 'Drop images or files to attach...') : placeholderText}
-            className="max-h-[140px] w-full resize-none bg-transparent px-1 text-[15px] leading-relaxed text-slate-900 placeholder-slate-400 outline-none dark:text-white dark:placeholder-slate-500"
+            className="max-h-[140px] w-full resize-none bg-transparent px-0.5 text-[15px] leading-relaxed text-[#1D1D1F] placeholder-[#86868B] outline-none dark:text-[#F5F5F7] dark:placeholder-[#6E6E73]"
           />
 
           <div className="mt-2 flex items-center justify-between gap-2">
-            {/* Left model picker only (clean, zero clutter) */}
+            {/* Left model picker glass pill */}
             <div className="flex min-w-0 items-center">
               {onOpenModelPicker && (
                 <button
                   type="button"
                   onClick={onOpenModelPicker}
                   title={bi('切换模型与推理强度', 'Switch model & reasoning effort')}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200/80 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-[#4D6BFE]/50 active:scale-95 dark:border-slate-700 dark:bg-[#181A20] dark:text-slate-200"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/[0.075] bg-black/[0.03] px-2.5 py-1 text-[12px] font-medium text-[#1D1D1F] transition hover:bg-black/[0.06] active:scale-95 dark:border-white/[0.09] dark:bg-white/[0.06] dark:text-[#E5E5EA] dark:hover:bg-white/[0.1]"
                 >
-                  <SlidersHorizontal className="h-3 w-3 shrink-0 text-[#4D6BFE]" />
+                  <SlidersHorizontal className="h-3 w-3 shrink-0 text-[#6E6E73] dark:text-[#A1A1A6]" />
                   <span className="max-w-[200px] truncate sm:max-w-[260px]">
                     {formatModelShort(modelPref?.model, modelDisplayName, lang)}
                   </span>
@@ -694,7 +694,7 @@ export const Composer = React.memo(function Composer({
                       {formatEffortLabel(modelPref.reasoningEffort, lang)}
                     </span>
                   )}
-                  <ChevronDown className="h-3 w-3 shrink-0 opacity-60" />
+                  <ChevronDown className="h-3 w-3 shrink-0 opacity-55" />
                 </button>
               )}
             </div>
@@ -713,10 +713,10 @@ export const Composer = React.memo(function Composer({
                 disabled={uploading || disabled || sending}
                 onClick={() => fileRef.current?.click()}
                 aria-label={bi('上传图片或文件', 'Upload image or file')}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-200/70 disabled:opacity-40 dark:text-slate-400 dark:hover:bg-slate-700/60"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#6E6E73] transition hover:bg-black/[0.05] hover:text-[#1D1D1F] disabled:opacity-40 dark:text-[#A1A1A6] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]"
               >
                 {uploading ? (
-                  <Loader2 className="h-4 w-4 animate-spin text-[#4D6BFE]" />
+                  <Loader2 className="h-4 w-4 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
                 ) : (
                   <Paperclip className="h-4 w-4" />
                 )}
@@ -727,9 +727,9 @@ export const Composer = React.memo(function Composer({
                   type="button"
                   onClick={onInterrupt}
                   aria-label={bi('停止生成', 'Stop generating')}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs transition-all duration-150 hover:scale-105 hover:bg-rose-600 active:scale-95"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF3B30] text-white shadow-xs transition-all duration-150 hover:scale-105 hover:bg-[#D70015] active:scale-95 dark:bg-[#FF453A]"
                 >
-                  <Square className="h-3.5 w-3.5 fill-current" />
+                  <Square className="h-3 w-3 fill-current" />
                 </button>
               ) : (
                 <button
@@ -737,9 +737,9 @@ export const Composer = React.memo(function Composer({
                   disabled={!canSend}
                   onClick={handleSubmit}
                   aria-label={bi('发送', 'Send')}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4D6BFE] text-white shadow-xs transition-all duration-150 hover:scale-105 hover:bg-[#3B59ED] hover:shadow-md hover:shadow-[#4D6BFE]/30 active:scale-95 disabled:scale-100 disabled:bg-slate-300 disabled:shadow-none dark:disabled:bg-slate-700"
+                  className="apple-btn-primary flex h-8 w-8 items-center justify-center rounded-full disabled:scale-100 disabled:bg-black/[0.1] disabled:text-[#86868B] disabled:shadow-none dark:disabled:bg-white/[0.1] dark:disabled:text-[#6E6E73]"
                 >
-                  <ArrowUp className="h-4.5 w-4.5 stroke-[2.5]" />
+                  <ArrowUp className="h-4 w-4 stroke-[2.4]" />
                 </button>
               )}
             </div>

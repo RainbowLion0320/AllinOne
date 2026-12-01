@@ -359,7 +359,7 @@ export function QrScannerModal({ open, onClose, onDetected }) {
   if (!open) return null
 
   return (
-    <div className="animate-fullscreen-in fixed inset-0 z-[70] flex flex-col bg-[#06080E] text-white">
+    <div className="animate-fullscreen-in fixed inset-0 z-[70] flex flex-col bg-[#000000] text-white">
       {/* Top Bar */}
       <div className="pt-safe relative z-20 flex items-center justify-between px-4 pb-3">
         <button
@@ -369,13 +369,13 @@ export function QrScannerModal({ open, onClose, onDetected }) {
             onClose?.()
           }}
           aria-label={bi('关闭扫码', 'Close scanner')}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/12 text-white backdrop-blur-md active:scale-95"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/14 text-white backdrop-blur-xl active:scale-95"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="text-center">
-          <div className="text-sm font-semibold">{bi('扫一扫', 'Scan QR')}</div>
+          <div className="text-sm font-semibold tracking-tight">{bi('扫一扫', 'Scan QR')}</div>
         </div>
 
         <div className="flex h-10 w-10 items-center justify-end">
@@ -384,8 +384,8 @@ export function QrScannerModal({ open, onClose, onDetected }) {
               type="button"
               onClick={handleToggleTorch}
               aria-label={torchOn ? bi('关闭闪光灯', 'Turn off flashlight') : bi('开启闪光灯', 'Turn on flashlight')}
-              className={`flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md active:scale-95 ${
-                torchOn ? 'bg-amber-400 text-slate-900' : 'bg-white/12 text-white'
+              className={`flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-xl active:scale-95 ${
+                torchOn ? 'bg-[#FFD60A] text-black' : 'bg-white/14 text-white'
               }`}
             >
               {torchOn ? <FlashlightOff className="h-4.5 w-4.5" /> : <Flashlight className="h-4.5 w-4.5" />}
@@ -409,16 +409,16 @@ export function QrScannerModal({ open, onClose, onDetected }) {
         {/* Viewfinder Overlay when active */}
         {camState === 'active' && (
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-            <div className="relative h-64 w-64 rounded-3xl shadow-[0_0_0_9999px_rgba(6,8,14,0.58)]">
-              {/* Four glowing corner brackets */}
-              <span className="absolute top-0 left-0 h-8 w-8 rounded-tl-3xl border-t-4 border-l-4 border-[#4D6BFE]" />
-              <span className="absolute top-0 right-0 h-8 w-8 rounded-tr-3xl border-t-4 border-r-4 border-[#4D6BFE]" />
-              <span className="absolute bottom-0 left-0 h-8 w-8 rounded-bl-3xl border-b-4 border-l-4 border-[#4D6BFE]" />
-              <span className="absolute right-0 bottom-0 h-8 w-8 rounded-br-3xl border-r-4 border-b-4 border-[#4D6BFE]" />
-              {/* Sweeping laser scan beam */}
-              <div className="animate-qr-laser absolute inset-x-4 top-0 h-0.5 rounded-full bg-gradient-to-r from-transparent via-[#6C88FF] to-transparent shadow-[0_0_14px_2px_#4D6BFE]" />
+            <div className="relative h-64 w-64 rounded-[28px] shadow-[0_0_0_9999px_rgba(0,0,0,0.62)]">
+              {/* Four Apple viewfinder corner brackets */}
+              <span className="absolute top-0 left-0 h-8 w-8 rounded-tl-[28px] border-t-[3.5px] border-l-[3.5px] border-[#0A84FF]" />
+              <span className="absolute top-0 right-0 h-8 w-8 rounded-tr-[28px] border-t-[3.5px] border-r-[3.5px] border-[#0A84FF]" />
+              <span className="absolute bottom-0 left-0 h-8 w-8 rounded-bl-[28px] border-b-[3.5px] border-l-[3.5px] border-[#0A84FF]" />
+              <span className="absolute right-0 bottom-0 h-8 w-8 rounded-br-[28px] border-r-[3.5px] border-b-[3.5px] border-[#0A84FF]" />
+              {/* Sweeping scan line */}
+              <div className="animate-qr-laser absolute inset-x-4 top-0 h-0.5 rounded-full bg-gradient-to-r from-transparent via-[#409CFF] to-transparent shadow-[0_0_12px_2px_#0A84FF]" />
             </div>
-            <p className="mt-6 rounded-full bg-black/45 px-4 py-1.5 text-xs text-white/85 backdrop-blur-sm">
+            <p className="mt-6 rounded-full bg-black/55 px-4 py-1.5 text-xs text-white/90 backdrop-blur-md">
               {bi('对准二维码自动识别', 'Align QR code inside frame')}
             </p>
           </div>
@@ -427,7 +427,7 @@ export function QrScannerModal({ open, onClose, onDetected }) {
         {/* Loading state */}
         {camState === 'starting' && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
-            <Loader2 className="h-8 w-8 animate-spin text-[#4D6BFE]" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#0A84FF]" />
             <div className="text-sm font-medium text-white/90">{bi('正在启动摄像头...', 'Starting camera...')}</div>
           </div>
         )}
@@ -435,7 +435,7 @@ export function QrScannerModal({ open, onClose, onDetected }) {
         {/* Camera unavailable / fallback state */}
         {camState === 'error' && (
           <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-[#8CA3FF]">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-[20px] bg-white/10 text-[#409CFF]">
               <ScanLine className="h-8 w-8" />
             </div>
             <div className="text-base font-semibold text-white">{bi('使用拍照或相册识别二维码', 'Scan via Camera Photo or Gallery')}</div>
@@ -443,7 +443,7 @@ export function QrScannerModal({ open, onClose, onDetected }) {
             <button
               type="button"
               onClick={() => setRetrySeq((n) => n + 1)}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-white/12 px-3.5 py-2 text-xs font-medium text-white hover:bg-white/20 active:scale-95"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/14 px-4 py-2 text-xs font-medium text-white hover:bg-white/22 active:scale-95"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>{bi('重试开启实时扫码', 'Retry Live Camera')}</span>
@@ -453,8 +453,8 @@ export function QrScannerModal({ open, onClose, onDetected }) {
 
         {/* Decoding image overlay */}
         {decodingImage && (
-          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2.5 bg-black/75 backdrop-blur-sm">
-            <Loader2 className="h-7 w-7 animate-spin text-[#4D6BFE]" />
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2.5 bg-black/75 backdrop-blur-md">
+            <Loader2 className="h-7 w-7 animate-spin text-[#0A84FF]" />
             <span className="text-sm font-medium text-white">{bi('正在识别图片中的二维码...', 'Decoding QR code...')}</span>
           </div>
         )}
@@ -480,7 +480,7 @@ export function QrScannerModal({ open, onClose, onDetected }) {
       {/* Bottom Controls */}
       <div className="pb-safe relative z-20 bg-gradient-to-t from-black/95 via-black/80 to-transparent px-5 pt-4 pb-5">
         {imageError && (
-          <div className="mb-3 rounded-xl bg-rose-500/20 px-3 py-2 text-center text-xs text-rose-200 ring-1 ring-rose-400/30">
+          <div className="mb-3 rounded-[14px] bg-[#FF453A]/20 px-3 py-2 text-center text-xs text-[#FF8A80] ring-1 ring-[#FF453A]/30">
             {imageError}
           </div>
         )}
@@ -490,7 +490,7 @@ export function QrScannerModal({ open, onClose, onDetected }) {
             type="button"
             disabled={decodingImage}
             onClick={() => captureInputRef.current?.click()}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-[#4D6BFE] py-3 text-xs font-semibold text-white shadow-lg shadow-[#4D6BFE]/25 transition active:scale-[0.98] disabled:opacity-50"
+            className="apple-btn-primary flex items-center justify-center gap-2 rounded-full py-3 text-xs font-semibold transition active:scale-[0.98] disabled:opacity-50"
           >
             <Camera className="h-4 w-4" />
             <span>{bi('拍照识别二维码', 'Take Photo')}</span>
@@ -500,7 +500,7 @@ export function QrScannerModal({ open, onClose, onDetected }) {
             type="button"
             disabled={decodingImage}
             onClick={() => albumInputRef.current?.click()}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-white/14 py-3 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-white/20 active:scale-[0.98] disabled:opacity-50"
+            className="flex items-center justify-center gap-2 rounded-full bg-white/15 py-3 text-xs font-semibold text-white backdrop-blur-xl transition hover:bg-white/22 active:scale-[0.98] disabled:opacity-50"
           >
             <ImageIcon className="h-4 w-4" />
             <span>{bi('从相册选图', 'Choose Photo')}</span>

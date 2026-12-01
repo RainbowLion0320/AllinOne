@@ -32,42 +32,42 @@ export function getEffortMeta(effort) {
   if (key === 'off' || key === 'none' || key === 'disabled') {
     return {
       level: 0,
-      color: '#64748B',
-      pillClass: 'bg-slate-200/75 text-slate-600 dark:bg-slate-700/70 dark:text-slate-300',
+      color: '#8E8E93',
+      pillClass: 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]',
     }
   }
   if (key === 'minimal' || key === 'low') {
     return {
       level: 1,
-      color: '#0EA5E9',
-      pillClass: 'bg-sky-500/12 text-sky-700 dark:bg-sky-400/20 dark:text-sky-300',
+      color: '#30B0C7',
+      pillClass: 'bg-[#30B0C7]/12 text-[#1D7F94] dark:bg-[#40C8E0]/18 dark:text-[#64D2FF]',
     }
   }
   if (key === 'medium' || key === 'enabled') {
     return {
       level: 2,
-      color: '#4D6BFE',
-      pillClass: 'bg-[#4D6BFE]/12 text-[#3552E8] dark:bg-[#4D6BFE]/25 dark:text-[#96AEFF]',
+      color: '#007AFF',
+      pillClass: 'bg-[#007AFF]/10 text-[#007AFF] dark:bg-[#0A84FF]/18 dark:text-[#5AC8FA]',
     }
   }
   if (key === 'high') {
     return {
       level: 3,
-      color: '#4F46E5',
-      pillClass: 'bg-indigo-500/14 text-indigo-700 dark:bg-indigo-400/22 dark:text-indigo-300',
+      color: '#5856D6',
+      pillClass: 'bg-[#5856D6]/12 text-[#5856D6] dark:bg-[#5E5CE6]/20 dark:text-[#9E9BFF]',
     }
   }
   if (key === 'xhigh') {
     return {
       level: 4,
-      color: '#7C3AED',
-      pillClass: 'bg-violet-500/14 text-violet-700 dark:bg-violet-400/22 dark:text-violet-300',
+      color: '#AF52DE',
+      pillClass: 'bg-[#AF52DE]/12 text-[#9B3FC7] dark:bg-[#BF5AF2]/20 dark:text-[#DA8FFF]',
     }
   }
   return {
     level: 4,
-    color: '#9333EA',
-    pillClass: 'bg-purple-500/15 text-purple-700 dark:bg-purple-400/25 dark:text-purple-300',
+    color: '#AF52DE',
+    pillClass: 'bg-[#AF52DE]/14 text-[#9B3FC7] dark:bg-[#BF5AF2]/22 dark:text-[#DA8FFF]',
   }
 }
 
@@ -88,7 +88,7 @@ export function formatModelShort(modelId, modelName, lang = getCurrentLang()) {
  * Google Antigravity, Tencent WorkBuddy, Zhipu ZCode, and Moonshot Kimi.
  */
 export function VendorIcon({ app, size = 18, className = '', mono = false, active = false }) {
-  const color = mono ? 'currentColor' : APP_META[app]?.color || '#4D6BFE'
+  const color = mono ? 'currentColor' : APP_META[app]?.color || '#007AFF'
 
   if (app === 'all') {
     return (
@@ -122,7 +122,7 @@ export function VendorIcon({ app, size = 18, className = '', mono = false, activ
         style={{
           width: size,
           height: size,
-          ...(active ? { '--vendor-glow': APP_META[app]?.color || '#4D6BFE' } : {}),
+          ...(active ? { '--vendor-glow': APP_META[app]?.color || '#007AFF' } : {}),
         }}
         className={`inline-block shrink-0 select-none object-contain ${
           app === 'codex' || app === 'workbuddy' || app === 'zcode' || app === 'kimi' ? 'rounded-[22%]' : ''
@@ -147,13 +147,13 @@ const BADGE_SIZES = {
 }
 
 const VENDOR_TINTS = {
-  dsh: 'bg-[#4D6BFE]/12 ring-[#4D6BFE]/25 dark:bg-[#4D6BFE]/20 dark:ring-[#4D6BFE]/35',
-  codex: 'bg-[#10A37F]/12 ring-[#10A37F]/25 dark:bg-[#10A37F]/18 dark:ring-[#10A37F]/32',
-  claude: 'bg-[#D97757]/12 ring-[#D97757]/25 dark:bg-[#D97757]/20 dark:ring-[#D97757]/35',
-  antigravity: 'bg-[#3186FF]/12 ring-[#3186FF]/25 dark:bg-[#3186FF]/18 dark:ring-[#3186FF]/35',
-  workbuddy: 'bg-[#06C798]/12 ring-[#06C798]/25 dark:bg-[#06C798]/20 dark:ring-[#06C798]/35',
-  zcode: 'bg-slate-900/10 ring-slate-900/20 dark:bg-white/10 dark:ring-white/20',
-  kimi: 'bg-[#0A84FF]/12 ring-[#0A84FF]/25 dark:bg-[#0A84FF]/20 dark:ring-[#0A84FF]/35',
+  dsh: 'bg-[#007AFF]/10 ring-[#007AFF]/20 dark:bg-[#0A84FF]/16 dark:ring-[#0A84FF]/28',
+  codex: 'bg-[#10A37F]/10 ring-[#10A37F]/20 dark:bg-[#10A37F]/16 dark:ring-[#10A37F]/28',
+  claude: 'bg-[#D97757]/10 ring-[#D97757]/20 dark:bg-[#D97757]/16 dark:ring-[#D97757]/28',
+  antigravity: 'bg-[#0A84FF]/10 ring-[#0A84FF]/20 dark:bg-[#0A84FF]/16 dark:ring-[#0A84FF]/28',
+  workbuddy: 'bg-[#34C759]/10 ring-[#34C759]/20 dark:bg-[#30D158]/16 dark:ring-[#30D158]/28',
+  zcode: 'bg-black/[0.06] ring-black/[0.12] dark:bg-white/[0.08] dark:ring-white/[0.16]',
+  kimi: 'bg-[#0A84FF]/10 ring-[#0A84FF]/20 dark:bg-[#0A84FF]/16 dark:ring-[#0A84FF]/28',
 }
 
 /**
@@ -163,7 +163,7 @@ const VENDOR_TINTS = {
 export function VendorBadge({ app, size = 'sm', active = false, className = '' }) {
   const cfg = BADGE_SIZES[size] || BADGE_SIZES.sm
   const tint = VENDOR_TINTS[app] || VENDOR_TINTS.dsh
-  const glowColor = APP_META[app]?.color || '#4D6BFE'
+  const glowColor = APP_META[app]?.color || '#0A84FF'
   return (
     <span
       style={active ? { '--vendor-glow': glowColor } : undefined}

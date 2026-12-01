@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import {
   AlertCircle,
-  Check,
   Download,
   ExternalLink,
   Eye,
@@ -20,6 +19,8 @@ import {
   canNativeShareFiles,
   fetchE2eeDeliverableFile,
   getCachedDeliverableFile,
+  getSavedDeliverableHandle,
+  openSavedDeliverableFile,
   shareDeliverableFile,
   streamExportDeliverableDirect,
   triggerDeliverableDownload,
@@ -85,9 +86,10 @@ function DeliverableCard({ file }) {
   const { bi } = useI18n()
   const imageContext = useImageActions()
   const cached = getCachedDeliverableFile(file.path, imageContext)
+  const savedHandle = getSavedDeliverableHandle(file.path, imageContext)
   const [busyAction, setBusyAction] = useState('') // '' | 'download' | 'preview' | 'share' | 'open'
-  const [doneAction, setDoneAction] = useState('')
-  const [sizeBytes, setSizeBytes] = useState(cached?.size || 0)
+  const [downloaded, setDownloaded] = useState(() => Boolean(savedHandle))
+  const [sizeBytes, setSizeBytes] = useState(cached?.size || savedHandle?.size || 0)
   const [errorMsg, setErrorMsg] = useState('')
 
   const tone = TONE_STYLES[file.tone] || TONE_STYLES.slate
@@ -101,15 +103,22 @@ function DeliverableCard({ file }) {
     if (busyAction) return
     setBusyAction(action)
     setErrorMsg('')
-    setDoneAction('')
     try {
-      // On Android with native streaming export, stream uncached download/share directly to MediaStore (zero JS heap OOM!)
+      if (action === 'open-saved') {
+        await openSavedDeliverableFile(file.path, imageContext, {
+          previewable: Boolean(file.previewable),
+          fallbackFilename: file.filename || file.name,
+        })
+        return
+      }
+      // On mobile with native streaming export, stream uncached download/share directly to native storage (zero JS heap OOM!)
       if (action !== 'preview' && !getCachedDeliverableFile(file.path, imageContext)) {
         const streamed = await streamExportDeliverableDirect(file.path, imageContext, {
           mode: action === 'share' ? 'share' : 'save',
         })
         if (streamed) {
-          setDoneAction(action === 'share' ? 'share' : 'download')
+          if (streamed.size) setSizeBytes(streamed.size)
+          if (action === 'download') setDownloaded(true)
           return
         }
       }
@@ -126,12 +135,11 @@ function DeliverableCard({ file }) {
       } else if (action === 'share') {
         const shared = await shareDeliverableFile(entry)
         if (!shared) {
-          await triggerDeliverableDownload(entry)
+          await triggerDeliverableDownload(entry, file.path, imageContext)
         }
-        setDoneAction('share')
       } else {
-        await triggerDeliverableDownload(entry)
-        setDoneAction('download')
+        await triggerDeliverableDownload(entry, file.path, imageContext)
+        setDownloaded(true)
       }
     } catch (err) {
       setErrorMsg(String(err?.message || err || bi('读取文件失败', 'Failed to fetch file')))
@@ -160,10 +168,10 @@ function DeliverableCard({ file }) {
   const sizeLabel = sizeBytes > 0 ? formatBytesCompact(sizeBytes) : ''
 
   return (
-    <div className="rounded-2xl border border-slate-200/85 bg-white/95 p-2.5 shadow-2xs transition hover:border-slate-300/90 dark:border-slate-700/80 dark:bg-[#1E212B]/95 dark:hover:border-slate-600/80">
+    <div className="apple-card rounded-[18px] p-2.5 transition">
       <div className="flex items-center gap-2.5">
         <div
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${tone.iconBox}`}
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] border ${tone.iconBox}`}
         >
           <DeliverableIcon kind={file.kind} />
         </div>
@@ -171,7 +179,7 @@ function DeliverableCard({ file }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <span
-              className="truncate text-[13px] font-semibold text-slate-800 dark:text-slate-100"
+              className="truncate text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]"
               title={file.path}
             >
               {file.name}
@@ -182,12 +190,12 @@ function DeliverableCard({ file }) {
               {file.badge}
             </span>
           </div>
-          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#8E8E93]">
             <span className="truncate font-mono" title={file.path}>
               {file.shortPath}
             </span>
             {sizeLabel && (
-              <span className="shrink-0 font-medium text-slate-500 dark:text-slate-400">
+              <span className="shrink-0 font-medium text-[#6E6E73] dark:text-[#98989D]">
                 · {sizeLabel}
               </span>
             )}
@@ -201,7 +209,7 @@ function DeliverableCard({ file }) {
               type="button"
               disabled={Boolean(busyAction)}
               onClick={() => void handleFetchAndRun('preview')}
-              className="inline-flex items-center gap-1 rounded-xl border border-amber-200/90 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-700 transition hover:bg-amber-100/80 active:scale-95 disabled:opacity-55 dark:border-amber-800/60 dark:bg-amber-950/45 dark:text-amber-200 dark:hover:bg-amber-900/50"
+              className="inline-flex items-center gap-1 rounded-full border border-[#FF9500]/28 bg-[#FF9500]/10 px-2.5 py-1.5 text-xs font-semibold text-[#9A5B00] transition hover:bg-[#FF9500]/16 active:scale-95 disabled:opacity-55 dark:border-[#FF9F0A]/30 dark:bg-[#FF9F0A]/16 dark:text-[#FFD170]"
               title={bi('安全沙盒内预览网页', 'Preview in sandbox')}
             >
               {busyAction === 'preview' ? (
@@ -219,7 +227,7 @@ function DeliverableCard({ file }) {
                 type="button"
                 disabled={Boolean(busyAction)}
                 onClick={() => void handleDesktopOpen(false)}
-                className="inline-flex items-center gap-1 rounded-xl bg-[#4D6BFE] px-2.5 py-1.5 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#3B59F0] active:scale-95 disabled:opacity-55"
+                className="apple-btn-primary inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold active:scale-95 disabled:opacity-55"
                 title={bi('用本机默认应用打开', 'Open with default app')}
               >
                 {busyAction === 'open' ? (
@@ -233,7 +241,7 @@ function DeliverableCard({ file }) {
                 type="button"
                 disabled={Boolean(busyAction)}
                 onClick={() => void handleDesktopOpen(true)}
-                className="flex h-7.5 w-7.5 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 active:scale-95 disabled:opacity-55 dark:border-slate-700 dark:bg-[#252936] dark:text-slate-300 dark:hover:bg-[#2E3342]"
+                className="flex h-7.5 w-7.5 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#6E6E73] transition hover:bg-black/[0.04] active:scale-95 disabled:opacity-55 dark:border-white/[0.1] dark:bg-white/[0.06] dark:text-[#AEAEB2] dark:hover:bg-white/[0.1]"
                 title={bi('在文件夹中显示', 'Show in folder')}
                 aria-label={bi('在文件夹中显示', 'Show in folder')}
               >
@@ -247,12 +255,12 @@ function DeliverableCard({ file }) {
                   type="button"
                   disabled={Boolean(busyAction)}
                   onClick={() => void handleFetchAndRun('share')}
-                  className="flex h-7.5 w-7.5 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 active:scale-95 disabled:opacity-55 dark:border-slate-700 dark:bg-[#252936] dark:text-slate-300 dark:hover:bg-[#2E3342]"
+                  className="flex h-7.5 w-7.5 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#6E6E73] transition hover:bg-black/[0.04] active:scale-95 disabled:opacity-55 dark:border-white/[0.1] dark:bg-white/[0.06] dark:text-[#AEAEB2] dark:hover:bg-white/[0.1]"
                   title={bi('转发 / 用其他应用打开', 'Share / Open with...')}
                   aria-label={bi('转发 / 用其他应用打开', 'Share / Open with...')}
                 >
                   {busyAction === 'share' ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#4D6BFE]" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
                   ) : (
                     <Share2 className="h-3.5 w-3.5" />
                   )}
@@ -261,23 +269,29 @@ function DeliverableCard({ file }) {
               <button
                 type="button"
                 disabled={Boolean(busyAction)}
-                onClick={() => void handleFetchAndRun('download')}
-                className="inline-flex items-center gap-1 rounded-xl bg-[#4D6BFE] px-2.5 py-1.5 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#3B59F0] active:scale-95 disabled:opacity-55"
-                title={bi('P2P 端到端加密直连下载（0 服务器中转）', 'Direct P2P encrypted download (0 server relay)')}
+                onClick={() => void handleFetchAndRun(downloaded ? 'open-saved' : 'download')}
+                className="apple-btn-primary inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold active:scale-95 disabled:opacity-55"
+                title={
+                  downloaded
+                    ? bi('打开已下载的文件', 'Open downloaded file')
+                    : bi('P2P 端到端加密直连下载（0 服务器中转）', 'Direct P2P encrypted download (0 server relay)')
+                }
               >
-                {busyAction === 'download' ? (
+                {busyAction === 'download' || busyAction === 'open-saved' ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : doneAction === 'download' ? (
-                  <Check className="h-3.5 w-3.5" />
+                ) : downloaded ? (
+                  <ExternalLink className="h-3.5 w-3.5" />
                 ) : (
                   <Download className="h-3.5 w-3.5" />
                 )}
                 <span>
                   {busyAction === 'download'
                     ? bi('拉取中', 'Fetching')
-                    : doneAction === 'download'
-                      ? bi('已保存', 'Saved')
-                      : bi('下载', 'Download')}
+                    : busyAction === 'open-saved'
+                      ? bi('打开中', 'Opening')
+                      : downloaded
+                        ? bi('打开', 'Open')
+                        : bi('下载', 'Download')}
                 </span>
               </button>
             </>
@@ -286,7 +300,7 @@ function DeliverableCard({ file }) {
       </div>
 
       {errorMsg && (
-        <div className="mt-2 flex items-start gap-1.5 rounded-xl border border-rose-200/80 bg-rose-50/90 px-2.5 py-1.5 text-[11.5px] leading-snug text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
+        <div className="mt-2 flex items-start gap-1.5 rounded-[12px] border border-[#FF3B30]/25 bg-[#FF3B30]/[0.08] px-2.5 py-1.5 text-[11.5px] leading-snug text-[#C92A22] dark:border-[#FF453A]/30 dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{errorMsg}</span>
         </div>

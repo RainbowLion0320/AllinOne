@@ -335,44 +335,44 @@ export function AccountSection({
 
   return (
     <section>
-      <div className="mb-1 px-1 text-[11px] font-semibold tracking-wide text-slate-400">
+      <div className="mb-1.5 px-3 text-[11px] font-medium tracking-wide text-[#8E8E93]">
         {bi('账号与安全', 'Account & Security')}
       </div>
-      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-[#22252E]">
+      <div className="apple-inset-group overflow-hidden rounded-[18px]">
         {/* Profile Header */}
-        <div className="flex items-center gap-3 px-3.5 py-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#4D6BFE]/15 text-sm font-bold text-[#4D6BFE]">
+        <div className="flex items-center gap-3 px-3.5 py-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1D1D1F] text-sm font-semibold text-white dark:bg-white/[0.14] dark:text-[#F5F5F7]">
             {activeDevice?.username ? activeDevice.username.slice(0, 1).toUpperCase() : <User className="h-4 w-4" />}
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <span className="truncate text-[13px] font-bold text-slate-900 dark:text-white">{displayUser}</span>
+              <span className="truncate text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{displayUser}</span>
               {effTier === 'admin' ? (
-                <span className="shrink-0 rounded-md bg-[#4D6BFE]/14 px-1.5 py-0.5 text-[10px] font-semibold text-[#4D6BFE]">
+                <span className="shrink-0 rounded-full bg-[#007AFF]/12 px-2 py-0.5 text-[10px] font-semibold text-[#007AFF] dark:bg-[#0A84FF]/18 dark:text-[#409CFF]">
                   {t('common.admin')}
                 </span>
               ) : effTier === 'ultra' ? (
-                <span className="shrink-0 rounded-md bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet-600 dark:text-violet-400">
+                <span className="shrink-0 rounded-full bg-[#AF52DE]/14 px-2 py-0.5 text-[10px] font-semibold text-[#AF52DE] dark:bg-[#BF5AF2]/18 dark:text-[#DA8FFF]">
                   Ultra
                 </span>
               ) : effTier === 'pro' ? (
-                <span className="shrink-0 rounded-md bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-600 dark:text-sky-400">
+                <span className="shrink-0 rounded-full bg-[#007AFF]/12 px-2 py-0.5 text-[10px] font-semibold text-[#007AFF] dark:bg-[#0A84FF]/18 dark:text-[#409CFF]">
                   Pro
                 </span>
               ) : (
-                <span className="shrink-0 rounded-md bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                <span className="shrink-0 rounded-full bg-black/[0.06] px-2 py-0.5 text-[10px] font-semibold text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#98989D]">
                   Free
                 </span>
               )}
             </div>
-            <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-400">
+            <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#8E8E93]">
               <span
                 className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                   connState === 'connected' && bridgeOnline
-                    ? 'bg-emerald-500'
+                    ? 'bg-[#34C759] dark:bg-[#30D158]'
                     : connState === 'connecting'
-                      ? 'bg-amber-400'
-                      : 'bg-slate-400'
+                      ? 'bg-[#FF9500] dark:bg-[#FF9F0A]'
+                      : 'bg-[#8E8E93]'
                 }`}
               />
               <span className="truncate">{serverDisplay || bi('默认服务器', 'Default server')}</span>
@@ -382,7 +382,7 @@ export function AccountSection({
 
         {/* Signed-in Devices */}
         {activeDevice && (sessionList.length > 0 || effectiveOnlineClients > 0) && (
-          <div className="border-t border-slate-100 dark:border-slate-800">
+          <div className="border-t border-black/[0.06] dark:border-white/[0.07]">
             <button
               type="button"
               aria-expanded={showSessions}
@@ -392,30 +392,30 @@ export function AccountSection({
                 setConfirmKickOthers(false)
                 if (next) void handleRefreshSessions()
               }}
-              className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left transition hover:bg-slate-50/80 dark:hover:bg-slate-800/50"
+              className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left transition hover:bg-black/[0.025] dark:hover:bg-white/[0.04]"
             >
-              <div className="flex min-w-0 items-center gap-2 text-xs text-slate-700 dark:text-slate-200">
-                <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#4D6BFE]" />
+              <div className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
                 <span className="truncate">{bi('已登录终端', 'Signed-in Devices')}</span>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
                 <span
-                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                     effectiveOnlineClients > 1
-                      ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                      : 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400'
+                      ? 'bg-[#FF9500]/14 text-[#9A5B00] dark:bg-[#FF9F0A]/18 dark:text-[#FFD170]'
+                      : 'bg-[#34C759]/12 text-[#1B7A34] dark:bg-[#30D158]/16 dark:text-[#6EE78F]'
                   }`}
                 >
                   {bi(`${effectiveOnlineClients} 在线`, `${effectiveOnlineClients} online`)}
                 </span>
-                <ChevronDown className={`h-3.5 w-3.5 text-slate-400 transition-transform ${showSessions ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`h-3.5 w-3.5 text-[#8E8E93] transition-transform ${showSessions ? 'rotate-180' : ''}`} />
               </div>
             </button>
 
             {showSessions && (
-              <div className="space-y-2 border-t border-slate-100/80 bg-slate-50/70 px-3 py-2.5 dark:border-slate-800/80 dark:bg-[#171921]">
+              <div className="space-y-2 border-t border-black/[0.06] bg-[#F5F5F7]/75 px-3 py-2.5 dark:border-white/[0.07] dark:bg-white/[0.025]">
                 <div className="flex items-center justify-between gap-2 px-0.5">
-                  <span className="text-[10.5px] text-slate-400">
+                  <span className="text-[10.5px] text-[#8E8E93]">
                     {bi(`共 ${sessionList.length || effectiveOnlineClients} 台设备记录`, `${sessionList.length || effectiveOnlineClients} devices`)}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -424,9 +424,9 @@ export function AccountSection({
                         type="button"
                         onClick={() => void handleRefreshSessions()}
                         aria-label={bi('刷新终端列表', 'Refresh devices')}
-                        className="rounded-lg p-1 text-slate-400 hover:bg-slate-200/70 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        className="rounded-lg p-1 text-[#8E8E93] hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]"
                       >
-                        <RefreshCw className={`h-3 w-3 ${refreshingSessions ? 'animate-spin text-[#4D6BFE]' : ''}`} />
+                        <RefreshCw className={`h-3 w-3 ${refreshingSessions ? 'animate-spin text-[#007AFF] dark:text-[#0A84FF]' : ''}`} />
                       </button>
                     )}
                     {hasOtherSessions && onRevokeOtherClientSessions && (
@@ -434,7 +434,7 @@ export function AccountSection({
                         type="button"
                         disabled={kickingOthers}
                         onClick={() => setConfirmKickOthers((v) => !v)}
-                        className="rounded-lg px-2 py-0.5 text-[11px] font-medium text-rose-500 hover:bg-rose-50 disabled:opacity-50 dark:hover:bg-rose-950/40"
+                        className="rounded-full px-2 py-0.5 text-[11px] font-medium text-[#FF3B30] hover:bg-[#FF3B30]/10 disabled:opacity-50 dark:text-[#FF453A] dark:hover:bg-[#FF453A]/15"
                       >
                         {bi('下线其他', 'Sign Out Others')}
                       </button>
@@ -443,13 +443,13 @@ export function AccountSection({
                 </div>
 
                 {confirmKickOthers && (
-                  <div className="flex items-center justify-between gap-2 rounded-xl bg-rose-50/90 px-2.5 py-2 text-[11.5px] text-rose-700 dark:bg-rose-950/45 dark:text-rose-200">
+                  <div className="flex items-center justify-between gap-2 rounded-[12px] bg-[#FF3B30]/[0.09] px-2.5 py-2 text-[11.5px] text-[#C92A22] dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
                     <span>{bi('下线除本机外的所有终端？', 'Sign out all other devices?')}</span>
                     <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => setConfirmKickOthers(false)}
-                        className="rounded-lg bg-white px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-200"
+                        className="rounded-full bg-white px-2.5 py-0.5 text-[11px] text-[#6E6E73] dark:bg-white/[0.1] dark:text-[#F5F5F7]"
                       >
                         {t('common.cancel')}
                       </button>
@@ -465,7 +465,7 @@ export function AccountSection({
                             setKickingOthers(false)
                           }
                         }}
-                        className="inline-flex items-center gap-1 rounded-lg bg-rose-500 px-2.5 py-0.5 text-[11px] font-semibold text-white disabled:opacity-60"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#FF3B30] px-2.5 py-0.5 text-[11px] font-semibold text-white disabled:opacity-60 dark:bg-[#FF453A]"
                       >
                         {kickingOthers && <Loader2 className="h-3 w-3 animate-spin" />}
                         <span>{bi('确认', 'Confirm')}</span>
@@ -475,7 +475,7 @@ export function AccountSection({
                 )}
 
                 {sessionList.length > 0 && (
-                  <div className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200/80 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#1E212B]">
+                  <div className="divide-y divide-black/[0.06] overflow-hidden rounded-[14px] border border-black/[0.06] bg-white dark:divide-white/[0.06] dark:border-white/[0.07] dark:bg-[#17171B]">
                     {sessionList.map((s, idx) => {
                       const rowKey = s.sid || s.clientId || `sess-${idx}`
                       const isKicking = kickingKey === rowKey
@@ -484,34 +484,34 @@ export function AccountSection({
                         <div key={rowKey} className="flex items-center justify-between gap-2 px-2.5 py-2">
                           <div className="flex min-w-0 items-center gap-2">
                             <div
-                              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] ${
                                 s.isCurrent
-                                  ? 'bg-[#4D6BFE]/14 text-[#4D6BFE]'
+                                  ? 'bg-[#007AFF]/12 text-[#007AFF] dark:bg-[#0A84FF]/18 dark:text-[#409CFF]'
                                   : s.online
-                                    ? 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400'
-                                    : 'bg-slate-100 text-slate-400 dark:bg-slate-800'
+                                    ? 'bg-[#34C759]/12 text-[#1B7A34] dark:bg-[#30D158]/16 dark:text-[#6EE78F]'
+                                    : 'bg-black/[0.05] text-[#8E8E93] dark:bg-white/[0.07]'
                               }`}
                             >
                               <IconComp className="h-3.5 w-3.5" />
                             </div>
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span className="truncate text-[11.5px] font-semibold text-slate-800 dark:text-slate-100">
+                                <span className="truncate text-[11.5px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                                   {formatClientDeviceLabel(s.deviceName, s.clientKind, lang)}
                                 </span>
                                 {s.isCurrent && (
-                                  <span className="shrink-0 rounded bg-[#4D6BFE]/14 px-1.5 py-0.5 text-[9.5px] font-semibold text-[#4D6BFE]">
+                                  <span className="shrink-0 rounded-full bg-[#007AFF]/12 px-1.5 py-0.5 text-[9.5px] font-semibold text-[#007AFF] dark:bg-[#0A84FF]/18 dark:text-[#409CFF]">
                                     {bi('本机', 'This device')}
                                   </span>
                                 )}
                                 {s.connectionCount > 1 && (
-                                  <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                                  <span className="shrink-0 rounded-full bg-black/[0.05] px-1.5 py-0.5 text-[9.5px] font-medium text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#98989D]">
                                     {bi(`${s.connectionCount} 窗口`, `${s.connectionCount} tabs`)}
                                   </span>
                                 )}
                               </div>
-                              <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-400">
-                                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${s.online ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+                              <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-[#8E8E93]">
+                                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${s.online ? 'bg-[#34C759] dark:bg-[#30D158]' : 'bg-[#8E8E93]'}`} />
                                 <span>
                                   {s.online
                                     ? t('common.online')
@@ -542,7 +542,7 @@ export function AccountSection({
                                 }
                               }}
                               title={bi('踢出此设备', 'Sign out this device')}
-                              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-[10.5px] font-medium text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 dark:border-slate-700 dark:text-slate-400 dark:hover:border-rose-900/60 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+                              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-black/[0.08] px-2.5 py-1 text-[10.5px] font-medium text-[#6E6E73] transition hover:border-[#FF3B30]/35 hover:bg-[#FF3B30]/8 hover:text-[#FF3B30] disabled:opacity-50 dark:border-white/[0.1] dark:text-[#98989D] dark:hover:border-[#FF453A]/35 dark:hover:bg-[#FF453A]/14 dark:hover:text-[#FF8A80]"
                             >
                               {isKicking ? <Loader2 className="h-3 w-3 animate-spin" /> : <LogOut className="h-3 w-3" />}
                               <span>{bi('踢下线', 'Kick')}</span>
@@ -560,10 +560,10 @@ export function AccountSection({
 
         {/* Email & Login 2FA */}
         {activeDevice && (
-          <div className="border-t border-slate-100 px-3.5 py-2.5 dark:border-slate-800">
+          <div className="border-t border-black/[0.06] px-3.5 py-2.5 dark:border-white/[0.07]">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex min-w-0 flex-1 items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <div className="flex min-w-0 flex-1 items-center gap-2 text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#8E8E93]" />
                 <span className="truncate" title={boundEmail || undefined}>
                   {boundEmail || bi('未绑定邮箱', 'No email linked')}
                 </span>
@@ -579,15 +579,15 @@ export function AccountSection({
                     setEmailError('')
                     setEmailInfo('')
                   }}
-                  className="shrink-0 rounded-lg px-1.5 py-0.5 text-[11.5px] font-medium text-[#4D6BFE] hover:bg-[#4D6BFE]/10"
+                  className="shrink-0 rounded-full px-2 py-0.5 text-[11.5px] font-medium text-[#007AFF] hover:bg-[#007AFF]/10 dark:text-[#409CFF] dark:hover:bg-[#0A84FF]/15"
                 >
                   {showEmailForm ? bi('收起', 'Hide') : boundEmail ? bi('换绑', 'Change') : bi('绑定', 'Link')}
                 </button>
                 {emailEnabled && boundEmail && onToggleLogin2fa && (
                   <>
-                    <span aria-hidden="true" className="h-3.5 w-px bg-slate-200 dark:bg-slate-700/80" />
-                    <div className="flex items-center gap-1">
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <span aria-hidden="true" className="h-3.5 w-px bg-black/[0.1] dark:bg-white/[0.12]" />
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[11px] text-[#6E6E73] dark:text-[#98989D]">
                         {bi('二次验证', '2FA')}
                       </span>
                       <HelpButton
@@ -619,7 +619,7 @@ export function AccountSection({
             </div>
 
             {showEmailForm && (
-              <div className="mt-2 rounded-xl border border-slate-200/80 bg-slate-50/90 p-2.5 dark:border-slate-700/80 dark:bg-[#171921]">
+              <div className="mt-2.5 rounded-[14px] border border-black/[0.06] bg-[#F5F5F7]/80 p-2.5 dark:border-white/[0.08] dark:bg-white/[0.035]">
                 {emailEnabled ? (
                   <form onSubmit={handleCommitBindEmail} className="space-y-2">
                     <input
@@ -628,7 +628,7 @@ export function AccountSection({
                       onChange={(e) => setEmailDraft(e.target.value)}
                       placeholder={boundEmail ? bi(`新邮箱（当前：${boundEmail}）`, `New email (${boundEmail})`) : bi('输入邮箱地址', 'Email address')}
                       autoComplete="email"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-[#4D6BFE] dark:border-slate-700 dark:bg-[#1E212B] dark:text-white"
+                      className="w-full rounded-[11px] border border-black/[0.08] bg-white px-3 py-1.5 text-xs text-[#1D1D1F] outline-none focus:border-[#007AFF] dark:border-white/[0.1] dark:bg-[#17171B] dark:text-[#F5F5F7] dark:focus:border-[#0A84FF]"
                     />
                     <div className="flex items-center gap-1.5">
                       <input
@@ -638,13 +638,13 @@ export function AccountSection({
                         value={emailCodeDraft}
                         onChange={(e) => setEmailCodeDraft(e.target.value.replace(/\D/g, '').slice(0, 6))}
                         placeholder={bi('6 位验证码', '6-digit code')}
-                        className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs tracking-widest text-slate-900 outline-none placeholder:font-sans placeholder:tracking-normal focus:border-[#4D6BFE] dark:border-slate-700 dark:bg-[#1E212B] dark:text-white"
+                        className="min-w-0 flex-1 rounded-[11px] border border-black/[0.08] bg-white px-3 py-1.5 font-mono text-xs tracking-widest text-[#1D1D1F] outline-none placeholder:font-sans placeholder:tracking-normal focus:border-[#007AFF] dark:border-white/[0.1] dark:bg-[#17171B] dark:text-[#F5F5F7] dark:focus:border-[#0A84FF]"
                       />
                       <button
                         type="button"
                         disabled={emailSending || emailCooldown > 0}
                         onClick={handleSendBindCode}
-                        className="shrink-0 rounded-xl border border-[#4D6BFE]/40 bg-[#F2F5FF] px-2.5 py-1.5 text-[11px] font-semibold text-[#2842C9] disabled:opacity-55 dark:bg-[#1E253A] dark:text-[#A9BDFF]"
+                        className="shrink-0 rounded-[11px] border border-[#007AFF]/30 bg-[#007AFF]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#007AFF] disabled:opacity-55 dark:border-[#0A84FF]/35 dark:bg-[#0A84FF]/16 dark:text-[#409CFF]"
                       >
                         {emailSending ? bi('发送中', 'Sending') : emailCooldown > 0 ? `${emailCooldown}s` : bi('获取验证码', 'Send Code')}
                       </button>
@@ -655,15 +655,15 @@ export function AccountSection({
                       onChange={(e) => setEmailPasswordDraft(e.target.value)}
                       placeholder={bi('当前账号密码', 'Current password')}
                       autoComplete="current-password"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-[#4D6BFE] dark:border-slate-700 dark:bg-[#1E212B] dark:text-white"
+                      className="w-full rounded-[11px] border border-black/[0.08] bg-white px-3 py-1.5 text-xs text-[#1D1D1F] outline-none focus:border-[#007AFF] dark:border-white/[0.1] dark:bg-[#17171B] dark:text-[#F5F5F7] dark:focus:border-[#0A84FF]"
                     />
                     {emailInfo && (
-                      <div className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[11px] text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                      <div className="rounded-[10px] bg-[#34C759]/12 px-2.5 py-1.5 text-[11px] text-[#1B7A34] dark:bg-[#30D158]/16 dark:text-[#6EE78F]">
                         {emailInfo}
                       </div>
                     )}
                     {emailError && (
-                      <div className="rounded-lg bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-600 dark:bg-rose-950/40 dark:text-rose-300">
+                      <div className="rounded-[10px] bg-[#FF3B30]/10 px-2.5 py-1.5 text-[11px] text-[#C92A22] dark:bg-[#FF453A]/15 dark:text-[#FF8A80]">
                         {emailError}
                       </div>
                     )}
@@ -675,14 +675,14 @@ export function AccountSection({
                           setEmailPasswordDraft('')
                           setEmailError('')
                         }}
-                        className="rounded-lg px-2.5 py-1 text-[11px] text-slate-500 hover:bg-slate-200/60 dark:text-slate-400 dark:hover:bg-slate-800"
+                        className="rounded-full px-2.5 py-1 text-[11px] text-[#6E6E73] hover:bg-black/[0.05] dark:text-[#98989D] dark:hover:bg-white/[0.08]"
                       >
                         {t('common.cancel')}
                       </button>
                       <button
                         type="submit"
                         disabled={emailBinding}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#4D6BFE] px-3 py-1 text-[11px] font-semibold text-white disabled:opacity-60"
+                        className="apple-btn-primary inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold disabled:opacity-60"
                       >
                         {emailBinding && <Loader2 className="h-3 w-3 animate-spin" />}
                         <span>{bi('确认绑定', 'Confirm')}</span>
@@ -690,7 +690,7 @@ export function AccountSection({
                     </div>
                   </form>
                 ) : (
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-[11px] text-[#6E6E73] dark:text-[#98989D]">
                     {bi('服务器尚未配置邮件服务（SMTP / Resend）。', 'Email service (SMTP / Resend) not configured on server.')}
                   </div>
                 )}
@@ -700,9 +700,9 @@ export function AccountSection({
             {showDisable2faForm && activeDevice?.loginEmail2fa && (
               <form
                 onSubmit={handleConfirmDisable2fa}
-                className="mt-2 space-y-2 rounded-xl border border-rose-200/80 bg-rose-50/70 p-2.5 dark:border-rose-900/50 dark:bg-rose-950/30"
+                className="mt-2.5 space-y-2 rounded-[14px] border border-[#FF3B30]/25 bg-[#FF3B30]/[0.07] p-2.5 dark:border-[#FF453A]/30 dark:bg-[#FF453A]/[0.12]"
               >
-                <div className="text-[11px] font-medium text-rose-700 dark:text-rose-200">
+                <div className="text-[11px] font-medium text-[#C92A22] dark:text-[#FF8A80]">
                   {bi('输入当前密码以关闭二次验证', 'Enter current password to disable 2FA')}
                 </div>
                 <input
@@ -711,10 +711,10 @@ export function AccountSection({
                   onChange={(e) => setDisable2faPassword(e.target.value)}
                   placeholder={bi('当前账号密码', 'Current password')}
                   autoComplete="current-password"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-[#4D6BFE] dark:border-slate-700 dark:bg-[#1E212B] dark:text-white"
+                  className="w-full rounded-[11px] border border-black/[0.08] bg-white px-3 py-1.5 text-xs text-[#1D1D1F] outline-none focus:border-[#007AFF] dark:border-white/[0.1] dark:bg-[#17171B] dark:text-[#F5F5F7] dark:focus:border-[#0A84FF]"
                 />
                 {disable2faError && (
-                  <div className="rounded-lg bg-rose-100/80 px-2.5 py-1.5 text-[11px] text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                  <div className="rounded-[10px] bg-[#FF3B30]/12 px-2.5 py-1.5 text-[11px] text-[#C92A22] dark:bg-[#FF453A]/18 dark:text-[#FF8A80]">
                     {disable2faError}
                   </div>
                 )}
@@ -727,14 +727,14 @@ export function AccountSection({
                       setDisable2faPassword('')
                       setDisable2faError('')
                     }}
-                    className="rounded-lg px-2.5 py-1 text-[11px] text-slate-500 hover:bg-slate-200/60 dark:text-slate-400 dark:hover:bg-slate-800"
+                    className="rounded-full px-2.5 py-1 text-[11px] text-[#6E6E73] hover:bg-black/[0.05] dark:text-[#98989D] dark:hover:bg-white/[0.08]"
                   >
                     {t('common.cancel')}
                   </button>
                   <button
                     type="submit"
                     disabled={disable2faBusy}
-                    className="inline-flex items-center gap-1 rounded-lg bg-rose-500 px-3 py-1 text-[11px] font-semibold text-white disabled:opacity-60"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#FF3B30] px-3 py-1 text-[11px] font-semibold text-white disabled:opacity-60 dark:bg-[#FF453A]"
                   >
                     {disable2faBusy && <Loader2 className="h-3 w-3 animate-spin" />}
                     <span>{bi('确认关闭', 'Confirm')}</span>
@@ -756,10 +756,10 @@ export function AccountSection({
 
         {/* GitHub OAuth Link / Unlink */}
         {activeDevice && (githubEnabled || githubLinked) && (
-          <div className="border-t border-slate-100 px-3.5 py-2.5 dark:border-slate-800">
+          <div className="border-t border-black/[0.06] px-3.5 py-2.5 dark:border-white/[0.07]">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                <GithubMark className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-300" />
+              <div className="flex min-w-0 items-center gap-2 text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <GithubMark className="h-3.5 w-3.5 shrink-0 text-[#6E6E73] dark:text-[#98989D]" />
                 <span className="truncate">
                   {githubLinked
                     ? githubLogin
@@ -777,14 +777,14 @@ export function AccountSection({
                       setConfirmUnlinkGithub((v) => !v)
                       setGithubBind((prev) => ({ ...prev, error: '' }))
                     }}
-                    className="shrink-0 rounded-lg px-2 py-0.5 text-[11.5px] font-medium text-rose-500 hover:bg-rose-50 disabled:opacity-50 dark:hover:bg-rose-950/40"
+                    className="shrink-0 rounded-full px-2 py-0.5 text-[11.5px] font-medium text-[#FF3B30] hover:bg-[#FF3B30]/10 disabled:opacity-50 dark:text-[#FF453A] dark:hover:bg-[#FF453A]/15"
                   >
                     {confirmUnlinkGithub ? bi('收起', 'Hide') : bi('解绑', 'Unlink')}
                   </button>
                 ) : (
                   <span
                     title={bi('由 GitHub 注册，需先设置密码后才可解绑', 'Created via GitHub — set a password before unlinking')}
-                    className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                    className="shrink-0 rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] font-medium text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#98989D]"
                   >
                     {bi('已绑定', 'Linked')}
                   </span>
@@ -794,7 +794,7 @@ export function AccountSection({
                   type="button"
                   disabled={githubBind.starting || githubBind.pending}
                   onClick={() => void handleStartGithubBind()}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-0.5 text-[11.5px] font-medium text-[#4D6BFE] hover:bg-[#4D6BFE]/10 disabled:opacity-50"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11.5px] font-medium text-[#007AFF] hover:bg-[#007AFF]/10 disabled:opacity-50 dark:text-[#409CFF] dark:hover:bg-[#0A84FF]/15"
                 >
                   {githubBind.starting && <Loader2 className="h-3 w-3 animate-spin" />}
                   <span>{githubBind.starting ? bi('连接中', 'Opening') : bi('绑定', 'Link')}</span>
@@ -803,8 +803,8 @@ export function AccountSection({
             </div>
 
             {githubBind.pending && (
-              <div className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-[#4D6BFE]/30 bg-[#F2F5FF] px-2.5 py-2 text-[11px] dark:border-[#4D6BFE]/40 dark:bg-[#1B2236]">
-                <span className="inline-flex min-w-0 items-center gap-1.5 font-medium text-[#2842C9] dark:text-[#A9BDFF]">
+              <div className="mt-2 flex items-center justify-between gap-2 rounded-[12px] border border-[#007AFF]/25 bg-[#007AFF]/[0.07] px-2.5 py-2 text-[11px] dark:border-[#0A84FF]/30 dark:bg-[#0A84FF]/[0.12]">
+                <span className="inline-flex min-w-0 items-center gap-1.5 font-medium text-[#0055B3] dark:text-[#70B8FF]">
                   <Loader2 className="h-3 w-3 shrink-0 animate-spin" />
                   <span className="truncate">{bi('等待浏览器完成 GitHub 授权…', 'Waiting for GitHub auth…')}</span>
                 </span>
@@ -813,7 +813,7 @@ export function AccountSection({
                     href={githubBind.authorizeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-0.5 font-medium text-[#4D6BFE] hover:underline dark:text-[#8DA2FF]"
+                    className="inline-flex items-center gap-0.5 font-medium text-[#007AFF] hover:underline dark:text-[#409CFF]"
                   >
                     <ExternalLink className="h-3 w-3" />
                     <span>{bi('重开', 'Open')}</span>
@@ -821,7 +821,7 @@ export function AccountSection({
                   <button
                     type="button"
                     onClick={cancelGithubBind}
-                    className="rounded px-1.5 py-0.5 text-slate-500 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:bg-slate-800"
+                    className="rounded-full px-1.5 py-0.5 text-[#6E6E73] hover:bg-black/[0.05] dark:text-[#98989D] dark:hover:bg-white/[0.08]"
                   >
                     {t('common.cancel')}
                   </button>
@@ -830,14 +830,14 @@ export function AccountSection({
             )}
 
             {confirmUnlinkGithub && githubLinked && (
-              <div className="mt-2 flex items-center justify-between gap-2 rounded-xl bg-rose-50/90 px-2.5 py-2 text-[11.5px] text-rose-700 dark:bg-rose-950/45 dark:text-rose-200">
+              <div className="mt-2 flex items-center justify-between gap-2 rounded-[12px] bg-[#FF3B30]/[0.09] px-2.5 py-2 text-[11.5px] text-[#C92A22] dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
                 <span>{bi('确认解绑当前 GitHub 账号？', 'Unlink this GitHub account?')}</span>
                 <div className="flex shrink-0 items-center gap-1.5">
                   <button
                     type="button"
                     disabled={unlinkingGithub}
                     onClick={() => setConfirmUnlinkGithub(false)}
-                    className="rounded-lg bg-white px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-200"
+                    className="rounded-full bg-white px-2.5 py-0.5 text-[11px] text-[#6E6E73] dark:bg-white/[0.1] dark:text-[#F5F5F7]"
                   >
                     {t('common.cancel')}
                   </button>
@@ -845,7 +845,7 @@ export function AccountSection({
                     type="button"
                     disabled={unlinkingGithub}
                     onClick={() => void handleConfirmUnlinkGithub()}
-                    className="inline-flex items-center gap-1 rounded-lg bg-rose-500 px-2.5 py-0.5 text-[11px] font-semibold text-white disabled:opacity-60"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#FF3B30] px-2.5 py-0.5 text-[11px] font-semibold text-white disabled:opacity-60 dark:bg-[#FF453A]"
                   >
                     {unlinkingGithub && <Loader2 className="h-3 w-3 animate-spin" />}
                     <span>{bi('确认', 'Confirm')}</span>
@@ -855,7 +855,7 @@ export function AccountSection({
             )}
 
             {githubBind.error && (
-              <div className="mt-2 rounded-lg bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-600 dark:bg-rose-950/40 dark:text-rose-300">
+              <div className="mt-2 rounded-[10px] bg-[#FF3B30]/10 px-2.5 py-1.5 text-[11px] text-[#C92A22] dark:bg-[#FF453A]/15 dark:text-[#FF8A80]">
                 {githubBind.error}
               </div>
             )}
@@ -864,10 +864,10 @@ export function AccountSection({
 
         {/* Permanent Account Deletion (App Store Guideline 5.1.1(v)) */}
         {activeDevice?.username && onDeleteAccount && (
-          <div className="border-t border-slate-100 px-3.5 py-2.5 dark:border-slate-800">
+          <div className="border-t border-black/[0.06] px-3.5 py-2.5 dark:border-white/[0.07]">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                <Trash2 className="h-3.5 w-3.5 shrink-0 text-rose-400" />
+              <div className="flex min-w-0 items-center gap-2 text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <Trash2 className="h-3.5 w-3.5 shrink-0 text-[#FF3B30] dark:text-[#FF453A]" />
                 <span className="truncate">{bi('注销账号', 'Delete Account')}</span>
               </div>
               <button
@@ -883,7 +883,7 @@ export function AccountSection({
                   })
                   setDeleteError('')
                 }}
-                className="shrink-0 rounded-lg px-2 py-0.5 text-[11.5px] font-medium text-rose-500 hover:bg-rose-50 disabled:opacity-50 dark:hover:bg-rose-950/40"
+                className="shrink-0 rounded-full px-2 py-0.5 text-[11.5px] font-medium text-[#FF3B30] hover:bg-[#FF3B30]/10 disabled:opacity-50 dark:text-[#FF453A] dark:hover:bg-[#FF453A]/15"
               >
                 {showDeleteForm ? bi('收起', 'Hide') : bi('永久删除', 'Delete')}
               </button>
@@ -892,9 +892,9 @@ export function AccountSection({
             {showDeleteForm && (
               <form
                 onSubmit={handleConfirmDeleteAccount}
-                className="mt-2 space-y-2 rounded-xl border border-rose-200/80 bg-rose-50/75 p-2.5 dark:border-rose-900/55 dark:bg-rose-950/35"
+                className="mt-2.5 space-y-2 rounded-[14px] border border-[#FF3B30]/25 bg-[#FF3B30]/[0.07] p-2.5 dark:border-[#FF453A]/30 dark:bg-[#FF453A]/[0.12]"
               >
-                <p className="text-[11px] leading-relaxed text-rose-700 dark:text-rose-200">
+                <p className="text-[11px] leading-relaxed text-[#C92A22] dark:text-[#FF8A80]">
                   {bi(
                     '此操作将永久删除你的中继账号、已绑定电脑凭证和所有设备会话，且不可恢复（本地电脑上的项目文件与对话不会受到影响）。',
                     'This permanently deletes your relay account, linked computer credentials, and all active sessions. This cannot be undone (files on your computers are unaffected).',
@@ -907,7 +907,7 @@ export function AccountSection({
                     onChange={(e) => setDeletePassword(e.target.value)}
                     placeholder={bi('输入当前账号密码以确认注销', 'Enter current password to confirm')}
                     autoComplete="current-password"
-                    className="w-full rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-rose-500 dark:border-rose-900/70 dark:bg-[#1E212B] dark:text-white"
+                    className="w-full rounded-[11px] border border-[#FF3B30]/30 bg-white px-3 py-1.5 text-xs text-[#1D1D1F] outline-none focus:border-[#FF3B30] dark:border-[#FF453A]/35 dark:bg-[#17171B] dark:text-[#F5F5F7]"
                   />
                 ) : (
                   <input
@@ -916,11 +916,11 @@ export function AccountSection({
                     onChange={(e) => setDeleteConfirmUser(e.target.value)}
                     placeholder={bi(`输入用户名 ${activeDevice.username} 确认`, `Type ${activeDevice.username} to confirm`)}
                     autoComplete="off"
-                    className="w-full rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-rose-500 dark:border-rose-900/70 dark:bg-[#1E212B] dark:text-white"
+                    className="w-full rounded-[11px] border border-[#FF3B30]/30 bg-white px-3 py-1.5 text-xs text-[#1D1D1F] outline-none focus:border-[#FF3B30] dark:border-[#FF453A]/35 dark:bg-[#17171B] dark:text-[#F5F5F7]"
                   />
                 )}
                 {deleteError && (
-                  <div className="rounded-lg bg-rose-100/80 px-2.5 py-1.5 text-[11px] text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                  <div className="rounded-[10px] bg-[#FF3B30]/12 px-2.5 py-1.5 text-[11px] text-[#C92A22] dark:bg-[#FF453A]/18 dark:text-[#FF8A80]">
                     {deleteError}
                   </div>
                 )}
@@ -934,14 +934,14 @@ export function AccountSection({
                       setDeleteConfirmUser('')
                       setDeleteError('')
                     }}
-                    className="rounded-lg px-2.5 py-1 text-[11px] text-slate-500 hover:bg-slate-200/60 dark:text-slate-400 dark:hover:bg-slate-800"
+                    className="rounded-full px-2.5 py-1 text-[11px] text-[#6E6E73] hover:bg-black/[0.05] dark:text-[#98989D] dark:hover:bg-white/[0.08]"
                   >
                     {t('common.cancel')}
                   </button>
                   <button
                     type="submit"
                     disabled={deletingAccount}
-                    className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-1 text-[11px] font-semibold text-white hover:bg-rose-500 disabled:opacity-60"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#FF3B30] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#E02D24] disabled:opacity-60 dark:bg-[#FF453A]"
                   >
                     {deletingAccount && <Loader2 className="h-3 w-3 animate-spin" />}
                     <span>{bi('确认永久注销', 'Delete Forever')}</span>

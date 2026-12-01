@@ -104,13 +104,13 @@ class AppErrorBoundary extends React.Component {
     const { showResetConfirm, wipeE2eeConfirmed } = this.state
 
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-[#F5F8FF] p-6 text-slate-900 dark:bg-[#16171A] dark:text-slate-100">
-        <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-[#1E2028]">
-          <h2 className="text-base font-bold">{bi(lang, '界面渲染遇到异常', 'UI Rendering Error')}</h2>
-          <p className="mt-2 break-all rounded-xl bg-rose-50 px-3 py-2 font-mono text-xs text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
+      <div className="flex h-full w-full flex-col items-center justify-center bg-[#F5F5F7] p-6 text-[#1D1D1F] dark:bg-[#0A0A0C] dark:text-[#F5F5F7]">
+        <div className="apple-card w-full max-w-md rounded-[24px] p-6">
+          <h2 className="text-base font-semibold">{bi(lang, '界面渲染遇到异常', 'UI Rendering Error')}</h2>
+          <p className="mt-2 break-all rounded-[12px] bg-[#FF3B30]/[0.08] px-3 py-2 font-mono text-xs text-[#C92A22] dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
             {message}
           </p>
-          <p className="mt-2.5 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="mt-2.5 text-[11.5px] leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
             {bi(
               lang,
               '点击“重新加载应用”仅清理临时界面缓存，您的登录状态与端到端加密（E2EE）密钥将完整保留。',
@@ -122,7 +122,7 @@ class AppErrorBoundary extends React.Component {
             <button
               type="button"
               onClick={this.handleReloadPreservingKeys}
-              className="w-full rounded-2xl bg-[#4D6BFE] py-2.5 text-xs font-semibold text-white transition hover:bg-[#3B59ED] active:scale-[0.99]"
+              className="apple-btn-primary w-full rounded-full py-2.5 text-xs font-semibold active:scale-[0.99]"
             >
               {bi(lang, '重新加载应用', 'Reload App')}
             </button>

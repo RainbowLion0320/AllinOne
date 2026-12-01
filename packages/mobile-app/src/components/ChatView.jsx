@@ -55,18 +55,18 @@ function ThinkingBlock({ text, streaming }) {
   const [open, setOpen] = useState(false)
   if (!text) return null
   return (
-    <div className="mb-2">
+    <div className="mb-2.5">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 transition-all duration-150 hover:bg-slate-200/80 active:scale-[0.98] dark:bg-[#232630] dark:text-slate-300"
+        className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-black/[0.035] px-3 py-1 text-[12px] font-medium text-[#6E6E73] transition hover:bg-black/[0.06] hover:text-[#1D1D1F] active:scale-[0.98] dark:border-white/[0.08] dark:bg-white/[0.055] dark:text-[#A1A1A6] dark:hover:bg-white/[0.09] dark:hover:text-[#F5F5F7]"
       >
-        <Brain className="h-3.5 w-3.5 text-[#4D6BFE]" />
+        <Brain className={`h-3.5 w-3.5 ${streaming ? 'text-[#007AFF] dark:text-[#0A84FF] animate-pulse' : 'text-[#86868B]'}`} />
         <span>{streaming ? bi('深度思考中...', 'Thinking...') : bi('已深度思考', 'Thought process')}</span>
-        <ChevronRight className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? 'rotate-90' : ''}`} />
+        <ChevronRight className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ${open ? 'rotate-90' : ''}`} />
       </button>
       {open && (
-        <div className="animate-reveal-down mt-2 border-l-2 border-slate-200 pl-3 text-[13px] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-slate-500 dark:border-slate-700 dark:text-slate-400">
+        <div className="animate-reveal-down mt-2 border-l-[1.5px] border-black/[0.1] pl-3.5 text-[13px] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[#6E6E73] dark:border-white/[0.12] dark:text-[#A1A1A6]">
           {text}
         </div>
       )}
@@ -89,35 +89,35 @@ function ToolCallDetailRow({ tool }) {
   })()
 
   return (
-    <div className="border-t border-slate-200/60 first:border-t-0 dark:border-slate-700/60">
+    <div className="border-t border-black/[0.06] first:border-t-0 dark:border-white/[0.07]">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-slate-100/60 dark:hover:bg-slate-800/40"
+        className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
       >
         {tool.status === 'running' ? (
-          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#4D6BFE]" />
+          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
         ) : tool.status === 'error' ? (
-          <XCircle className="h-3.5 w-3.5 shrink-0 text-rose-500" />
+          <XCircle className="h-3.5 w-3.5 shrink-0 text-[#FF3B30] dark:text-[#FF453A]" />
         ) : isOrchestratorTool ? (
-          <Cpu className="h-3.5 w-3.5 shrink-0 text-[#4D6BFE]" />
+          <Cpu className="h-3.5 w-3.5 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
         ) : tool.name === 'command' ? (
-          <Terminal className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+          <Terminal className="h-3.5 w-3.5 shrink-0 text-[#34C759] dark:text-[#30D158]" />
         ) : (
-          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#34C759] dark:text-[#30D158]" />
         )}
 
-        <span className="shrink-0 font-semibold text-slate-700 dark:text-slate-200">
+        <span className="shrink-0 font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
           {isOrchestratorTool ? `${bi('总控', 'Dispatch')} · ${tool.name.replace('allinone_', '')}` : tool.name}
         </span>
-        <span className="flex-1 truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
+        <span className="flex-1 truncate font-mono text-[11px] text-[#6E6E73] dark:text-[#98989D]">
           {inputSummary.slice(0, 80)}
         </span>
-        <ChevronRight className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-200 ${open ? 'rotate-90' : ''}`} />
+        <ChevronRight className={`h-3.5 w-3.5 shrink-0 text-[#8E8E93] transition-transform duration-200 ${open ? 'rotate-90' : ''}`} />
       </button>
 
       {open && (
-        <div className="animate-reveal-down space-y-2 bg-slate-50/70 px-3 py-2 font-mono text-[11px] dark:bg-[#16181F]/80">
+        <div className="animate-reveal-down space-y-2 bg-black/[0.025] px-3 py-2 font-mono text-[11px] dark:bg-white/[0.03]">
           {inputSummary && (
             <div>
               <div className="mb-0.5 text-[10px] font-semibold uppercase text-slate-400">{bi('参数', 'Input')}</div>
@@ -180,20 +180,20 @@ function ToolCallsGroup({ tools, totalToolCount = null, streaming = false }) {
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition active:scale-[0.98] ${
+        className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium transition active:scale-[0.98] ${
           hasOrchestrator
-            ? 'border-[#4D6BFE]/35 bg-[#F2F5FF] text-[#3552E8] dark:border-[#4D6BFE]/40 dark:bg-[#1E2438] dark:text-[#9AB0FF]'
-            : 'border-slate-200/80 bg-slate-100/90 text-slate-600 hover:bg-slate-200/70 dark:border-slate-700/80 dark:bg-[#232630] dark:text-slate-300'
+            ? 'border-[#007AFF]/25 bg-[#007AFF]/[0.07] text-[#007AFF] dark:border-[#0A84FF]/35 dark:bg-[#0A84FF]/[0.14] dark:text-[#64D2FF]'
+            : 'border-black/[0.06] bg-black/[0.035] text-[#6E6E73] hover:bg-black/[0.06] hover:text-[#1D1D1F] dark:border-white/[0.08] dark:bg-white/[0.055] dark:text-[#A1A1A6] dark:hover:bg-white/[0.09]'
         }`}
       >
         {streaming && runningTool ? (
-          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#4D6BFE]" />
+          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
         ) : hasError ? (
-          <XCircle className="h-3.5 w-3.5 shrink-0 text-rose-500" />
+          <XCircle className="h-3.5 w-3.5 shrink-0 text-[#FF3B30] dark:text-[#FF453A]" />
         ) : hasOrchestrator ? (
-          <Cpu className="h-3.5 w-3.5 shrink-0 text-[#4D6BFE]" />
+          <Cpu className="h-3.5 w-3.5 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
         ) : (
-          <Wrench className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+          <Wrench className="h-3.5 w-3.5 shrink-0 text-[#34C759] dark:text-[#30D158]" />
         )}
 
         <span className="truncate">
@@ -202,11 +202,11 @@ function ToolCallsGroup({ tools, totalToolCount = null, streaming = false }) {
             : bi(`${displayCount} 次工具 · ${summaryText}`, `${displayCount} tool${displayCount === 1 ? '' : 's'} · ${summaryText}`)}
         </span>
 
-        <ChevronRight className={`h-3.5 w-3.5 shrink-0 opacity-70 transition-transform duration-200 ${expanded ? 'rotate-90' : ''}`} />
+        <ChevronRight className={`h-3.5 w-3.5 shrink-0 opacity-65 transition-transform duration-200 ${expanded ? 'rotate-90' : ''}`} />
       </button>
 
       {expanded && (
-        <div className="animate-reveal-down mt-2 overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F8FAFC] dark:border-slate-700/80 dark:bg-[#1F222B]">
+        <div className="animate-reveal-down apple-inset-group mt-2 overflow-hidden">
           {tools.map((t, idx) => (
             <ToolCallDetailRow key={t.id || `tool-${idx}`} tool={t} />
           ))}
@@ -330,7 +330,7 @@ const MessageRow = React.memo(function MessageRow({ msg, appId, virtualize = fal
     return (
       <div data-msg-id={msg.id} className={`${rowClass}flex max-w-full flex-col items-end`}>
         {msg.text && (
-          <div className="max-w-[85%] min-w-0 rounded-[22px] rounded-tr-md bg-[#EEF2FF] px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-slate-900 dark:bg-[#2A3454] dark:text-white">
+          <div className="max-w-[85%] min-w-0 rounded-[22px] rounded-br-[6px] bg-[#007AFF] px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-white shadow-[inset_0_0.5px_0_rgba(255,255,255,0.28),0_2px_8px_rgba(0,122,255,0.16)] dark:bg-[#0A84FF] dark:shadow-[inset_0_0.5px_0_rgba(255,255,255,0.24),0_2px_10px_rgba(0,0,0,0.3)]">
             {msg.text}
           </div>
         )}
@@ -404,8 +404,8 @@ const StreamingAssistantTurn = React.memo(function StreamingAssistantTurn({
                 {streamingImages.length > 0 && <ChatImageGallery images={streamingImages} />}
               </>
             ) : (
-              <div className="inline-flex items-center gap-2 py-1 text-sm text-slate-400">
-                <Loader2 className="h-4 w-4 animate-spin text-[#4D6BFE]" />
+              <div className="inline-flex items-center gap-2 py-1 text-sm text-[#8E8E93]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
                 <span>{bi('思考中...', 'Thinking...')}</span>
               </div>
             )}
@@ -838,7 +838,7 @@ export const ChatView = React.memo(function ChatView({
         {pullPx > 6 && hasMoreHistory && !loadingOlder && (
           <div
             style={{ height: `${Math.max(26, pullPx)}px` }}
-            className="mb-2 flex items-center justify-center gap-1.5 text-xs font-medium text-[#4D6BFE]"
+            className="mb-2 flex items-center justify-center gap-1.5 text-xs font-medium text-[#007AFF] dark:text-[#0A84FF]"
           >
             <ArrowUp
               className={`h-3.5 w-3.5 transition-transform ${pullPx >= 26 ? 'rotate-0' : 'rotate-180'}`}
@@ -851,15 +851,15 @@ export const ChatView = React.memo(function ChatView({
         {!loadingSession && displayMessages.length > 0 && (loadingOlder || olderError || hasMoreHistory) && (
           <div className="mb-3 flex flex-col items-center gap-1.5">
             {loadingOlder ? (
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-medium text-slate-500 dark:bg-[#232630] dark:text-slate-300">
-                <Loader2 className="h-3 w-3 animate-spin text-[#4D6BFE]" />
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.045] px-3 py-1 text-[11px] font-medium text-[#6E6E73] dark:bg-white/[0.07] dark:text-[#98989D]">
+                <Loader2 className="h-3 w-3 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
                 <span>{t('common.loading')}</span>
               </div>
             ) : olderError ? (
               <button
                 type="button"
                 onClick={triggerLoadOlder}
-                className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-[11px] font-medium text-rose-600 active:scale-95 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#FF3B30]/25 bg-[#FF3B30]/[0.08] px-3 py-1 text-[11px] font-medium text-[#C92A22] active:scale-95 dark:border-[#FF453A]/30 dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]"
               >
                 <AlertTriangle className="h-3 w-3" />
                 <span>{bi('加载失败，点击重试', 'Load failed, tap to retry')}</span>
@@ -868,9 +868,9 @@ export const ChatView = React.memo(function ChatView({
               <button
                 type="button"
                 onClick={triggerLoadOlder}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3 py-1 text-[11px] font-medium text-slate-500 shadow-2xs transition hover:border-[#4D6BFE]/50 hover:text-[#4D6BFE] active:scale-95 dark:border-slate-700/80 dark:bg-[#20232C] dark:text-slate-300"
+                className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1 text-[11px] font-medium text-[#6E6E73] shadow-2xs transition hover:border-[#007AFF]/45 hover:text-[#007AFF] active:scale-95 dark:border-white/[0.1] dark:bg-[#17171B] dark:text-[#98989D] dark:hover:border-[#0A84FF]/50 dark:hover:text-[#409CFF]"
               >
-                <History className="h-3 w-3 text-[#4D6BFE]" />
+                <History className="h-3 w-3 text-[#007AFF] dark:text-[#0A84FF]" />
                 <span>{bi('加载更早消息', 'Load earlier messages')}</span>
               </button>
             )}
@@ -878,22 +878,22 @@ export const ChatView = React.memo(function ChatView({
         )}
         {/* Read-only / context handoff notice */}
         {session?.notice && (
-          <div className="mb-4 flex items-start gap-2 rounded-2xl border border-[#4D6BFE]/25 bg-[#F2F5FF] px-3.5 py-2.5 text-xs leading-relaxed text-slate-700 dark:border-[#4D6BFE]/35 dark:bg-[#1E2438] dark:text-slate-200">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4D6BFE]" />
+          <div className="mb-4 flex items-start gap-2 rounded-[16px] border border-[#007AFF]/20 bg-[#007AFF]/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-[#1D1D1F] dark:border-[#0A84FF]/28 dark:bg-[#0A84FF]/[0.11] dark:text-[#E5E5EA]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
             <span>{session.notice}</span>
           </div>
         )}
 
         {/* Antigravity cross-client sync notice (only when split-brain or Desktop memory sync hint applies) */}
         {showSyncWarning && (
-          <div className="mb-4 flex items-start gap-2 rounded-2xl border border-amber-300/60 bg-amber-50/90 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900 dark:border-amber-700/50 dark:bg-amber-950/35 dark:text-amber-200">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+          <div className="mb-4 flex items-start gap-2 rounded-[16px] border border-[#FF9500]/28 bg-[#FF9500]/[0.08] px-3.5 py-2.5 text-xs leading-relaxed text-[#8C5300] dark:border-[#FF9F0A]/30 dark:bg-[#FF9F0A]/[0.12] dark:text-[#FFD170]">
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF9500] dark:text-[#FF9F0A]" />
             <span className="flex-1">{session.syncWarning}</span>
             <button
               type="button"
               aria-label={bi('关闭同步提示', 'Dismiss sync notice')}
               onClick={() => setDismissedSyncWarnKey(syncWarnKey)}
-              className="rounded-lg p-0.5 text-amber-700/70 hover:bg-amber-200/50 hover:text-amber-900 dark:text-amber-300/70 dark:hover:bg-amber-800/40"
+              className="rounded-lg p-0.5 text-[#8C5300]/70 hover:bg-[#FF9500]/15 hover:text-[#8C5300] dark:text-[#FFD170]/70 dark:hover:bg-[#FF9F0A]/20"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -902,8 +902,8 @@ export const ChatView = React.memo(function ChatView({
 
         {/* Loading skeleton */}
         {loadingSession && (
-          <div className="flex items-center justify-center py-16 text-xs text-slate-400">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#4D6BFE]" />
+          <div className="flex items-center justify-center py-16 text-xs text-[#8E8E93]">
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
             {t('common.loading')}
           </div>
         )}
@@ -912,18 +912,18 @@ export const ChatView = React.memo(function ChatView({
         {!loadingSession && !hasContent && (
           session ? (
             <div className="flex flex-col items-center pt-20 pb-8 text-center">
-              <div className="animate-home-rise mb-3.5 h-15 w-15 overflow-hidden rounded-[18px] bg-[#03080E] shadow-lg shadow-blue-950/30 ring-1 ring-white/10 transition-transform duration-300 hover:scale-105">
+              <div className="animate-home-rise mb-3.5 h-16 w-16 overflow-hidden rounded-[18px] bg-[#09090B] shadow-lg shadow-black/20 ring-1 ring-black/10 transition-transform duration-300 hover:scale-105 dark:ring-white/12">
                 <img src="./icon-192.png" alt="All in One" className="h-full w-full object-cover" />
               </div>
-              <h2 className="animate-home-rise text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="animate-home-rise text-[18px] font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {session.title}
               </h2>
               {session.workspace && (
                 <div
                   title={session.cwd || session.workspace}
-                  className="mt-3 inline-flex max-w-xs items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700/80 dark:bg-[#1E2028] dark:text-slate-300"
+                  className="mt-3 inline-flex max-w-xs items-center gap-1.5 rounded-full border border-black/[0.07] bg-black/[0.03] px-3 py-1 text-xs font-medium text-[#6E6E73] dark:border-white/[0.09] dark:bg-white/[0.05] dark:text-[#98989D]"
                 >
-                  <Folder className="h-3.5 w-3.5 shrink-0 text-[#4D6BFE]" />
+                  <Folder className="h-3.5 w-3.5 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
                   <span className="truncate">{session.workspace}</span>
                 </div>
               )}
@@ -972,13 +972,13 @@ export const ChatView = React.memo(function ChatView({
             {/* External Desktop live-sync pulse (Antigravity / Codex / Claude Desktop currently generating) */}
             {!isStreamingActive && session?.syncState?.externalRunning && (
               <div className="animate-msg-in space-y-1.5 py-1">
-                <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+                <div className="flex items-center gap-2 text-xs text-[#8E8E93]">
                   <VendorBadge app={session?.app || 'dsh'} size="xs" active={true} />
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#4D6BFE]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
                   <span>{bi('桌面端正在运行此对话，进度自动实时同步中...', 'Running on Desktop, syncing live progress...')}</span>
                 </div>
                 {session?.syncState?.waitingPermission && (
-                  <div className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200/80 bg-amber-50/90 px-2.5 py-1 text-[11.5px] text-amber-700 dark:border-amber-800/50 dark:bg-amber-950/35 dark:text-amber-300">
+                  <div className="inline-flex items-center gap-1.5 rounded-[12px] border border-[#FF9500]/28 bg-[#FF9500]/[0.08] px-2.5 py-1 text-[11.5px] text-[#9A5B00] dark:border-[#FF9F0A]/30 dark:bg-[#FF9F0A]/[0.12] dark:text-[#FFD170]">
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                     <span>
                       {bi(
@@ -1006,7 +1006,7 @@ export const ChatView = React.memo(function ChatView({
       </div>
       </div>
 
-      {/* Floating Jump-to-Latest Button when scrolled up */}
+      {/* Floating Apple Liquid Glass Jump-to-Latest Button */}
       {showScrollBottom && (
         <button
           type="button"
@@ -1016,7 +1016,7 @@ export const ChatView = React.memo(function ChatView({
             isNearBottomRef.current = true
             scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' })
           }}
-          className="animate-pop-up absolute right-4 bottom-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/90 bg-white/95 text-slate-600 shadow-lg backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:border-[#4D6BFE]/50 hover:text-[#4D6BFE] active:scale-95 dark:border-slate-700/90 dark:bg-[#232630]/95 dark:text-slate-200"
+          className="animate-pop-up apple-glass absolute right-4 bottom-3 z-20 flex h-9 w-9 items-center justify-center rounded-full text-[#1D1D1F] transition-all duration-150 hover:-translate-y-0.5 hover:text-[#007AFF] active:scale-95 dark:text-[#F5F5F7] dark:hover:text-[#409CFF]"
         >
           <ChevronDown className="h-4.5 w-4.5" />
         </button>

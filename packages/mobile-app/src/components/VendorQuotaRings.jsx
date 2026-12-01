@@ -7,19 +7,19 @@ import { useI18n } from '../lib/i18n.jsx'
 function getQuotaTone(remainingPercent) {
   if (remainingPercent >= 40) {
     return {
-      text: 'text-emerald-600 dark:text-emerald-400',
-      ring: '#10B981',
+      text: 'text-[#248A3D] dark:text-[#30D158]',
+      ring: '#30D158',
     }
   }
   if (remainingPercent >= 15) {
     return {
-      text: 'text-amber-600 dark:text-amber-400',
-      ring: '#F59E0B',
+      text: 'text-[#C97300] dark:text-[#FF9F0A]',
+      ring: '#FF9F0A',
     }
   }
   return {
-    text: 'text-rose-600 dark:text-rose-400',
-    ring: '#F43F5E',
+    text: 'text-[#D70015] dark:text-[#FF453A]',
+    ring: '#FF453A',
   }
 }
 
@@ -54,7 +54,7 @@ function VendorTileButton({
           background: `conic-gradient(from 0deg, ${tone.ring} 0% ${pct}%, var(--quota-track) ${pct}% 100%)`,
         }}
       >
-        <span className="relative flex h-full w-full flex-col items-center justify-center gap-0.5 overflow-hidden rounded-[10px] bg-white transition group-hover:bg-slate-50 dark:bg-[#242731] dark:group-hover:bg-[#2B2F3B]">
+        <span className="relative flex h-full w-full flex-col items-center justify-center gap-0.5 overflow-hidden rounded-[10px] bg-white transition group-hover:bg-[#FAFAFC] dark:bg-[#19191E] dark:group-hover:bg-[#222228]">
           {active && (
             <span
               aria-hidden="true"
@@ -91,7 +91,7 @@ function VendorTileButton({
       className={`relative flex h-11 flex-col items-center justify-center rounded-xl border transition-all duration-150 hover:-translate-y-0.5 active:scale-95 ${
         active
           ? 'border-transparent shadow-xs'
-          : 'border-slate-200/70 bg-white text-slate-500 hover:bg-slate-100 dark:border-slate-700/70 dark:bg-[#242731] dark:text-slate-300 dark:hover:bg-[#2B2F3B]'
+          : 'border-black/[0.065] bg-white text-[#6E6E73] hover:bg-black/[0.03] dark:border-white/[0.08] dark:bg-[#19191E] dark:text-[#A1A1A6] dark:hover:bg-[#222228]'
       }`}
       style={
         active
@@ -248,15 +248,15 @@ export const VendorQuotaRings = React.memo(function VendorQuotaRings({
                 onClick={() => setMoreVendorsOpen((v) => !v)}
                 className={`relative flex h-11 flex-col items-center justify-center rounded-xl border transition active:scale-95 ${
                   moreVendorsOpen
-                    ? 'border-[#4D6BFE]/50 bg-[#4D6BFE]/12 text-[#4D6BFE] shadow-xs dark:border-[#4D6BFE]/60 dark:bg-[#4D6BFE]/20 dark:text-[#9AB0FF]'
-                    : 'border-slate-200/70 bg-white text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:border-slate-700/70 dark:bg-[#242731] dark:text-slate-300 dark:hover:bg-[#2B2F3B]'
+                    ? 'border-[#007AFF]/45 bg-[#007AFF]/10 text-[#007AFF] shadow-xs dark:border-[#0A84FF]/55 dark:bg-[#0A84FF]/18 dark:text-[#409CFF]'
+                    : 'border-black/[0.065] bg-white text-[#6E6E73] hover:bg-black/[0.03] hover:text-[#1D1D1F] dark:border-white/[0.08] dark:bg-[#19191E] dark:text-[#A1A1A6] dark:hover:bg-[#222228]'
                 }`}
               >
                 <MoreHorizontal className="h-4.5 w-4.5" />
                 {hasRunningOverflow && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-dot"
+                    className="pointer-events-none absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[#34C759] dark:bg-[#30D158] animate-pulse-dot"
                   />
                 )}
               </button>
@@ -268,7 +268,7 @@ export const VendorQuotaRings = React.memo(function VendorQuotaRings({
           <div
             role="menu"
             aria-label={bi('更多厂商', 'More tools')}
-            className="animate-pop-in absolute top-full right-4 z-30 mt-1 w-56 rounded-2xl border border-slate-200/90 bg-white/98 p-1.5 shadow-xl backdrop-blur-md dark:border-slate-700/80 dark:bg-[#232631]/98"
+            className="animate-pop-in apple-glass-popover absolute top-full right-4 z-30 mt-1.5 w-56 rounded-[18px] p-1.5"
           >
             <div className="px-2.5 pt-1 pb-1 text-[10.5px] font-medium text-slate-400 dark:text-slate-500">
               {bi('更多厂商', 'More tools')}

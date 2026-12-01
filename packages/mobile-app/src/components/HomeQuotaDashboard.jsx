@@ -14,26 +14,27 @@ import {
 import { VendorBadge } from './VendorIcon.jsx'
 import { buildHomeQuotaCards } from '../lib/quotaDashboard.js'
 import { useI18n } from '../lib/i18n.jsx'
+import deviceBridgeArt from '../assets/art/device-bridge.webp'
 
 function healthColorClasses(health) {
   if (health === 'critical') {
     return {
-      text: 'text-rose-600 dark:text-rose-400',
-      bar: 'from-rose-500 to-pink-500',
-      pill: 'bg-rose-500/12 text-rose-600 dark:bg-rose-400/15 dark:text-rose-300',
+      text: 'text-[#D70015] dark:text-[#FF453A]',
+      bar: 'from-[#FF3B30] to-[#FF6961]',
+      pill: 'bg-[#FF3B30]/10 text-[#D70015] dark:bg-[#FF453A]/16 dark:text-[#FF6961]',
     }
   }
   if (health === 'warning') {
     return {
-      text: 'text-amber-600 dark:text-amber-400',
-      bar: 'from-amber-500 to-orange-400',
-      pill: 'bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300',
+      text: 'text-[#C97300] dark:text-[#FF9F0A]',
+      bar: 'from-[#FF9500] to-[#FFCC00]',
+      pill: 'bg-[#FF9500]/12 text-[#C97300] dark:bg-[#FF9F0A]/16 dark:text-[#FFD60A]',
     }
   }
   return {
-    text: 'text-emerald-600 dark:text-emerald-400',
-    bar: 'from-emerald-500 to-teal-400',
-    pill: 'bg-emerald-500/12 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300',
+    text: 'text-[#248A3D] dark:text-[#30D158]',
+    bar: 'from-[#34C759] to-[#30D158]',
+    pill: 'bg-[#34C759]/12 text-[#248A3D] dark:bg-[#30D158]/16 dark:text-[#30D158]',
   }
 }
 
@@ -72,29 +73,29 @@ function getOtherVendorHint(card, bi) {
 function getRingPalette(win) {
   if (win?.health === 'critical') {
     return {
-      from: '#F43F5E',
-      to: '#FB7185',
-      valueText: 'text-rose-600 dark:text-rose-400',
+      from: '#FF3B30',
+      to: '#FF6961',
+      valueText: 'text-[#D70015] dark:text-[#FF453A]',
     }
   }
   if (win?.health === 'warning') {
     return {
-      from: '#F59E0B',
-      to: '#FB923C',
-      valueText: 'text-amber-600 dark:text-amber-400',
+      from: '#FF9500',
+      to: '#FFD60A',
+      valueText: 'text-[#C97300] dark:text-[#FF9F0A]',
     }
   }
   if (win?.kind === 'short') {
     return {
-      from: '#4D6BFE',
-      to: '#38BDF8',
-      valueText: 'text-slate-800 dark:text-slate-100',
+      from: '#007AFF',
+      to: '#5AC8FA',
+      valueText: 'text-[#1D1D1F] dark:text-[#F5F5F7]',
     }
   }
   return {
-    from: '#10B981',
-    to: '#2DD4BF',
-    valueText: 'text-slate-800 dark:text-slate-100',
+    from: '#34C759',
+    to: '#30D158',
+    valueText: 'text-[#1D1D1F] dark:text-[#F5F5F7]',
   }
 }
 
@@ -141,9 +142,8 @@ function QuotaRing({ win, size = 60, compact = false }) {
           cy={center}
           r={radius}
           fill="none"
-          stroke="currentColor"
+          stroke="var(--quota-track)"
           strokeWidth={strokeWidth}
-          className="text-slate-200/80 dark:text-slate-700/65"
         />
         {visualPct > 0 && (
           <circle
@@ -163,10 +163,10 @@ function QuotaRing({ win, size = 60, compact = false }) {
 
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <span
-          className={`inline-flex items-baseline leading-none font-extrabold tracking-tight tabular-nums ${palette.valueText}`}
+          className={`inline-flex items-baseline leading-none font-semibold tracking-tight tabular-nums ${palette.valueText}`}
         >
           <span className={compact ? 'text-[12.5px]' : 'text-[15.5px]'}>{pct}</span>
-          <span className={`ml-[0.5px] font-bold opacity-65 ${compact ? 'text-[8.5px]' : 'text-[10px]'}`}>%</span>
+          <span className={`ml-[0.5px] font-medium opacity-55 ${compact ? 'text-[8.5px]' : 'text-[10px]'}`}>%</span>
         </span>
       </div>
     </div>
@@ -182,15 +182,15 @@ function QuotaRingItem({ win, compact = false, single = false }) {
     return (
       <div
         title={fullTooltip}
-        className="flex items-center gap-3.5 rounded-xl border border-slate-100/90 bg-slate-50/75 px-3 py-2.5 dark:border-slate-800/75 dark:bg-[#151821]/75"
+        className="flex items-center gap-3.5 rounded-[14px] border border-black/[0.045] bg-black/[0.02] px-3 py-2.5 dark:border-white/[0.06] dark:bg-white/[0.03]"
       >
         <QuotaRing win={win} size={60} />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[12.5px] font-semibold text-slate-700 dark:text-slate-200">
+          <div className="truncate text-[12.5px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
             {win.label}
           </div>
           {win.resetText && (
-            <div className="mt-1 flex items-center gap-1 text-[10.5px] text-slate-400 tabular-nums dark:text-slate-500">
+            <div className="mt-1 flex items-center gap-1 text-[10.5px] text-[#86868B] tabular-nums">
               <Clock className="h-3 w-3 shrink-0 opacity-70" />
               <span className="truncate">{win.resetText}</span>
             </div>
@@ -204,11 +204,11 @@ function QuotaRingItem({ win, compact = false, single = false }) {
     return (
       <div title={fullTooltip} className="flex min-w-0 flex-col items-center text-center">
         <QuotaRing win={win} size={48} compact />
-        <div className="mt-1.5 max-w-full truncate text-[10.5px] leading-tight font-semibold text-slate-600 dark:text-slate-300">
+        <div className="mt-1.5 max-w-full truncate text-[10.5px] leading-tight font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
           {win.shortLabel || win.label}
         </div>
         {win.compactResetText && (
-          <div className="mt-0.5 max-w-full truncate text-[9.5px] leading-tight text-slate-400 tabular-nums dark:text-slate-500">
+          <div className="mt-0.5 max-w-full truncate text-[9.5px] leading-tight text-[#86868B] tabular-nums">
             {win.compactResetText}
           </div>
         )}
@@ -220,14 +220,14 @@ function QuotaRingItem({ win, compact = false, single = false }) {
   return (
     <div
       title={fullTooltip}
-      className="flex min-w-0 flex-col items-center rounded-xl border border-slate-100/90 bg-slate-50/75 px-2 py-2.5 text-center dark:border-slate-800/75 dark:bg-[#151821]/75"
+      className="flex min-w-0 flex-col items-center rounded-[14px] border border-black/[0.045] bg-black/[0.02] px-2 py-2.5 text-center dark:border-white/[0.06] dark:bg-white/[0.03]"
     >
       <QuotaRing win={win} size={60} />
-      <div className="mt-1.5 max-w-full truncate text-[11.5px] leading-tight font-semibold text-slate-700 dark:text-slate-200">
+      <div className="mt-1.5 max-w-full truncate text-[11.5px] leading-tight font-medium text-[#1D1D1F] dark:text-[#E5E5EA]">
         {win.label}
       </div>
       {resetDisplay && (
-        <div className="mt-0.5 max-w-full truncate text-[10px] leading-tight text-slate-400 tabular-nums dark:text-slate-500">
+        <div className="mt-0.5 max-w-full truncate text-[10px] leading-tight text-[#86868B] tabular-nums">
           {resetDisplay}
         </div>
       )}
@@ -264,10 +264,10 @@ function CreditsMeterBody({ details, bi }) {
           )}
         </div>
 
-        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800/90">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.09]">
           <div
             className={`h-full rounded-full bg-gradient-to-r transition-all duration-500 ease-out ${
-              details.health === 'healthy' ? 'from-[#06C798] to-emerald-400' : colors.bar
+              details.health === 'healthy' ? 'from-[#34C759] to-[#30D158]' : colors.bar
             }`}
             style={{
               width: `${Math.max(details.remainingPercent > 0 ? 4 : 0, Math.min(100, details.remainingPercent))}%`,
@@ -277,24 +277,24 @@ function CreditsMeterBody({ details, bi }) {
       </div>
 
       {details.groups.length > 0 && (
-        <div className="space-y-2 border-t border-slate-100 pt-2.5 dark:border-slate-800/80">
+        <div className="space-y-2 border-t border-black/[0.06] pt-2.5 dark:border-white/[0.07]">
           {details.groups.map((g, i) => {
             const gColors = healthColorClasses(g.health)
             return (
               <div key={`${g.kind || g.name}-${i}`} className="space-y-1">
                 <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="flex min-w-0 items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
-                    <Coins className="h-3 w-3 shrink-0 text-[#06C798]" />
+                  <span className="flex min-w-0 items-center gap-1.5 font-medium text-[#6E6E73] dark:text-[#98989D]">
+                    <Coins className="h-3 w-3 shrink-0 text-[#34C759] dark:text-[#30D158]" />
                     <span className="truncate">{g.name}</span>
                   </span>
-                  <span className="shrink-0 font-semibold text-slate-700 tabular-nums dark:text-slate-200">
+                  <span className="shrink-0 font-semibold text-[#1D1D1F] tabular-nums dark:text-[#F5F5F7]">
                     {g.totalText ? `${g.remainingText} / ${g.totalText}` : g.remainingText}
                   </span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800/90">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.09]">
                   <div
                     className={`h-full rounded-full bg-gradient-to-r transition-all duration-500 ease-out ${
-                      g.health === 'healthy' ? 'from-[#06C798] to-teal-400' : gColors.bar
+                      g.health === 'healthy' ? 'from-[#34C759] to-[#30D158]' : gColors.bar
                     }`}
                     style={{ width: `${Math.max(g.percent > 0 ? 4 : 0, Math.min(100, g.percent))}%` }}
                   />
@@ -306,7 +306,7 @@ function CreditsMeterBody({ details, bi }) {
       )}
 
       {details.resetText && (
-        <div className="flex items-center gap-1 text-[10.5px] font-medium text-slate-400 tabular-nums dark:text-slate-500">
+        <div className="flex items-center gap-1 text-[10.5px] font-medium text-[#8E8E93] tabular-nums">
           <Clock className="h-3 w-3 shrink-0 opacity-75" />
           <span>{details.resetText}</span>
         </div>
@@ -333,26 +333,26 @@ function BalanceMeterBody({ details, card, bi }) {
     <div className="space-y-3">
       <div className="flex items-baseline justify-between gap-2">
         <div className="flex min-w-0 items-baseline gap-1.5">
-          <span className={`text-[24px] leading-none font-extrabold tracking-tight tabular-nums ${colors.text}`}>
+          <span className={`text-[24px] leading-none font-bold tracking-tight tabular-nums ${colors.text}`}>
             {details.totalText}
           </span>
-          <span className="truncate text-[11px] font-medium text-slate-400 dark:text-slate-500">
+          <span className="truncate text-[11px] font-medium text-[#8E8E93]">
             {bi('账户余额', 'Balance')}
           </span>
         </div>
-        <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10.5px] font-semibold ${colors.pill}`}>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${colors.pill}`}>
           {statusLabel}
         </span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5 dark:border-slate-800/80">
-        <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100/90 px-2 py-1 text-[10.5px] font-semibold text-slate-700 tabular-nums dark:bg-slate-800/85 dark:text-slate-200">
-          <Wallet className="h-3 w-3 shrink-0 text-[#4D6BFE]" />
+      <div className="flex flex-wrap items-center gap-1.5 border-t border-black/[0.06] pt-2.5 dark:border-white/[0.07]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.045] px-2.5 py-1 text-[10.5px] font-semibold text-[#1D1D1F] tabular-nums dark:bg-white/[0.07] dark:text-[#F5F5F7]">
+          <Wallet className="h-3 w-3 shrink-0 text-[#007AFF] dark:text-[#0A84FF]" />
           <span>{bi('充值余额', 'Top-up')}</span>
           <span>{details.toppedUpText}</span>
         </span>
         {details.granted > 0 && (
-          <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/10 px-2 py-1 text-[10.5px] font-semibold text-emerald-700 tabular-nums dark:bg-emerald-400/15 dark:text-emerald-300">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#34C759]/12 px-2.5 py-1 text-[10.5px] font-semibold text-[#1B7A34] tabular-nums dark:bg-[#30D158]/16 dark:text-[#6EE78F]">
             <Coins className="h-3 w-3 shrink-0" />
             <span>{bi('赠送余额', 'Granted')}</span>
             <span>{details.grantedText}</span>
@@ -361,7 +361,7 @@ function BalanceMeterBody({ details, card, bi }) {
         {details.extraBalances.map((eb) => (
           <span
             key={eb.currency}
-            className="inline-flex items-center gap-1 rounded-lg bg-slate-100/90 px-2 py-1 text-[10.5px] font-semibold text-slate-600 tabular-nums dark:bg-slate-800/85 dark:text-slate-300"
+            className="inline-flex items-center gap-1 rounded-full bg-black/[0.045] px-2.5 py-1 text-[10.5px] font-semibold text-[#6E6E73] tabular-nums dark:bg-white/[0.07] dark:text-[#98989D]"
           >
             <span>{eb.currency}</span>
             <span>{eb.totalText}</span>
@@ -369,7 +369,7 @@ function BalanceMeterBody({ details, card, bi }) {
         ))}
       </div>
 
-      <div className="text-[10.5px] text-slate-400 dark:text-slate-500">{modeHint}</div>
+      <div className="text-[10.5px] text-[#8E8E93]">{modeHint}</div>
     </div>
   )
 }
@@ -386,19 +386,19 @@ function WindowsQuotaBody({ details, bi }) {
           {details.pools.map((pool) => (
             <div
               key={pool.id}
-              className="rounded-xl border border-slate-100/90 bg-slate-50/75 px-2 py-2.5 dark:border-slate-800/75 dark:bg-[#151821]/75"
+              className="rounded-[14px] border border-black/[0.05] bg-black/[0.025] px-2 py-2.5 dark:border-white/[0.06] dark:bg-white/[0.03]"
             >
               <div className="mb-2 flex items-center gap-1 px-0.5">
                 <span
                   className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                    pool.id === '3p' ? 'bg-violet-500 dark:bg-violet-400' : 'bg-[#3186FF]'
+                    pool.id === '3p' ? 'bg-[#AF52DE] dark:bg-[#BF5AF2]' : 'bg-[#007AFF] dark:bg-[#0A84FF]'
                   }`}
                 />
-                <span title={pool.label} className="truncate text-[10.5px] font-bold text-slate-600 dark:text-slate-300">
+                <span title={pool.label} className="truncate text-[10.5px] font-semibold text-[#6E6E73] dark:text-[#98989D]">
                   {pool.label}
                 </span>
                 {pool.badge && (
-                  <span className="shrink-0 rounded bg-violet-500/12 px-1 py-0.5 text-[9px] leading-none font-semibold text-violet-600 dark:bg-violet-400/15 dark:text-violet-300">
+                  <span className="shrink-0 rounded-full bg-[#AF52DE]/12 px-1.5 py-0.5 text-[9px] leading-none font-semibold text-[#8944AB] dark:bg-[#BF5AF2]/18 dark:text-[#DA8FFF]">
                     {pool.badge}
                   </span>
                 )}
@@ -422,9 +422,9 @@ function WindowsQuotaBody({ details, bi }) {
       )}
 
       {hasExtras && (
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2 dark:border-slate-800/80">
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-black/[0.06] pt-2 dark:border-white/[0.07]">
           {details.extraCredits && (
-            <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-500/10 px-2 py-0.5 text-[10.5px] font-semibold text-indigo-700 tabular-nums dark:bg-indigo-400/15 dark:text-indigo-300">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#007AFF]/10 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#007AFF] tabular-nums dark:bg-[#0A84FF]/16 dark:text-[#409CFF]">
               <Coins className="h-3 w-3 shrink-0" />
               <span>{bi('附加积分', 'Credits')}</span>
               <span>{details.extraCredits.balanceText}</span>
@@ -433,7 +433,7 @@ function WindowsQuotaBody({ details, bi }) {
           {details.resetCredits && (
             <span
               title={details.resetCredits.expiryText || bi('免费重置当前限额', 'Free rate-limit reset voucher')}
-              className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-700 tabular-nums dark:bg-emerald-400/15 dark:text-emerald-300"
+              className="inline-flex items-center gap-1 rounded-full bg-[#34C759]/12 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1B7A34] tabular-nums dark:bg-[#30D158]/16 dark:text-[#6EE78F]"
             >
               <RotateCcw className="h-3 w-3 shrink-0" />
               <span>
@@ -460,26 +460,22 @@ function QuotaVendorCard({ card, selected, onSelect, bi, index, spanFullOnDeskto
       type="button"
       onClick={() => onSelect?.(card.app)}
       style={{ animationDelay: `${Math.min(index, 5) * 45}ms` }}
-      className={`animate-home-rise-1 group relative flex w-full flex-col rounded-2xl border p-3 text-left transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] ${
+      className={`animate-home-rise-1 group relative flex w-full flex-col rounded-[22px] p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.985] ${
         spanFullOnDesktop ? 'sm:col-span-2' : ''
-      } ${
-        selected
-          ? 'border-[#4D6BFE]/65 bg-gradient-to-b from-[#F5F8FF] to-white shadow-sm shadow-[#4D6BFE]/10 ring-1 ring-[#4D6BFE]/25 dark:border-[#4D6BFE]/70 dark:from-[#1D243A] dark:to-[#191D28] dark:ring-[#4D6BFE]/30'
-          : 'border-slate-200/85 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-[#1C1F28] dark:hover:border-slate-700'
-      }`}
+      } ${selected ? 'apple-card-active' : 'apple-card'}`}
     >
       {/* Card Header */}
-      <div className="mb-2.5 flex items-center justify-between gap-2">
+      <div className="mb-3 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
-          <VendorBadge app={card.app} size="md" active={card.runningCount > 0} className="shrink-0 shadow-2xs" />
+          <VendorBadge app={card.app} size="md" active={card.runningCount > 0} className="shrink-0" />
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className="truncate text-[14px] font-bold text-slate-900 dark:text-white">
+            <span className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
               {meta.shortName}
             </span>
             {tierTags.map((tag) => (
               <span
                 key={tag}
-                className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-300"
+                className="shrink-0 rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] leading-none font-medium text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]"
               >
                 {tag}
               </span>
@@ -489,14 +485,14 @@ function QuotaVendorCard({ card, selected, onSelect, bi, index, spanFullOnDeskto
 
         <div className="flex shrink-0 items-center gap-1.5">
           {selected ? (
-            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#4D6BFE]/12 px-2 py-0.5 text-[10px] font-semibold text-[#3B59ED] dark:bg-[#4D6BFE]/22 dark:text-[#9BB0FF]">
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#007AFF]/12 px-2 py-0.5 text-[10px] font-semibold text-[#007AFF] dark:bg-[#0A84FF]/20 dark:text-[#5AC8FA]">
               <Check className="h-2.5 w-2.5" />
               <span>{bi('当前', 'Active')}</span>
             </span>
           ) : (
             <span
               className={`h-2 w-2 rounded-full ${
-                card.available ? (card.writable ? 'bg-emerald-500' : 'bg-amber-400') : 'bg-slate-300 dark:bg-slate-600'
+                card.available ? (card.writable ? 'bg-[#34C759] dark:bg-[#30D158]' : 'bg-[#FF9500] dark:bg-[#FF9F0A]') : 'bg-[#86868B]/40'
               }`}
               title={card.writable ? bi('读写就绪', 'Read/Write') : bi('只读模式', 'Read-only')}
             />
@@ -525,30 +521,28 @@ function OtherVendorCard({ card, selected, onSelect, bi }) {
     <button
       type="button"
       onClick={() => onSelect?.(card.app)}
-      className={`group flex w-full items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left transition-all duration-150 active:scale-[0.99] ${
-        selected
-          ? 'border-[#4D6BFE]/65 bg-[#F5F8FF] ring-1 ring-[#4D6BFE]/20 dark:border-[#4D6BFE]/70 dark:bg-[#1D243A] dark:ring-[#4D6BFE]/25'
-          : 'border-slate-200/80 bg-white/90 hover:border-slate-300 dark:border-slate-800 dark:bg-[#1C1F28]/90 dark:hover:border-slate-700'
+      className={`group flex w-full items-center gap-2.5 rounded-[18px] px-3.5 py-2.5 text-left transition-all duration-150 active:scale-[0.985] ${
+        selected ? 'apple-card-active' : 'apple-card'
       }`}
     >
       <VendorBadge app={card.app} size="sm" active={card.runningCount > 0} className="shrink-0" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="truncate text-[13px] font-semibold text-slate-800 dark:text-slate-100">
+          <span className="truncate text-[13.5px] font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
             {meta.shortName}
           </span>
         </div>
-        <div className="truncate text-[11px] text-slate-400 dark:text-slate-500">{hint}</div>
+        <div className="truncate text-[11px] text-[#86868B]">{hint}</div>
       </div>
       {selected ? (
-        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#4D6BFE]/12 px-2 py-0.5 text-[10px] font-semibold text-[#3B59ED] dark:bg-[#4D6BFE]/22 dark:text-[#9BB0FF]">
+        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#007AFF]/12 px-2 py-0.5 text-[10px] font-semibold text-[#007AFF] dark:bg-[#0A84FF]/20 dark:text-[#5AC8FA]">
           <Check className="h-2.5 w-2.5" />
           <span>{bi('当前', 'Active')}</span>
         </span>
       ) : (
         <span
           className={`h-2 w-2 shrink-0 rounded-full ${
-            card.available ? (card.writable ? 'bg-emerald-500' : 'bg-amber-400') : 'bg-slate-300 dark:bg-slate-600'
+            card.available ? (card.writable ? 'bg-[#34C759] dark:bg-[#30D158]' : 'bg-[#FF9500] dark:bg-[#FF9F0A]') : 'bg-[#86868B]/40'
           }`}
         />
       )}
@@ -610,15 +604,15 @@ export const HomeQuotaDashboard = React.memo(function HomeQuotaDashboard({
   const isLoadingInitial = appsStatus.length === 0 && bridgeOnline
 
   return (
-    <div className="mx-auto w-full max-w-2xl pt-2 pb-6 sm:pt-4 lg:max-w-3xl">
-      {/* Compact single-line Dashboard Header (active computer & status already live in top header) */}
-      <div className="animate-home-rise mb-3 flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-baseline gap-2">
-          <h2 className="shrink-0 text-[15px] font-bold tracking-tight text-slate-900 dark:text-white">
+    <div className="mx-auto w-full max-w-2xl pt-3 pb-8 sm:pt-5 lg:max-w-3xl">
+      {/* Apple Editorial Dashboard Header */}
+      <div className="animate-home-rise mb-4 flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-baseline gap-2.5">
+          <h2 className="shrink-0 text-[20px] font-semibold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7]">
             {bi('额度总览', 'Quota Overview')}
           </h2>
           {updatedLabel && (
-            <span className="truncate text-[11px] text-slate-400 dark:text-slate-500">
+            <span className="truncate text-[11.5px] font-medium text-[#86868B]">
               {updatedLabel}
             </span>
           )}
@@ -631,45 +625,60 @@ export const HomeQuotaDashboard = React.memo(function HomeQuotaDashboard({
             onClick={() => onRefreshQuotas()}
             title={bi('刷新各厂商实时额度', 'Refresh live vendor quotas')}
             aria-label={bi('刷新额度', 'Refresh quotas')}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200/85 bg-white px-2.5 py-1 text-[11.5px] font-semibold text-slate-600 shadow-2xs transition hover:border-[#4D6BFE]/50 hover:text-[#4D6BFE] active:scale-95 disabled:opacity-45 dark:border-slate-700/80 dark:bg-[#1E212B] dark:text-slate-300 dark:hover:border-[#4D6BFE]/60 dark:hover:text-[#9BB0FF]"
+            className="apple-card inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium text-[#1D1D1F] transition hover:text-[#007AFF] active:scale-95 disabled:opacity-40 dark:text-[#F5F5F7] dark:hover:text-[#409CFF]"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshingQuotas ? 'animate-spin text-[#4D6BFE]' : ''}`} />
-            <span>{refreshingQuotas ? bi('刷新中', 'Syncing') : bi('刷新额度', 'Refresh')}</span>
+            <RefreshCw className={`h-3.5 w-3.5 ${refreshingQuotas ? 'animate-spin text-[#007AFF] dark:text-[#0A84FF]' : 'text-[#86868B]'}`} />
+            <span>{refreshingQuotas ? bi('刷新中', 'Syncing') : bi('刷新', 'Refresh')}</span>
           </button>
         )}
       </div>
 
       {/* Loading skeleton while initial APPS_STATUS arrives */}
       {isLoadingInitial ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           {[0, 1].map((i) => (
             <div
               key={i}
-              className="h-36 animate-pulse rounded-2xl border border-slate-200/70 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-[#1C1F28]/70"
+              className="h-36 animate-pulse rounded-[22px] border border-black/[0.05] bg-black/[0.03] p-4 dark:border-white/[0.06] dark:bg-white/[0.03]"
             />
           ))}
         </div>
       ) : allCards.length === 0 ? (
-        <div className="animate-home-rise-1 rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 px-5 py-8 text-center dark:border-slate-800 dark:bg-[#1A1D26]/60">
-          <Sparkles className="mx-auto mb-2 h-5 w-5 text-slate-400" />
-          <div className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-            {bridgeOnline
-              ? bi('本机暂未检测到已安装的 AI 工具', 'No supported AI tools detected on this computer')
-              : bi('电脑桥接离线，上线后自动展示各厂商实时额度', 'Computer bridge offline — live quotas will appear once connected')}
+        <div className="animate-home-rise-1 apple-card overflow-hidden rounded-[26px] text-center">
+          <div className="apple-hero-frame relative h-44 w-full">
+            <img
+              src={deviceBridgeArt}
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-cover object-center opacity-95"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#09090B] to-transparent" />
           </div>
-          <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500">
-            {bi(
-              '支持 ChatGPT · Antigravity · Claude Code · WorkBuddy · ZCode · Kimi · DeepSeek Harness',
-              'Supports ChatGPT · Antigravity · Claude Code · WorkBuddy · ZCode · Kimi · DeepSeek Harness',
-            )}
-          </p>
+          <div className="px-6 py-5">
+            <div className="text-[14.5px] font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              {bridgeOnline
+                ? bi('本机暂未检测到已安装的 AI 工具', 'No supported AI tools detected on this computer')
+                : bi('等待电脑桥接上线', 'Waiting for Your Computer')}
+            </div>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-[#6E6E73] dark:text-[#A1A1A6]">
+              {bridgeOnline
+                ? bi(
+                    '支持 ChatGPT · Antigravity · Claude Code · WorkBuddy · ZCode · Kimi · DeepSeek',
+                    'Supports ChatGPT · Antigravity · Claude Code · WorkBuddy · ZCode · Kimi · DeepSeek',
+                  )
+                : bi(
+                    '在电脑上运行 All in One 桌面端后，各厂商实时额度与会话将自动同步至此。',
+                    'Launch All in One Desktop on your computer to automatically mirror live quotas and conversations.',
+                  )}
+            </p>
+          </div>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {/* Primary Quota Cards Grid (Vendors with live 5h / weekly / credits data) */}
           {quotaCards.length > 0 && (
             <div
-              className={`grid grid-cols-1 gap-3 ${
+              className={`grid grid-cols-1 gap-3.5 ${
                 quotaCards.length === 1 ? 'sm:grid-cols-1' : 'sm:grid-cols-2'
               }`}
             >
@@ -689,14 +698,14 @@ export const HomeQuotaDashboard = React.memo(function HomeQuotaDashboard({
 
           {/* Detected Vendors Without Active Quota Metrics */}
           {otherCards.length > 0 && (
-            <div className="animate-home-rise-2 space-y-2">
+            <div className="animate-home-rise-2 space-y-2.5">
               {quotaCards.length > 0 && (
-                <div className="px-0.5 text-[11px] font-semibold tracking-wide text-slate-400 dark:text-slate-500">
-                  {bi('其他已就绪厂商', 'Other Ready Tools')}
+                <div className="px-1 text-[11.5px] font-semibold tracking-[-0.01em] text-[#86868B]">
+                  {bi('其他已就绪工具', 'Other Ready Tools')}
                 </div>
               )}
               <div
-                className={`grid grid-cols-1 gap-2 ${
+                className={`grid grid-cols-1 gap-2.5 ${
                   otherCards.length > 1 ? 'sm:grid-cols-2' : 'sm:grid-cols-1'
                 }`}
               >
@@ -715,16 +724,16 @@ export const HomeQuotaDashboard = React.memo(function HomeQuotaDashboard({
         </div>
       )}
 
-      {/* Compact Target Project Selector */}
-      <div className="animate-home-rise-2 mt-4 rounded-2xl border border-slate-200/75 bg-slate-50/70 px-3.5 py-3 dark:border-slate-800/80 dark:bg-[#191C24]/80">
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+      {/* Clean Apple Grouped Project Strip */}
+      <div className="animate-home-rise-2 apple-inset-group mt-5 px-4 py-3.5">
+        <div className="mb-2.5 flex items-center justify-between gap-2">
+          <span className="text-[12px] font-semibold tracking-[-0.01em] text-[#6E6E73] dark:text-[#A1A1A6]">
             {selectedWorkspace ? bi('目标项目', 'Target Project') : bi('选择项目目录开始新对话', 'Select a project to start chatting')}
           </span>
           {selectedWorkspace && (
             <span
               title={selectedWorkspace}
-              className="max-w-[58%] truncate font-mono text-[10px] text-slate-400 dark:text-slate-500"
+              className="max-w-[58%] truncate font-mono text-[10.5px] text-[#86868B]"
             >
               {selectedWorkspace}
             </span>
@@ -739,13 +748,13 @@ export const HomeQuotaDashboard = React.memo(function HomeQuotaDashboard({
                 type="button"
                 title={w.path}
                 onClick={() => onSelectWorkspace?.(w.path)}
-                className={`inline-flex max-w-[170px] items-center gap-1.5 rounded-xl border px-2.5 py-1 text-[11.5px] font-medium transition active:scale-95 ${
+                className={`inline-flex max-w-[180px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-medium transition active:scale-95 ${
                   isSel
-                    ? 'border-[#4D6BFE]/65 bg-[#EEF2FF] text-[#2842C9] dark:border-[#4D6BFE]/70 dark:bg-[#222942] dark:text-[#A9BDFF]'
-                    : 'border-slate-200/85 bg-white text-slate-700 hover:border-[#4D6BFE]/40 dark:border-slate-700/80 dark:bg-[#202430] dark:text-slate-200'
+                    ? 'border-[#007AFF]/45 bg-[#007AFF]/10 text-[#007AFF] dark:border-[#0A84FF]/55 dark:bg-[#0A84FF]/18 dark:text-[#5AC8FA]'
+                    : 'border-black/[0.07] bg-[#F5F5F7]/80 text-[#1D1D1F] hover:border-black/[0.15] dark:border-white/[0.08] dark:bg-white/[0.045] dark:text-[#E5E5EA] dark:hover:border-white/[0.16]'
                 }`}
               >
-                <Folder className={`h-3 w-3 shrink-0 ${isSel ? 'text-[#4D6BFE]' : 'text-slate-400'}`} />
+                <Folder className={`h-3 w-3 shrink-0 ${isSel ? 'text-[#007AFF] dark:text-[#5AC8FA]' : 'text-[#86868B]'}`} />
                 <span className="truncate">{w.name || w.path}</span>
               </button>
             )
@@ -753,7 +762,7 @@ export const HomeQuotaDashboard = React.memo(function HomeQuotaDashboard({
           <button
             type="button"
             onClick={() => onOpenNewChatModal?.()}
-            className="inline-flex items-center gap-1 rounded-xl border border-dashed border-slate-300 px-2.5 py-1 text-[11.5px] font-medium text-slate-500 transition hover:border-[#4D6BFE]/60 hover:text-[#4D6BFE] active:scale-95 dark:border-slate-700 dark:text-slate-400"
+            className="inline-flex items-center gap-1 rounded-full border border-dashed border-black/[0.16] px-3 py-1.5 text-[12px] font-medium text-[#6E6E73] transition hover:border-[#007AFF] hover:text-[#007AFF] active:scale-95 dark:border-white/[0.16] dark:text-[#A1A1A6] dark:hover:border-[#0A84FF] dark:hover:text-[#409CFF]"
           >
             <FolderPlus className="h-3 w-3" />
             <span>{bi('选择目录', 'Choose Folder')}</span>

@@ -361,12 +361,14 @@ function createMainWindow({ showOnReady = true } = {}) {
     minHeight: 560,
     title: 'All in One',
     ...(existsSync(iconPath) ? { icon: iconPath } : {}),
-    backgroundColor: '#16171A',
+    backgroundColor: process.platform === 'darwin' ? '#00000000' : '#0A0A0C',
     show: false,
     ...(process.platform === 'darwin'
       ? {
           titleBarStyle: 'hiddenInset',
-          trafficLightPosition: { x: 14, y: 14 },
+          trafficLightPosition: { x: 16, y: 16 },
+          vibrancy: 'under-window',
+          visualEffectState: 'active',
         }
       : {
           autoHideMenuBar: true,
@@ -950,6 +952,13 @@ if (!gotLock) {
     registerPermissionHandlers()
     registerIpc()
     buildAppMenu()
+
+    if (process.platform === 'darwin' && !app.isPackaged) {
+      try {
+        const dockIcon = join(BUILD_DIR, 'icon.png')
+        if (existsSync(dockIcon)) app.dock?.setIcon?.(nativeImage.createFromPath(dockIcon))
+      } catch {}
+    }
 
     tray = new Tray(createTrayIcon())
     tray.on('click', () => {

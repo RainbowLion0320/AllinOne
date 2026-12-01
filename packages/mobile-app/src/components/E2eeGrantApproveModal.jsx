@@ -338,22 +338,22 @@ export function E2eeGrantApproveModal({
 
   return (
     <div
-      className="animate-backdrop-in fixed inset-0 z-[60] flex items-end justify-center bg-black/55 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="animate-backdrop-in fixed inset-0 z-[60] flex items-end justify-center bg-black/55 backdrop-blur-[6px] sm:items-center sm:p-4"
       onClick={handleDismiss}
     >
       <div
-        className="animate-sheet-in pb-safe w-full max-w-sm rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl dark:bg-[#1B1D23]"
+        className="apple-sheet animate-sheet-in pb-safe w-full max-w-sm rounded-t-[28px] p-5 sm:rounded-[28px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <div
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] ${
                 step === 'done'
-                  ? 'bg-emerald-500/15 text-emerald-500'
+                  ? 'bg-[#34C759]/14 text-[#34C759] dark:bg-[#30D158]/18 dark:text-[#30D158]'
                   : qrVerified
-                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                    : 'bg-[#4D6BFE]/15 text-[#4D6BFE]'
+                    ? 'bg-[#34C759]/14 text-[#34C759] dark:bg-[#30D158]/18 dark:text-[#30D158]'
+                    : 'bg-[#007AFF]/12 text-[#007AFF] dark:bg-[#0A84FF]/18 dark:text-[#409CFF]'
               }`}
             >
               {step === 'done' ? (
@@ -365,13 +365,13 @@ export function E2eeGrantApproveModal({
               )}
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <h3 className="text-[15px] font-bold text-slate-900 dark:text-white">
+              <h3 className="text-[15.5px] font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {step === 'done'
                   ? bi('已授权同步', 'Authorized')
                   : bi('授权新设备', 'Authorize New Device')}
               </h3>
               {qrVerified && step !== 'done' && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#34C759]/12 px-2 py-0.5 text-[10.5px] font-semibold text-[#1B7A34] dark:bg-[#30D158]/16 dark:text-[#6EE78F]">
                   <ShieldCheck className="h-3 w-3" />
                   <span>{bi('扫码已验证', 'QR Verified')}</span>
                 </span>
@@ -382,36 +382,36 @@ export function E2eeGrantApproveModal({
             type="button"
             onClick={handleDismiss}
             aria-label={bi('关闭', 'Close')}
-            className="rounded-xl p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-black/[0.06] text-[#6E6E73] transition hover:bg-black/[0.1] hover:text-[#1D1D1F] dark:bg-white/[0.1] dark:text-[#AEAEB2] dark:hover:bg-white/[0.16] dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Requester summary card */}
-        <div className="mt-4 space-y-1.5 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-3 text-xs dark:border-slate-800 dark:bg-[#14171F]">
+        <div className="mt-4 space-y-1.5 rounded-[16px] border border-black/[0.06] bg-black/[0.025] px-3.5 py-3 text-xs dark:border-white/[0.08] dark:bg-white/[0.035]">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-500 dark:text-slate-400">{bi('设备', 'Device')}</span>
-            <span className="font-semibold text-slate-900 dark:text-white">
+            <span className="text-[#8E8E93]">{bi('设备', 'Device')}</span>
+            <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
               {grant.deviceName || bi('未知设备', 'Unknown Device')}
             </span>
           </div>
           {grant.ip && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-500 dark:text-slate-400">{bi('来源 IP', 'IP')}</span>
-              <span className="font-mono text-[11.5px] text-slate-700 dark:text-slate-300">{grant.ip}</span>
+              <span className="text-[#8E8E93]">{bi('来源 IP', 'IP')}</span>
+              <span className="font-mono text-[11.5px] text-[#6E6E73] dark:text-[#AEAEB2]">{grant.ip}</span>
             </div>
           )}
           <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-500 dark:text-slate-400">{bi('同步密钥', 'Keys')}</span>
-            <span className="font-medium text-slate-800 dark:text-slate-200">
+            <span className="text-[#8E8E93]">{bi('同步密钥', 'Keys')}</span>
+            <span className="font-medium text-[#1D1D1F] dark:text-[#E5E5EA]">
               {bi(`${keyEntries.length} 把`, `${keyEntries.length}`)}
             </span>
           </div>
           {grant.wantedKeyId && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-500 dark:text-slate-400">{bi('目标指纹', 'Fingerprint')}</span>
-              <span className={`font-mono text-[11px] font-semibold ${hasWantedKey ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-500'}`}>
+              <span className="text-[#8E8E93]">{bi('目标指纹', 'Fingerprint')}</span>
+              <span className={`font-mono text-[11px] font-semibold ${hasWantedKey ? 'text-[#34C759] dark:text-[#30D158]' : 'text-[#FF9500] dark:text-[#FF9F0A]'}`}>
                 {formatE2eeFingerprint(grant.wantedKeyId)}
               </span>
             </div>
@@ -419,8 +419,8 @@ export function E2eeGrantApproveModal({
         </div>
 
         {!hasWantedKey && (
-          <div className="mt-3 flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-[11.5px] text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-            <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
+          <div className="mt-3 flex items-start gap-2 rounded-[12px] bg-[#FF9500]/[0.09] px-3 py-2 text-[11.5px] text-[#9A5B00] dark:bg-[#FF9F0A]/[0.14] dark:text-[#FFD170]">
+            <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF9500] dark:text-[#FF9F0A]" />
             <span>
               {bi(
                 '本设备暂未存有该目标指纹，仅同步已有密钥。',
@@ -431,32 +431,32 @@ export function E2eeGrantApproveModal({
         )}
 
         {step === 'waiting-reveal' && (
-          <div className="mt-3.5 flex items-center justify-center gap-2 rounded-2xl border border-[#4D6BFE]/30 bg-[#F2F5FF] px-4 py-3.5 text-xs font-medium text-[#2842C9] dark:border-[#4D6BFE]/35 dark:bg-[#1E253A] dark:text-[#A9BDFF]">
+          <div className="mt-3.5 flex items-center justify-center gap-2 rounded-[16px] border border-[#007AFF]/25 bg-[#007AFF]/[0.07] px-4 py-3.5 text-xs font-medium text-[#0055B3] dark:border-[#0A84FF]/30 dark:bg-[#0A84FF]/[0.12] dark:text-[#70B8FF]">
             <Loader2 className="h-4 w-4 animate-spin shrink-0" />
             <span>{bi('正在校验新设备安全承诺并生成安全码...', 'Verifying device commitment & generating code...')}</span>
           </div>
         )}
 
         {step === 'sas' && sasCode && (
-          <div className="mt-3.5 rounded-2xl border border-[#4D6BFE]/35 bg-[#F2F5FF] px-4 py-3.5 text-center dark:border-[#4D6BFE]/40 dark:bg-[#1E253A]">
-            <div className="text-[11.5px] font-medium text-slate-600 dark:text-slate-300">
+          <div className="mt-3.5 rounded-[18px] border border-[#007AFF]/28 bg-[#007AFF]/[0.07] px-4 py-3.5 text-center dark:border-[#0A84FF]/35 dark:bg-[#0A84FF]/[0.12]">
+            <div className="text-[11.5px] font-medium text-[#6E6E73] dark:text-[#AEAEB2]">
               {bi('核对新设备上的 6 位安全码', 'Match 6-digit code on new device')}
             </div>
-            <div className="mt-1.5 font-mono text-3xl font-extrabold tracking-[0.22em] text-[#2842C9] dark:text-white">
+            <div className="mt-1.5 font-mono text-3xl font-bold tracking-[0.22em] text-[#007AFF] dark:text-white">
               {sasCode.replace('-', ' · ')}
             </div>
           </div>
         )}
 
         {error && (
-          <div className="mt-3 rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-600 dark:bg-rose-950/50 dark:text-rose-300">
+          <div className="mt-3 rounded-[12px] bg-[#FF3B30]/[0.1] px-3 py-2 text-xs text-[#C92A22] dark:bg-[#FF453A]/[0.14] dark:text-[#FF8A80]">
             {error}
           </div>
         )}
 
         {/* Actions */}
         {step === 'done' ? (
-          <div className="mt-4 rounded-2xl bg-emerald-50 py-2.5 text-center text-xs font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+          <div className="mt-4 rounded-full bg-[#34C759]/12 py-2.5 text-center text-xs font-semibold text-[#1B7A34] dark:bg-[#30D158]/16 dark:text-[#6EE78F]">
             {bi('已授权同步', 'Authorized')}
           </div>
         ) : qrVerified ? (
@@ -465,7 +465,7 @@ export function E2eeGrantApproveModal({
               type="button"
               disabled={busy}
               onClick={handleReject}
-              className="rounded-2xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-full border border-black/[0.1] py-2.5 text-xs font-semibold text-[#6E6E73] hover:bg-black/[0.04] disabled:opacity-50 dark:border-white/[0.12] dark:text-[#AEAEB2] dark:hover:bg-white/[0.06]"
             >
               {bi('拒绝', 'Decline')}
             </button>
@@ -473,7 +473,7 @@ export function E2eeGrantApproveModal({
               type="button"
               disabled={busy}
               onClick={handleDeliverKeyring}
-              className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#4D6BFE] py-2.5 text-xs font-semibold text-white shadow-sm shadow-[#4D6BFE]/25 transition active:scale-[0.98] disabled:opacity-60"
+              className="apple-btn-primary flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold transition active:scale-[0.98] disabled:opacity-60"
             >
               {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ShieldCheck className="h-3.5 w-3.5" />}
               <span>{bi('确认授权', 'Approve')}</span>
@@ -485,7 +485,7 @@ export function E2eeGrantApproveModal({
               type="button"
               disabled={busy}
               onClick={handleReject}
-              className="rounded-2xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-full border border-black/[0.1] py-2.5 text-xs font-semibold text-[#6E6E73] hover:bg-black/[0.04] disabled:opacity-50 dark:border-white/[0.12] dark:text-[#AEAEB2] dark:hover:bg-white/[0.06]"
             >
               {bi('拒绝', 'Decline')}
             </button>
@@ -493,7 +493,7 @@ export function E2eeGrantApproveModal({
               type="button"
               disabled={busy}
               onClick={handleStartSasVerification}
-              className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#4D6BFE] py-2.5 text-xs font-semibold text-white shadow-sm shadow-[#4D6BFE]/25 transition active:scale-[0.98] disabled:opacity-60"
+              className="apple-btn-primary flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold transition active:scale-[0.98] disabled:opacity-60"
             >
               {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ShieldCheck className="h-3.5 w-3.5" />}
               <span>{bi('验证授权', 'Verify')}</span>
@@ -504,7 +504,7 @@ export function E2eeGrantApproveModal({
             <button
               type="button"
               onClick={handleReject}
-              className="w-full rounded-2xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="w-full rounded-full border border-black/[0.1] py-2.5 text-xs font-semibold text-[#6E6E73] hover:bg-black/[0.04] dark:border-white/[0.12] dark:text-[#AEAEB2] dark:hover:bg-white/[0.06]"
             >
               {bi('取消授权', 'Cancel')}
             </button>
@@ -515,7 +515,7 @@ export function E2eeGrantApproveModal({
               type="button"
               disabled={busy}
               onClick={handleReject}
-              className="rounded-2xl border border-rose-200 py-2.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:border-rose-500/30 dark:text-rose-400 dark:hover:bg-rose-950/30"
+              className="rounded-full border border-[#FF3B30]/35 py-2.5 text-xs font-semibold text-[#FF3B30] hover:bg-[#FF3B30]/[0.06] disabled:opacity-50 dark:border-[#FF453A]/35 dark:text-[#FF453A] dark:hover:bg-[#FF453A]/[0.12]"
             >
               {bi('不符 · 拒绝', 'Mismatch')}
             </button>
@@ -523,7 +523,7 @@ export function E2eeGrantApproveModal({
               type="button"
               disabled={busy}
               onClick={handleDeliverKeyring}
-              className="flex items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 py-2.5 text-xs font-semibold text-white shadow-sm shadow-emerald-600/25 transition active:scale-[0.98] disabled:opacity-60"
+              className="flex items-center justify-center gap-1.5 rounded-full bg-[#34C759] py-2.5 text-xs font-semibold text-white transition hover:bg-[#2DB84E] active:scale-[0.98] disabled:opacity-60 dark:bg-[#30D158] dark:text-[#0A0A0C]"
             >
               {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
               <span>{bi('确认一致', 'Confirm Match')}</span>

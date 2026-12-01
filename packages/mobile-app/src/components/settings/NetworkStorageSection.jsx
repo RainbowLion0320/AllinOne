@@ -48,33 +48,33 @@ export function NetworkStorageSection({
 
   return (
     <section>
-      <div className="mb-1 px-1 text-[11px] font-semibold tracking-wide text-slate-400">
+      <div className="mb-1.5 px-3 text-[11px] font-medium tracking-wide text-[#8E8E93]">
         {bi('网络与存储', 'Network & Storage')}
       </div>
-      <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#22252E]">
+      <div className="apple-inset-group divide-y divide-black/[0.06] overflow-hidden rounded-[18px] dark:divide-white/[0.07]">
         {activeDevice && turnQuota && (
           <div className="px-3.5 py-2.5">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <div className="flex min-w-0 items-center gap-1.5 font-medium text-slate-700 dark:text-slate-200">
+            <div className="flex items-center justify-between gap-2 text-[13px]">
+              <div className="flex min-w-0 items-center gap-1.5 font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                 <Wifi
                   className={`h-3.5 w-3.5 shrink-0 ${
                     turnQuota.provider === 'cloudflare'
-                      ? 'text-sky-500'
+                      ? 'text-[#007AFF] dark:text-[#0A84FF]'
                       : turnQuota.exceeded
-                        ? 'text-rose-500'
+                        ? 'text-[#FF3B30] dark:text-[#FF453A]'
                         : turnQuota.pct >= 85
-                          ? 'text-amber-500'
-                          : 'text-sky-500'
+                          ? 'text-[#FF9500] dark:text-[#FF9F0A]'
+                          : 'text-[#007AFF] dark:text-[#0A84FF]'
                   }`}
                 />
                 <span className="truncate">{bi('本月加密中继', 'Monthly Relay')}</span>
                 {turnQuota.provider === 'cloudflare' && (
-                  <span className="shrink-0 rounded-md bg-sky-500/12 px-1.5 py-0.5 text-[9.5px] font-semibold text-sky-600 dark:text-sky-400">
+                  <span className="shrink-0 rounded-full bg-[#007AFF]/11 px-2 py-0.5 text-[9.5px] font-semibold text-[#007AFF] dark:bg-[#0A84FF]/18 dark:text-[#409CFF]">
                     CF Free
                   </span>
                 )}
                 {turnQuota.exceeded && turnQuota.provider !== 'cloudflare' && (
-                  <span className="shrink-0 rounded-md bg-rose-500/12 px-1.5 py-0.5 text-[9.5px] font-semibold text-rose-500 dark:text-rose-400">
+                  <span className="shrink-0 rounded-full bg-[#FF3B30]/12 px-2 py-0.5 text-[9.5px] font-semibold text-[#C92A22] dark:bg-[#FF453A]/16 dark:text-[#FF8A80]">
                     {bi('已达上限', 'Limit')}
                   </span>
                 )}
@@ -87,12 +87,12 @@ export function NetworkStorageSection({
               <span
                 className={`shrink-0 font-mono text-[11px] font-semibold ${
                   turnQuota.provider === 'cloudflare'
-                    ? 'text-sky-600 dark:text-sky-400'
+                    ? 'text-[#007AFF] dark:text-[#409CFF]'
                     : turnQuota.exceeded
-                      ? 'text-rose-500 dark:text-rose-400'
+                      ? 'text-[#FF3B30] dark:text-[#FF453A]'
                       : turnQuota.pct >= 85
-                        ? 'text-amber-600 dark:text-amber-400'
-                        : 'text-slate-500 dark:text-slate-300'
+                        ? 'text-[#FF9500] dark:text-[#FF9F0A]'
+                        : 'text-[#6E6E73] dark:text-[#98989D]'
                 }`}
               >
                 {turnQuota.provider === 'cloudflare'
@@ -103,10 +103,10 @@ export function NetworkStorageSection({
               </span>
             </div>
             {!turnQuota.unlimited && turnQuota.provider !== 'cloudflare' && (
-              <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
                 <div
                   className={`h-full rounded-full transition-all ${
-                    turnQuota.exceeded ? 'bg-rose-500' : turnQuota.pct >= 85 ? 'bg-amber-500' : 'bg-sky-500'
+                    turnQuota.exceeded ? 'bg-[#FF3B30] dark:bg-[#FF453A]' : turnQuota.pct >= 85 ? 'bg-[#FF9500] dark:bg-[#FF9F0A]' : 'bg-[#007AFF] dark:bg-[#0A84FF]'
                   }`}
                   style={{ width: `${Math.min(100, Math.max(0, Number(turnQuota.pct) || 0))}%` }}
                 />
@@ -130,7 +130,7 @@ export function NetworkStorageSection({
                       )}
               </div>
               {turnQuota.month && (
-                <div className="mt-1 font-mono text-[10px] text-slate-400">
+                <div className="mt-1 font-mono text-[10px] text-[#8E8E93]">
                   {bi(`统计周期：${turnQuota.month}`, `Billing cycle: ${turnQuota.month}`)}
                 </div>
               )}
@@ -141,8 +141,8 @@ export function NetworkStorageSection({
         {activeDevice && onToggleDataSaver && (
           <div className="px-3.5 py-2.5">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
-                <Zap className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+              <div className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <Zap className="h-3.5 w-3.5 shrink-0 text-[#FF9500] dark:text-[#FF9F0A]" />
                 <span className="truncate">{bi('智能省流模式', 'Smart Data Saver')}</span>
                 <HelpButton
                   active={openHelpKey === 'dataSaver'}
@@ -166,10 +166,10 @@ export function NetworkStorageSection({
         )}
 
         <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
-          <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
-            <HardDrive className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+          <div className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <HardDrive className="h-3.5 w-3.5 shrink-0 text-[#8E8E93]" />
             <span className="shrink-0">{bi('本地缓存', 'Cache')}</span>
-            <span className="truncate text-[11px] font-normal tabular-nums text-slate-400">
+            <span className="truncate text-[11px] font-normal tabular-nums text-[#8E8E93]">
               {cacheClearedHint ? bi('已清理', 'Cleared') : formatBytesCompact(cacheStats.totalBytes)}
             </span>
           </div>
@@ -177,9 +177,9 @@ export function NetworkStorageSection({
             type="button"
             disabled={cacheStats.sessionCount === 0 && cacheStats.imageCount === 0}
             onClick={handleClearCache}
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:border-rose-900/60 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-black/[0.08] px-2.5 py-1 text-[11px] font-medium text-[#6E6E73] transition hover:border-[#FF3B30]/35 hover:bg-[#FF3B30]/8 hover:text-[#FF3B30] disabled:opacity-40 dark:border-white/[0.1] dark:text-[#98989D] dark:hover:border-[#FF453A]/35 dark:hover:bg-[#FF453A]/14 dark:hover:text-[#FF8A80]"
           >
-            {cacheClearedHint ? <Check className="h-3 w-3 text-emerald-500" /> : <Trash2 className="h-3 w-3" />}
+            {cacheClearedHint ? <Check className="h-3 w-3 text-[#34C759] dark:text-[#30D158]" /> : <Trash2 className="h-3 w-3" />}
             <span>{cacheClearedHint ? bi('已清理', 'Done') : bi('清理', 'Clear')}</span>
           </button>
         </div>

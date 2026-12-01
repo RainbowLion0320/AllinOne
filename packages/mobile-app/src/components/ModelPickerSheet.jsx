@@ -97,12 +97,12 @@ function ReasoningEffortSlider({ efforts = [], value = '', lang = 'zh', bi, onCh
   if (count === 0) return null
 
   const fillBackground = isMuted
-    ? '#94A3B8'
-    : `linear-gradient(90deg, #38BDF8 0%, #4D6BFE 55%, ${meta.color} 100%)`
+    ? '#8E8E93'
+    : `linear-gradient(90deg, #5AC8FA 0%, #007AFF 55%, ${meta.color} 100%)`
 
   return (
-    <div className="mb-3 rounded-2xl border border-slate-200/80 bg-white/95 px-3.5 pt-2.5 pb-2 shadow-2xs dark:border-slate-700/75 dark:bg-[#222530]/95">
-      <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+    <div className="apple-card mb-3 rounded-[18px] px-3.5 pt-2.5 pb-2">
+      <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
         <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: meta.color }} />
         <span>{bi('推理强度', 'Reasoning Effort')}</span>
       </div>
@@ -123,7 +123,7 @@ function ReasoningEffortSlider({ efforts = [], value = '', lang = 'zh', bi, onCh
         onKeyDown={handleKeyDown}
         className="group relative mx-2.5 cursor-pointer py-3 touch-none select-none outline-none"
       >
-        <div ref={trackRef} className="relative h-1.5 w-full rounded-full bg-slate-200/90 dark:bg-slate-700/85">
+        <div ref={trackRef} className="relative h-1.5 w-full rounded-full bg-black/[0.1] dark:bg-white/[0.12]">
           {/* Active gradient fill */}
           <div
             className={`absolute inset-y-0 left-0 rounded-full ${
@@ -147,8 +147,8 @@ function ReasoningEffortSlider({ efforts = [], value = '', lang = 'zh', bi, onCh
                   isCurrent
                     ? 'h-2.5 w-2.5 opacity-0'
                     : passed
-                      ? 'h-2.5 w-2.5 border-2 border-white bg-white/90 shadow-2xs dark:border-[#222530] dark:bg-white/95'
-                      : 'h-2 w-2 border-[1.5px] border-slate-300 bg-white dark:border-slate-500 dark:bg-[#222530]'
+                      ? 'h-2.5 w-2.5 border-2 border-white bg-white/90 shadow-2xs dark:border-[#17171B] dark:bg-white/95'
+                      : 'h-2 w-2 border-[1.5px] border-black/20 bg-white dark:border-white/25 dark:bg-[#17171B]'
                 }`}
                 style={{ left: `${stopPct}%` }}
               />
@@ -157,18 +157,18 @@ function ReasoningEffortSlider({ efforts = [], value = '', lang = 'zh', bi, onCh
 
           {/* Tactile sliding thumb */}
           <span
-            className={`pointer-events-none absolute top-1/2 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[2.5px] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.22)] dark:bg-[#F8FAFC] ${
+            className={`pointer-events-none absolute top-1/2 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[2.5px] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.22)] ${
               dragRatio !== null
                 ? 'scale-115'
-                : 'transition-[left,transform,border-color] duration-150 ease-out group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-[#4D6BFE]/25'
+                : 'transition-[left,transform,border-color] duration-150 ease-out group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-[#007AFF]/25'
             }`}
             style={{
               left: `${pct}%`,
               borderColor: meta.color,
               boxShadow:
                 dragRatio !== null
-                  ? `0 0 0 5px ${meta.color}26, 0 3px 10px rgba(15,23,42,0.28)`
-                  : '0 2px 8px rgba(15,23,42,0.22)',
+                  ? `0 0 0 5px ${meta.color}26, 0 3px 10px rgba(0,0,0,0.28)`
+                  : '0 2px 8px rgba(0,0,0,0.22)',
             }}
           >
             <span
@@ -204,7 +204,7 @@ function ReasoningEffortSlider({ efforts = [], value = '', lang = 'zh', bi, onCh
               className={`absolute top-0 whitespace-nowrap rounded px-0.5 py-0.5 text-[11px] leading-none transition active:scale-95 ${
                 active
                   ? 'font-bold'
-                  : 'font-medium text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300'
+                  : 'font-medium text-[#8E8E93] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
               }`}
             >
               {formatEffortLabel(eff, lang)}
@@ -322,41 +322,41 @@ export function ModelPickerSheet({
 
   return (
     <div
-      className="animate-backdrop-in fixed inset-0 z-[60] flex items-end justify-center bg-black/45 backdrop-blur-[2px] sm:items-center"
+      className="animate-backdrop-in fixed inset-0 z-[60] flex items-end justify-center bg-black/50 backdrop-blur-[6px] sm:items-center"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-sheet-in flex max-h-[84vh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl dark:bg-[#1C1E26]"
+        className="apple-sheet animate-sheet-in flex max-h-[84vh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] sm:rounded-[28px]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 pt-4 pb-3 dark:border-slate-800">
+        <div className="flex items-center justify-between border-b border-black/[0.06] px-5 pt-4 pb-3 dark:border-white/[0.08]">
           <div className="flex items-center gap-2.5">
             <VendorBadge app={app} size="sm" />
-            <h3 className="text-[15px] font-bold text-slate-900 dark:text-white">
+            <h3 className="text-[15.5px] font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
               {bi(`${appMeta.shortName} 模型`, `${appMeta.shortName} Models`)}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-black/[0.06] text-[#6E6E73] transition hover:bg-black/[0.1] hover:text-[#1D1D1F] dark:bg-white/[0.1] dark:text-[#AEAEB2] dark:hover:bg-white/[0.16] dark:hover:text-white"
           >
-            <X className="h-4.5 w-4.5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Provider filter (when multiple providers exist) */}
         {providers.length > 1 && (
-          <div className="border-b border-slate-100 px-4 py-2.5 dark:border-slate-800/80">
+          <div className="border-b border-black/[0.06] px-4 py-2.5 dark:border-white/[0.07]">
             <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
               <button
                 type="button"
                 onClick={() => setSelectedProvider('all')}
                 className={`shrink-0 rounded-full px-3 py-1 text-[11.5px] font-medium transition ${
                   selectedProvider === 'all'
-                    ? 'bg-[#4D6BFE] text-white'
-                    : 'bg-slate-100 text-slate-600 dark:bg-[#262934] dark:text-slate-300'
+                    ? 'bg-[#007AFF] text-white dark:bg-[#0A84FF]'
+                    : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#AEAEB2]'
                 }`}
               >
                 {t('common.all')} ({models.length})
@@ -371,8 +371,8 @@ export function ModelPickerSheet({
                     onClick={() => setSelectedProvider(p.id)}
                     className={`shrink-0 rounded-full px-3 py-1 text-[11.5px] font-medium transition ${
                       active
-                        ? 'bg-[#4D6BFE] text-white'
-                        : 'bg-slate-100 text-slate-600 dark:bg-[#262934] dark:text-slate-300'
+                        ? 'bg-[#007AFF] text-white dark:bg-[#0A84FF]'
+                        : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#AEAEB2]'
                     }`}
                   >
                     {p.name} ({cnt})
@@ -386,12 +386,12 @@ export function ModelPickerSheet({
         {/* Model list */}
         <div className="flex-1 overflow-y-auto px-3 py-2">
           {loading && models.length === 0 ? (
-            <div className="flex items-center justify-center gap-2 py-10 text-xs text-slate-400">
-              <Loader2 className="h-4 w-4 animate-spin text-[#4D6BFE]" />
+            <div className="flex items-center justify-center gap-2 py-10 text-xs text-[#8E8E93]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#007AFF] dark:text-[#0A84FF]" />
               <span>{bi('加载模型中...', 'Loading models...')}</span>
             </div>
           ) : filteredModels.length === 0 ? (
-            <div className="px-4 py-10 text-center text-xs leading-relaxed text-slate-400">
+            <div className="px-4 py-10 text-center text-xs leading-relaxed text-[#8E8E93]">
               {models.length === 0 ? (catalog?.hint || bi('暂无可用模型', 'No models available')) : bi('没有匹配的模型', 'No matching models')}
             </div>
           ) : (
@@ -408,23 +408,23 @@ export function ModelPickerSheet({
                     key={key}
                     type="button"
                     onClick={() => handleSelectModel(m)}
-                    className={`flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2 text-left transition ${
+                    className={`flex w-full items-center justify-between gap-2.5 rounded-[13px] border px-3 py-2.5 text-left transition ${
                       isSelected
-                        ? 'border-[#4D6BFE] bg-[#F1F5FF] dark:border-[#4D6BFE] dark:bg-[#252E4D]'
-                        : 'border-transparent hover:bg-slate-100/70 dark:hover:bg-[#242733]'
+                        ? 'border-[#007AFF]/45 bg-[#007AFF]/[0.08] dark:border-[#0A84FF]/50 dark:bg-[#0A84FF]/[0.15]'
+                        : 'border-transparent hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'
                     }`}
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-1.5">
-                      <span className="truncate text-[13.5px] font-semibold text-slate-900 dark:text-white">
+                      <span className="truncate text-[13.5px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                         {m.name || m.id}
                       </span>
                       {isDefault && (
-                        <span className="shrink-0 rounded-md bg-[#4D6BFE]/12 px-1.5 py-0.5 text-[9.5px] font-semibold text-[#4D6BFE] dark:bg-[#4D6BFE]/25 dark:text-[#96AEFF]">
+                        <span className="shrink-0 rounded-full bg-[#007AFF]/12 px-1.5 py-0.5 text-[9.5px] font-semibold text-[#007AFF] dark:bg-[#0A84FF]/20 dark:text-[#409CFF]">
                           {t('common.default')}
                         </span>
                       )}
                       {providers.length > 1 && selectedProvider === 'all' && m.providerName && (
-                        <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                        <span className="shrink-0 rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#98989D]">
                           {m.providerName}
                         </span>
                       )}
@@ -433,8 +433,8 @@ export function ModelPickerSheet({
                     <div
                       className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition ${
                         isSelected
-                          ? 'border-[#4D6BFE] bg-[#4D6BFE] text-white'
-                          : 'border-slate-300 dark:border-slate-600'
+                          ? 'border-[#007AFF] bg-[#007AFF] text-white dark:border-[#0A84FF] dark:bg-[#0A84FF]'
+                          : 'border-black/20 dark:border-white/25'
                       }`}
                     >
                       {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
@@ -447,7 +447,7 @@ export function ModelPickerSheet({
         </div>
 
         {/* Sticky Reasoning Effort slider (only when supported) + Confirm */}
-        <div className="pb-safe border-t border-slate-100 bg-slate-50/80 px-4 pt-3 pb-4 dark:border-slate-800 dark:bg-[#171920]">
+        <div className="pb-safe border-t border-black/[0.06] bg-[#F5F5F7]/85 px-4 pt-3 pb-4 dark:border-white/[0.08] dark:bg-[#111114]/90">
           {activeEfforts.length > 0 && (
             <ReasoningEffortSlider
               efforts={activeEfforts}
@@ -465,7 +465,7 @@ export function ModelPickerSheet({
             type="button"
             onClick={handleConfirm}
             disabled={!pickedModel && models.length > 0}
-            className="flex w-full items-center justify-center rounded-2xl bg-[#4D6BFE] py-2.5 text-sm font-semibold text-white shadow-md shadow-[#4D6BFE]/25 active:scale-[0.98] disabled:opacity-50"
+            className="apple-btn-primary flex w-full items-center justify-center rounded-full py-2.5 text-sm font-semibold active:scale-[0.98] disabled:opacity-50"
           >
             {t('common.confirm')}
           </button>
